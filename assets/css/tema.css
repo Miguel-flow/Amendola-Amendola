@@ -1,525 +1,74 @@
 /* =====================================================================
-   TEMA 2026 — visual limpo de "plataforma" (superfícies neutras,
-   bordas finas, cartões suaves, painel em degradê com grade de pontos)
-   mantendo o laranja Amendola (#ff9800).
-
-   Este arquivo é carregado POR ÚLTIMO em todas as páginas e só
-   sobrescreve aparência. Para voltar ao visual anterior basta remover
-   o <link> de tema.css das páginas.
+   BOTÕES no padrão TABDEF, com o laranja Amendola.
+   Só muda os botões: cantos levemente arredondados (8px), cor sólida,
+   sem brilho/sombra e sem "pular" no hover. Todo o resto do site
+   (cores, cartões, animações, menu, fundo) continua igual.
+   Carregado por último em todas as páginas. Para desfazer, remova o
+   <link> de tema.css.
    ===================================================================== */
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
-}
-
-/* ---------- Tokens ---------- */
-:root {
-  --content-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --content-text-size: 16px;
-  --content-line-height: 1.65;
-
-  /* Laranja Amendola + tons para painéis (texto branco legível) */
-  --orange: #ff9800;
-  --orange-dark: #e87500;
-  --orange-700: #c25e00;
-  --orange-800: #9a4700;
-  --orange-50: #fff4e5;
-  --orange-soft: rgba(255, 152, 0, 0.12);
-  --shadow-orange: rgba(232, 117, 0, 0.18);
-
-  /* Superfícies neutras */
-  --bg: #f7f7f6;
-  --bg-light: #ffffff;
-  --bg-card: #ffffff;
-  --card-bg: #ffffff;
-  --surface-muted: #f3f3f1;
-  --section-bg: #f7f7f6;
-  --bg-section: #ffffff;
-  --navbar-bg: rgba(255, 255, 255, 0.92);
-  --text: #24211f;
-  --text-secondary: #615b55;
-  --border: #e6e3df;
-  --icon-bg: var(--orange-50);
-
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 30px rgba(0, 0, 0, 0.07);
-  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.06), 0 14px 40px rgba(0, 0, 0, 0.10);
-
-  /* Painel de marca (lado direito da tela de login de referência) */
-  --painel-bg:
-    radial-gradient(120% 70% at 100% 0%, rgba(255, 152, 0, 0.45) 0%, rgba(255, 152, 0, 0) 60%),
-    linear-gradient(155deg, var(--orange-800) 0%, var(--orange-700) 55%, #b35500 100%);
-  --painel-pontos: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
-}
-
-html.dark-mode {
-  --bg: #121212;
-  --bg-light: #1a1a1a;
-  --bg-card: #1a1a1a;
-  --card-bg: #1a1a1a;
-  --surface-muted: #202020;
-  --section-bg: #121212;
-  --bg-section: #161616;
-  --navbar-bg: rgba(22, 22, 22, 0.92);
-  --text: #f2f0ee;
-  --text-secondary: rgba(242, 240, 238, 0.68);
-  --border: rgba(255, 255, 255, 0.09);
-  --icon-bg: rgba(255, 152, 0, 0.12);
-  --orange-50: rgba(255, 152, 0, 0.12);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 30px rgba(0, 0, 0, 0.35);
-  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 40px rgba(0, 0, 0, 0.45);
-}
-
-/* ---------- Base ---------- */
-body {
-  font-family: var(--content-font);
-  background: var(--bg);
-  font-feature-settings: "cv11", "ss01";
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--content-font);
-  letter-spacing: -0.02em;
-}
-
-/* ---------- Navbar: barra fixa, plana, com borda inferior ---------- */
-/* #navbar continua com altura 0 (a barra "flutua" sobre o topo, como antes),
-   então os espaçamentos superiores das páginas continuam valendo. */
-
-.navbar {
-  top: 0;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 12px max(24px, calc((100% - 1200px) / 2));
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  box-shadow: none;
-  background-color: var(--navbar-bg);
-  backdrop-filter: saturate(160%) blur(12px);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
-}
-
-.navbar-container-right,
-.navbar-links {
-  gap: 6px;
-}
-
-.navbar-container-right {
-  gap: 20px;
-}
-
-.navbar-links li a {
-  display: inline-block;
-  padding: 8px 14px;
-  border-radius: var(--radius-control);
-  font-size: 14.5px;
-  font-weight: 500;
-  text-transform: none;
-  color: var(--text-secondary);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.navbar-links li a:hover {
-  color: var(--text);
-  background: var(--surface-muted);
-}
-
-.navbar-links li a.active {
-  color: var(--orange-700);
-  background: var(--orange-50);
-}
-
-html.dark-mode .navbar-links li a.active {
-  color: var(--orange);
-}
-
-.mobile-menu-icon span {
-  height: 2px;
-  background-color: var(--text);
-}
-
-@media (max-width: 850px) {
-  .navbar {
-    padding: 12px 20px;
-    border-radius: 0;
-  }
-
-  .navbar-container-right {
-    top: 100%;
-    border-radius: 0 0 var(--radius-card) var(--radius-card);
-    border-top: 0;
-    box-shadow: var(--shadow-card);
-    background-color: var(--bg-light);
-  }
-
-  .navbar-links {
-    gap: 4px;
-    width: 100%;
-  }
-
-  .navbar-links li {
-    width: 100%;
-    text-align: center;
-  }
-
-  .navbar-links li a {
-    display: block;
-  }
-}
-
-/* ---------- Botões: retangulares arredondados, sem "brilho" ---------- */
+/* Botões principais (laranja sólido) */
 .btn-flowdocs,
 .btn-primary,
-.btn-secondary,
-.cta-suporte a,
 .details-btn,
 .page-sistema .btn-treinamento,
-.page-sistema .btn-back {
-  border-radius: var(--radius-control) !important;
-  box-shadow: none !important;
-  font-weight: 600;
-  letter-spacing: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.btn-flowdocs {
-  padding: 10px 18px;
-  font-size: 14px;
-  font-family: var(--content-font);
-}
-
-.btn-primary,
-.btn-secondary {
-  min-height: 46px;
-  padding: 12px 22px;
-  font-size: 15px;
-}
-
-.btn-primary:hover,
-.btn-flowdocs:hover,
-.details-btn:hover {
-  background: var(--orange-dark);
-}
-
-.btn-secondary {
-  background: var(--bg-light);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.btn-secondary:hover {
-  border-color: var(--orange);
-  color: var(--orange-700);
-}
-
-html.dark-mode .btn-secondary:hover {
-  color: var(--orange);
-}
-
-.details-btn {
+.page-sistema .btn-back,
+.btn-pri,
+.btn-accept-all,
+#cookie-banner .btn-primary {
   background: var(--orange) !important;
+  color: #fff !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
   filter: none !important;
-}
-
-/* Foco visível no padrão da referência */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 2px;
-}
-
-/* ---------- Selos / badges ---------- */
-.hero-badge,
-.contact-section .badge {
-  background: var(--bg-light);
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.hero-badge i,
-.contact-section .badge i {
-  color: var(--orange);
-}
-
-/* ---------- Cartões ---------- */
-.card,
-.accordion-item,
-.card-info,
-.contact-map-panel,
-.page-sistema .icon-wrapper,
-.page-sistema .features .column,
-.page-sistema .integracoes .bloco,
-.page-sistema .functionality {
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-card) !important;
-  box-shadow: var(--shadow-card) !important;
-}
-
-.card,
-.accordion-item,
-.card-info:not(.highlight) {
-  background: var(--bg-card);
-}
-
-.card {
-  padding: 28px 26px;
-}
-
-.card:hover,
-.accordion-item:hover,
-.card-info:not(.highlight):hover {
-  box-shadow: var(--shadow-card-hover) !important;
-  border-color: color-mix(in srgb, var(--orange) 35%, var(--border)) !important;
-}
-
-.card .icon,
-.features-section .icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--orange-50);
-  color: var(--orange-700);
-  font-size: 18px;
-}
-
-html.dark-mode .card .icon,
-html.dark-mode .features-section .icon {
-  color: var(--orange);
-}
-
-.card h3 {
-  font-size: 17px;
+  transform: none !important;
   font-weight: 600;
-  margin: 0 0 8px;
+  letter-spacing: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
 
-.card p {
-  color: var(--text-secondary);
-  font-size: 15.5px;
-  margin: 0;
+.btn-flowdocs:hover,
+.btn-primary:hover,
+.details-btn:hover,
+.page-sistema .btn-treinamento:hover,
+.page-sistema .btn-back:hover,
+.btn-pri:hover,
+.btn-accept-all:hover,
+#cookie-banner .btn-primary:hover {
+  background: var(--orange-dark) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
 }
 
-/* ---------- Cabeçalho de seção ---------- */
-.section-header h2,
-.contact-header h2 {
-  font-weight: 700;
-  letter-spacing: -0.025em;
+/* Botões secundários (contorno) */
+.btn-secondary,
+.btn-sec,
+.btn-ghost {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
-.section-header p,
-.contact-header p {
-  color: var(--text-secondary);
-}
-
-.features-section {
-  background: var(--bg-section);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 72px 40px 80px;
-}
-
-/* ---------- CTA "Chamados" no mesmo painel da referência ---------- */
-.divisao-demo {
-  background: var(--bg);
-  padding: 72px 20px 80px;
-}
-
-.cta-suporte {
-  background: var(--painel-bg);
-  border-radius: 16px;
-  box-shadow: none;
-  padding: 64px 40px;
-  isolation: isolate;
-}
-
-.cta-suporte::before {
-  display: block !important;
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--painel-pontos);
-  background-size: 22px 22px;
-  z-index: -1;
-}
-
-.cta-suporte h2 {
-  font-size: clamp(26px, 3.4vw, 36px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  margin: 0 0 14px;
-}
-
-.cta-suporte p {
-  color: rgba(255, 255, 255, 0.86);
-  margin-bottom: 32px;
-}
-
+/* Botão "Chamados" do bloco laranja da home */
 .cta-suporte a {
-  background: #fff;
-  border: 1px solid #fff;
-  color: var(--orange-800);
-  padding: 12px 28px;
+  border-radius: 8px !important;
+  transform: none !important;
 }
 
 .cta-suporte a:hover {
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--orange-800);
+  transform: none !important;
 }
 
-@media (max-width: 768px) {
-  .divisao-demo {
-    padding: 48px 0 56px;
-  }
-
-  .cta-suporte {
-    padding: 44px 22px;
-  }
-}
-
-/* ---------- Página Sistemas (acordeão) ---------- */
-.accordion-header {
-  font-size: 16.5px;
-  font-weight: 600;
-  padding: 20px 24px;
-}
-
-.accordion-header .icon {
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  border-radius: var(--radius-control);
-  background: var(--surface-muted);
-  color: var(--text-secondary);
-  font-size: 18px;
-}
-
-.accordion-item.active {
-  border-color: color-mix(in srgb, var(--orange) 55%, var(--border)) !important;
-}
-
-.accordion-item.active .accordion-header {
-  color: var(--text);
-}
-
-.accordion-item.active .icon {
-  background: var(--orange);
-  color: #fff;
-}
-
-.accordion-content {
-  padding-left: 24px;
-  padding-right: 24px;
-}
-
-.accordion-content p {
-  color: var(--text-secondary);
-}
-
-/* ---------- Contato ---------- */
-.card-info.highlight {
-  background: var(--painel-bg) !important;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.card-info.highlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--painel-pontos);
-  background-size: 22px 22px;
-  z-index: -1;
-}
-
-.card-info.highlight,
-.card-info.highlight h4,
-.card-info.highlight p,
-.card-info.highlight .link-flow {
-  color: #fff !important;
-}
-
-.card-info.highlight p {
-  opacity: 0.86;
-}
-
-.card-icon {
-  border-radius: 10px;
-}
-
-/* ---------- Links rápidos, Clientes e Erros: cabeçalho no painel de marca ---------- */
-.links-hero-copy,
-.erros-hero-copy {
-  background: var(--painel-bg) !important;
-  border: 0 !important;
-  border-radius: var(--radius-card) !important;
-  box-shadow: none !important;
-  isolation: isolate;
-}
-
-.links-hero-copy::before,
-.erros-hero-copy::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--painel-pontos);
-  background-size: 22px 22px;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.links-kicker,
-.erros-kicker {
-  color: rgba(255, 255, 255, 0.9) !important;
-  font-weight: 600 !important;
-}
-
-.links-command-center,
-.erros-command-center,
-.link-card,
-.erro-card,
-.empty-state {
-  border-radius: var(--radius-card) !important;
-  box-shadow: var(--shadow-card) !important;
-}
-
-/* ---------- Páginas de sistema (sia, sip, scpi...) ---------- */
-.page-sistema .icon-circle {
-  border-radius: 10px;
-}
-
-/* ---------- Rodapé: mesma linguagem (bordas finas, texto discreto) ---------- */
-.tf-custom-footer {
-  font-family: var(--content-font);
-}
-
-.lang-button {
-  border-radius: var(--radius-control);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .accordion-item {
-    transition: none;
-  }
+/* Foco visível, como na referência */
+.btn-flowdocs:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.details-btn:focus-visible,
+.btn-pri:focus-visible,
+.btn-sec:focus-visible,
+.cta-suporte a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
 }
