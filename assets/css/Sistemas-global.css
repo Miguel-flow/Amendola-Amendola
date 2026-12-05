@@ -100,20 +100,22 @@
     align-items: center;
     gap: 8px;
     padding: 12px 24px;
-    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    background: var(--orange);
     color: #fff;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 999px;
     text-decoration: none;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0;
-    transition: 0.3s;
+    box-shadow: 0 8px 24px var(--shadow-orange);
+    transition: all 0.3s ease;
 }
 
 .details-btn:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 4px 15px var(--shadow-orange);
+    background: var(--orange-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px var(--shadow-orange);
 }
 
 @media (max-width: 850px) {

@@ -168,8 +168,8 @@
     justify-content: center;
     gap: 8px;
     min-height: 42px;
-    padding: 0 16px;
-    border-radius: 8px;
+    padding: 0 18px;
+    border-radius: 999px;
     border: 1px solid transparent;
     font: inherit;
     font-size: 14px;
@@ -179,8 +179,8 @@
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-pri { background: var(--orange); color: #fff; }
-.btn-pri:hover { background: var(--orange-dark); }
+.btn-pri { background: var(--orange); color: #fff; box-shadow: 0 8px 24px var(--shadow-orange); transition: all 0.3s ease; }
+.btn-pri:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 12px 32px var(--shadow-orange); }
 
 .btn-sec {
     background: var(--bg-light);

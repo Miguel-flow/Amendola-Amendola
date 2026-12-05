@@ -279,9 +279,10 @@
 .vehicle-card-actions button {
   min-height: 42px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   color: #fff;
   background: var(--orange);
+  box-shadow: 0 8px 24px var(--shadow-orange);
   cursor: pointer;
   font: inherit;
   font-weight: 900;
@@ -290,7 +291,7 @@
 
 .vehicle-card-actions button:hover {
   background: var(--orange-dark);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .fleet-table-card {
