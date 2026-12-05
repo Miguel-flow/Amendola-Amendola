@@ -187,7 +187,6 @@ html.dark-mode .navbar-links li a.active {
 .page-sistema .btn-back {
   border-radius: var(--radius-control) !important;
   box-shadow: none !important;
-  transform: none !important;
   font-weight: 600;
   letter-spacing: 0;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -283,13 +282,11 @@ textarea:focus-visible {
 
 .card {
   padding: 28px 26px;
-  transform: none !important;
 }
 
 .card:hover,
 .accordion-item:hover,
 .card-info:not(.highlight):hover {
-  transform: none !important;
   box-shadow: var(--shadow-card-hover) !important;
   border-color: color-mix(in srgb, var(--orange) 35%, var(--border)) !important;
 }
@@ -338,208 +335,6 @@ html.dark-mode .features-section .icon {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 72px 40px 80px;
-}
-
-/* =====================================================================
-   HERO DIVIDIDO (home): conteúdo à esquerda, painel de marca à direita
-   ===================================================================== */
-.hero-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  min-height: 100vh;
-  min-height: 100svh;
-  max-height: 920px;
-  padding-top: 61px;
-  background: var(--bg);
-}
-
-.hero-split .hero-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 64px clamp(24px, 6vw, 96px);
-}
-
-.hero-split .hero-content {
-  max-width: 520px;
-  width: 100%;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.hero-split .hero-badge {
-  margin-bottom: 28px;
-}
-
-.hero-split .hero-logo {
-  max-width: 400px;
-  margin: 0 0 24px;
-}
-
-.hero-split .hero-subtitle {
-  max-width: none;
-  margin: 0 0 32px;
-  font-size: 16.5px;
-  color: var(--text-secondary);
-}
-
-.hero-split .hero-actions {
-  justify-content: flex-start;
-  gap: 12px;
-}
-
-.hero-split .hero-rodape {
-  margin: 40px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  font-size: 13.5px;
-  color: var(--text-secondary);
-}
-
-.hero-split .hero-rodape a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hero-split .hero-rodape a:hover {
-  color: var(--orange-700);
-}
-
-.hero-split .hero-rodape i {
-  color: var(--orange);
-  margin-right: 6px;
-}
-
-/* Painel de marca (reutilizado no hero, no CTA e no login do painel) */
-.painel-marca {
-  position: relative;
-  overflow: hidden;
-  color: #fff;
-  background: var(--painel-bg);
-  isolation: isolate;
-}
-
-.painel-marca::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--painel-pontos);
-  background-size: 22px 22px;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.hero-split .painel-marca {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 36px clamp(28px, 5vw, 64px);
-}
-
-.painel-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.painel-chip .painel-chip-icone {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 17px;
-}
-
-.painel-chip strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.painel-chip small {
-  display: block;
-  font-size: 12.5px;
-  opacity: 0.8;
-}
-
-.painel-texto .painel-saudacao {
-  margin: 0;
-  font-size: 18px !important;
-  line-height: 1.4 !important;
-  opacity: 0.92;
-}
-
-.painel-texto h2 {
-  margin: 4px 0 0;
-  font-size: clamp(28px, 3.2vw, 38px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: #fff;
-}
-
-.painel-texto p.painel-descricao {
-  margin: 16px 0 0;
-  max-width: 440px;
-  font-size: 15.5px !important;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.painel-lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-  font-size: 14.5px;
-}
-
-.painel-lista li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.painel-lista li i {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--orange-700);
-  font-size: 11px;
-}
-
-@media (max-width: 900px) {
-  .hero-split {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    max-height: none;
-    padding-top: 57px;
-  }
-
-  .hero-split .hero-main {
-    padding: 48px 24px 40px;
-  }
-
-  .hero-split .hero-logo {
-    max-width: 300px;
-  }
-
-  .hero-split .painel-marca {
-    padding: 32px 24px 36px;
-    gap: 28px;
-  }
 }
 
 /* ---------- CTA "Chamados" no mesmo painel da referência ---------- */
@@ -693,11 +488,6 @@ html.dark-mode .features-section .icon {
   pointer-events: none;
 }
 
-.links-hero-copy::after,
-.erros-hero-copy::after {
-  display: none !important;
-}
-
 .links-kicker,
 .erros-kicker {
   color: rgba(255, 255, 255, 0.9) !important;
@@ -725,118 +515,6 @@ html.dark-mode .features-section .icon {
 
 .lang-button {
   border-radius: var(--radius-control);
-}
-
-/* =====================================================================
-   PAINEL (painel.html) — tela de login dividida igual à referência
-   ===================================================================== */
-.admin-login:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: 100vw;
-  margin: -28px 0 -80px calc(50% - 50vw);
-  min-height: calc(100vh - 61px);
-  min-height: calc(100svh - 61px);
-}
-
-.admin-login .admin-login-main {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
-  background: var(--bg);
-}
-
-.admin-login .admin-login-form {
-  width: 100%;
-  max-width: 360px;
-  text-align: center;
-}
-
-.admin-login .admin-login-form img {
-  height: 44px;
-  width: auto;
-}
-
-.admin-login h1 {
-  margin: 18px 0 4px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.admin-login .admin-login-sub {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-
-.admin-login .admin-form {
-  margin-top: 28px;
-}
-
-.admin-login .admin-campo {
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.admin-login .admin-campo input {
-  min-height: 40px;
-  background: var(--bg-light);
-  border-radius: var(--radius-control);
-  font-size: 14px;
-}
-
-.admin-login .admin-campo input:focus {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px var(--orange-soft);
-}
-
-.admin-login .btn-pri {
-  min-height: 42px;
-  margin-top: 8px;
-  border-radius: var(--radius-control);
-  box-shadow: none;
-}
-
-.admin-login .btn-link {
-  align-self: flex-end;
-  margin-top: -6px;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: var(--orange-700);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-html.dark-mode .admin-login .btn-link {
-  color: var(--orange);
-}
-
-.admin-login .admin-login-copy {
-  margin: 28px 0 0;
-  color: var(--text-secondary);
-  font-size: 12.5px;
-}
-
-.admin-login .painel-marca {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 32px clamp(28px, 5vw, 64px);
-}
-
-@media (max-width: 900px) {
-  .admin-login:not([hidden]) {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-login .painel-marca {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
