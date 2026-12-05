@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
   <link rel="apple-touch-icon" href="assets/img/logo-amendola-2.png">
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="assets/css/tema.css?v=20261205" rel="stylesheet">
 </head>
 
 <body class="admin-page">
@@ -46,20 +48,46 @@
         <code>assets/js/firebase.js</code> e recarregue a página.</p>
     </section>
 
-    <section id="telaLogin" class="admin-cartao admin-centro" hidden>
-      <h1>Entrar</h1>
-      <p>Acesso restrito à equipe Amêndola.</p>
-      <form id="formLogin" class="admin-form" novalidate>
-        <label class="admin-campo">E-mail
-          <input type="email" id="loginEmail" autocomplete="username" required>
-        </label>
-        <label class="admin-campo">Senha
-          <input type="password" id="loginSenha" autocomplete="current-password" required>
-        </label>
-        <p class="admin-erro" id="loginErro" role="alert" hidden></p>
-        <button type="submit" class="btn-pri">Entrar</button>
-        <button type="button" class="btn-link" id="btnEsqueci">Esqueci minha senha</button>
-      </form>
+    <section id="telaLogin" class="admin-login" hidden>
+      <div class="admin-login-main">
+        <div class="admin-login-form">
+          <img src="assets/img/logo grande.png" alt="Amendola &amp; Amendola">
+          <h1>Entrar no painel</h1>
+          <p class="admin-login-sub">Acesso restrito à equipe Amêndola.</p>
+          <form id="formLogin" class="admin-form" novalidate>
+            <label class="admin-campo">E-mail
+              <input type="email" id="loginEmail" autocomplete="username" placeholder="seu@email.com.br" required>
+            </label>
+            <label class="admin-campo">Senha
+              <input type="password" id="loginSenha" autocomplete="current-password" required>
+            </label>
+            <button type="button" class="btn-link" id="btnEsqueci">Esqueci minha senha</button>
+            <p class="admin-erro" id="loginErro" role="alert" hidden></p>
+            <button type="submit" class="btn-pri">Entrar</button>
+          </form>
+          <p class="admin-login-copy">© 2026 Amêndola &amp; Amêndola Software</p>
+        </div>
+      </div>
+
+      <aside class="painel-marca" aria-hidden="true">
+        <div class="painel-chip">
+          <span class="painel-chip-icone"><i class="fa-solid fa-building-columns"></i></span>
+          <span>
+            <strong>Amendola &amp; Amendola</strong>
+            <small>Gestão pública municipal</small>
+          </span>
+        </div>
+        <div class="painel-texto">
+          <p class="painel-saudacao">Seja bem-vindo ao</p>
+          <h2>Painel do site</h2>
+          <p class="painel-descricao">Cadastro de clientes e links rápidos exibidos no site da Amendola &amp; Amendola.</p>
+        </div>
+        <ul class="painel-lista">
+          <li><i class="fa-solid fa-check"></i> Acesso somente para administradores</li>
+          <li><i class="fa-solid fa-check"></i> Clientes e links em um só lugar</li>
+          <li><i class="fa-solid fa-check"></i> Funciona no computador e no celular</li>
+        </ul>
+      </aside>
     </section>
 
     <section id="telaSemPermissao" class="admin-cartao admin-centro" hidden>
