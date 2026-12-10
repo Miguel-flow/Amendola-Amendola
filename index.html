@@ -9,8 +9,17 @@
     <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
     <link rel="apple-touch-icon" href="assets/img/logo-amendola-2.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="assets/css/style.css?v=20261023" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261209" rel="stylesheet">
     <link href="assets/css/cookies.css" rel="stylesheet">
+    <script>
+    /* Hero 3D: esconde o símbolo estático enquanto a versão 3D carrega (volta sozinho se falhar). */
+    (function () {
+      var d = document.documentElement;
+      if (!window.WebGLRenderingContext) return;
+      d.classList.add('hero-3d-pending');
+      setTimeout(function () { d.classList.remove('hero-3d-pending'); }, 6000);
+    })();
+    </script>
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
 
@@ -20,20 +29,26 @@
 
         <!-- Hero -->
         <section class="hero-section">
+            <canvas id="hero-gl" aria-hidden="true"></canvas>
             <canvas id="waves-canvas" aria-hidden="true"></canvas>
-            <div class="hero-content">
-                <span class="hero-badge">
-                    <i class="fa-solid fa-shield-halved"></i> Soluções Tecnológicas para Municípios
-                </span>
-                <img src="assets/img/logo grande.png" alt="Amendola & Amendola Software" class="hero-logo">
-                <p class="hero-subtitle">
-                    Desenvolvemos soluções focadas em eficiência, segurança e inovação,
-                    ajudando municípios a otimizarem processos e alcançarem melhores resultados.
-                </p>
-                <div class="hero-actions">
-                    <a href="sistemas" class="btn-primary">
-                        Ver Sistemas <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+            <div class="hero-grid">
+                <div class="hero-stage" id="hero-stage" aria-hidden="true">
+                    <img src="assets/img/logo-simbolo.png" alt="" width="161" height="123" class="hero-stage-fallback">
+                </div>
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i class="fa-solid fa-shield-halved"></i> Soluções Tecnológicas para Municípios
+                    </span>
+                    <img src="assets/img/logo-nome.png" alt="Amendola & Amendola Software" class="hero-wordmark" width="501" height="54">
+                    <p class="hero-subtitle">
+                        Desenvolvemos soluções focadas em eficiência, segurança e inovação,
+                        ajudando municípios a otimizarem processos e alcançarem melhores resultados.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="sistemas" class="btn-primary">
+                            Ver Sistemas <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -132,7 +147,8 @@
     });
     </script>
 
-    <script src="assets/js/hero-3d.js?v=20261209"></script>
+    <!-- Hero 3D (WebGL/Three.js). Sem WebGL, ele mesmo carrega a versão 2D (hero-3d.js). -->
+    <script src="assets/js/hero3d.min.js?v=20261209" defer></script>
 </body>
 
 </html>

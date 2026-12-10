@@ -1373,6 +1373,122 @@ html.i18n-carregando body {
   margin: 0 auto 24px;
 }
 
+/* Hero 3D: símbolo girando sobre a plataforma (WebGL) à esquerda, textos à direita */
+#hero-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.hero-3d-ready #waves-canvas { display: none; }
+html.hero-3d-off #hero-gl { display: none; }
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  max-width: 1220px;
+  margin: 0 auto;
+  min-height: clamp(440px, 40vw, 560px);
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+}
+
+.hero-stage-fallback {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 52%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+}
+
+html.hero-3d-pending .hero-stage-fallback,
+html.hero-3d-ready .hero-stage-fallback { opacity: 0; }
+
+.hero-grid .hero-content {
+  text-align: left;
+}
+
+.hero-grid .hero-subtitle {
+  margin: 0 0 36px;
+}
+
+.hero-grid .hero-actions {
+  justify-content: flex-start;
+}
+
+.hero-wordmark {
+  display: block;
+  width: min(460px, 100%);
+  height: auto;
+  margin: 0 0 22px;
+}
+
+/* Entrada do hero (~2 s): fundo, plataforma e símbolo no WebGL; textos por último */
+.hero-grid .hero-badge    { animation: heroUp 0.7s ease-out 0.95s both; }
+.hero-grid .hero-wordmark { animation: heroUp 0.7s ease-out 1.05s both; }
+.hero-grid .hero-subtitle { animation: heroUp 0.7s ease-out 1.15s both; }
+.hero-grid .hero-actions  { animation: heroUp 0.7s ease-out 1.25s both; }
+
+/* Botão Ver Sistemas: a seta desliza no hover (sem pular nem brilhar, padrão do tema) */
+.hero-actions .btn-primary i {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 0.25s ease;
+}
+
+.hero-actions .btn-primary:hover i,
+.hero-actions .btn-primary:focus-visible i {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid .hero-badge,
+  .hero-grid .hero-wordmark,
+  .hero-grid .hero-subtitle,
+  .hero-grid .hero-actions { animation: none; }
+}
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+  }
+
+  .hero-stage {
+    max-width: 330px;
+    margin-top: -10px;
+  }
+
+  .hero-grid .hero-content {
+    text-align: center;
+  }
+
+  .hero-grid .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-wordmark {
+    width: min(340px, 86vw);
+    margin: 0 auto 18px;
+  }
+}
+
 .hero-content h1 {
   font-size: 52px;
   font-weight: 800;
