@@ -807,5 +807,8 @@
   "Esta é só uma demonstração 🙂": "これはデモです 🙂",
   "Em breve nesta demonstração": "このデモでは準備中です",
   "Baixe o e-Município na Google Play ou na App Store para usar este serviço.": "このサービスを利用するには、Google Play または App Store から e-Município をダウンロードしてください。",
-  "Não foi possível carregar os clientes. Tente novamente em instantes.": "顧客を読み込めませんでした。しばらくしてからもう一度お試しください。"
+  "Não foi possível carregar os clientes. Tente novamente em instantes.": "顧客を読み込めませんでした。しばらくしてからもう一度お試しください。",
+  "Clientes e <0>Sistemas</0>": "顧客と<0>システム</0>",
+  "Encontre rapidamente os sistemas de cada prefeitura e entidade.": "各自治体・団体のシステムをすばやく見つけられます。",
+  "Clientes iniciados com": "頭文字"
 }
