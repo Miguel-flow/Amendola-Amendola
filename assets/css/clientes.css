@@ -568,15 +568,20 @@ html.dark-mode .cliente-card:hover {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    border: 0;
-    color: #fff;
+    border: 1px solid #ffd9ab;
+    color: #f0892a;
     font-size: 15px;
-    background: linear-gradient(145deg, #ffb24d, var(--orange) 45%, var(--orange-dark));
-    box-shadow: 0 6px 14px rgba(232, 117, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    background: #fff5e9;
+    box-shadow: none;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.dark-mode .cliente-badge { color: #fff; }
+/* Tom pastel tambem no modo escuro (sem laranja forte) */
+html.dark-mode .cliente-badge {
+    color: #f6b878;
+    background: rgba(255, 170, 90, 0.10);
+    border-color: rgba(255, 180, 110, 0.28);
+}
 
 .cliente-card:hover .cliente-badge { transform: scale(1.06) rotate(-3deg); }
 
