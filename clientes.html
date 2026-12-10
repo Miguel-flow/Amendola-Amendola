@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Amêndola &amp; Amêndola - Clientes</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261023">
-  <link rel="stylesheet" href="assets/css/clientes.css?v=20261210">
+  <link rel="stylesheet" href="assets/css/clientes.css?v=20261210d">
   <link rel="stylesheet" href="assets/css/cookies.css?v=20260709">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
@@ -19,21 +19,103 @@
   <div id="navbar"></div>
 
   <main>
-    <section class="clientes-section">
-      <div class="container">
-        <div class="clientes-header" data-sr>
-          <span class="badge"><i class="fa-solid fa-building-user"></i> Portal de acesso</span>
-          <h2>Clientes Amêndola</h2>
-          <p>Acesse rapidamente os sistemas de cada prefeitura e entidade: FlowDocs, ISS, Serviços, Transparência, Holerite, SCPI e mais.</p>
+    <!-- Cabecalho: ondas e notebook feitos em SVG/CSS (sem imagens de fundo) -->
+    <section class="cli-hero">
+      <div class="cli-ondas" aria-hidden="true">
+        <svg class="cli-ondas-svg cli-ondas-a" viewBox="0 0 2400 360" preserveAspectRatio="none" focusable="false">
+          <path class="cli-onda-cheia" d="M0 250 C 300 170 520 330 820 250 S 1340 160 1600 240 S 2100 330 2400 250 L 2400 360 L 0 360 Z"/>
+          <g class="cli-onda-linhas">
+            <path d="M0 200 C 300 120 520 280 820 200 S 1340 110 1600 190 S 2100 280 2400 200"/>
+            <path d="M0 220 C 300 140 520 300 820 220 S 1340 130 1600 210 S 2100 300 2400 220"/>
+            <path d="M0 240 C 300 160 520 320 820 240 S 1340 150 1600 230 S 2100 320 2400 240"/>
+          </g>
+        </svg>
+        <svg class="cli-ondas-svg cli-ondas-c" viewBox="0 0 2400 360" preserveAspectRatio="none" focusable="false">
+          <g class="cli-feixe">
+            <path d="M0 108 C 500 32 900 131 1300 70 S 2000 17 2400 47"/>
+            <path d="M0 118 C 500 36 900 143 1300 77 S 2000 20 2400 52"/>
+            <path d="M0 128 C 500 40 900 154 1300 84 S 2000 22 2400 58"/>
+            <path d="M0 138 C 500 44 900 166 1300 91 S 2000 25 2400 63"/>
+            <path d="M0 148 C 500 48 900 178 1300 98 S 2000 28 2400 68"/>
+            <path d="M0 158 C 500 52 900 190 1300 105 S 2000 31 2400 73"/>
+            <path d="M0 168 C 500 56 900 202 1300 112 S 2000 34 2400 78"/>
+            <path d="M0 178 C 500 60 900 213 1300 119 S 2000 36 2400 84"/>
+            <path d="M0 188 C 500 64 900 225 1300 126 S 2000 39 2400 89"/>
+            <path d="M0 198 C 500 68 900 237 1300 133 S 2000 42 2400 94"/>
+            <path d="M0 208 C 500 72 900 249 1300 140 S 2000 45 2400 99"/>
+            <path d="M0 218 C 500 76 900 261 1300 147 S 2000 48 2400 104"/>
+            <path d="M0 228 C 500 80 900 272 1300 154 S 2000 50 2400 110"/>
+            <path d="M0 238 C 500 84 900 284 1300 161 S 2000 53 2400 115"/>
+          </g>
+        </svg>
+        <svg class="cli-ondas-svg cli-ondas-b" viewBox="0 0 2400 360" preserveAspectRatio="none" focusable="false">
+          <path class="cli-onda-branca" d="M0 290 C 340 230 620 350 980 290 S 1620 230 1900 290 S 2250 340 2400 300 L 2400 360 L 0 360 Z"/>
+          <g class="cli-onda-linhas cli-onda-linhas-b">
+            <path d="M0 120 C 360 40 700 200 1100 110 S 1800 40 2400 130"/>
+            <path d="M0 140 C 360 60 700 220 1100 130 S 1800 60 2400 150"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container cli-container cli-hero-inner">
+        <div class="cli-hero-texto">
+          <h1 class="cli-titulo">Clientes e <span>Sistemas</span></h1>
+          <p class="cli-subtitulo">Encontre rapidamente os sistemas de cada prefeitura e entidade.</p>
         </div>
 
+        <div class="cli-arte" aria-hidden="true">
+          <span class="cli-brilho"></span>
+          <div class="cli-notebook">
+            <svg viewBox="0 0 300 210" focusable="false">
+              <defs>
+                <linearGradient id="cliTampa" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5b6068"/>
+                  <stop offset="1" stop-color="#2f3237"/>
+                </linearGradient>
+                <linearGradient id="cliTela" x1="0" y1="0" x2="1" y2="1">
+                  <stop class="cli-tela-a" offset="0" stop-color="#ffffff"/>
+                  <stop class="cli-tela-b" offset="1" stop-color="#fff1e2"/>
+                </linearGradient>
+                <linearGradient id="cliBase" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#eef0f3"/>
+                  <stop offset="1" stop-color="#c9cdd3"/>
+                </linearGradient>
+              </defs>
+              <ellipse class="cli-nb-sombra" cx="150" cy="198" rx="128" ry="9"/>
+              <rect x="52" y="14" width="196" height="132" rx="10" fill="url(#cliTampa)"/>
+              <rect x="60" y="22" width="180" height="114" rx="4" fill="url(#cliTela)"/>
+              <path d="M60 22 L150 22 L96 136 L60 136 Z" fill="#ffffff" opacity=".45"/>
+              <image href="assets/img/logo-simbolo.png" xlink:href="assets/img/logo-simbolo.png" x="108" y="40" width="84" height="64"/>
+              <rect x="112" y="114" width="76" height="5" rx="2.5" fill="#f79633" opacity=".35"/>
+              <path d="M20 152 L280 152 L296 182 C 297 186 294 190 289 190 L11 190 C 6 190 3 186 4 182 Z" fill="url(#cliBase)"/>
+              <path d="M4 182 L296 182 L296 184 C 296 188 293 190 289 190 L11 190 C 7 190 4 188 4 184 Z" fill="#aeb3ba"/>
+              <path d="M44 158 L256 158 L262 172 L38 172 Z" fill="#d7dbe0"/>
+              <rect x="122" y="175" width="56" height="5" rx="2.5" fill="#bfc4ca"/>
+            </svg>
+          </div>
+          <span class="cli-chip cli-chip-1"><i class="fa-solid fa-landmark"></i></span>
+          <span class="cli-chip cli-chip-2"><i class="fa-solid fa-chart-column"></i></span>
+          <span class="cli-chip cli-chip-3"><i class="fa-solid fa-users"></i></span>
+          <span class="cli-ponto cli-ponto-1"></span>
+          <span class="cli-ponto cli-ponto-2"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="clientes-section">
+      <div class="container cli-container">
         <div class="clientes-toolbar">
-          <label class="clientes-search" for="clienteSearch">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="clienteSearch" placeholder="Buscar por nome, site ou CNPJ..." autocomplete="off">
-            <button type="button" class="clientes-clear" id="clienteClear" aria-label="Limpar busca" hidden><i class="fa-solid fa-xmark"></i></button>
-          </label>
-          <span class="clientes-count"><strong id="cliCount">0</strong> de <span id="cliTotal">0</span> clientes</span>
+          <div class="clientes-toolbar-linha">
+            <label class="clientes-search" for="clienteSearch">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="clienteSearch" placeholder="Buscar por nome, site ou CNPJ..." autocomplete="off">
+              <button type="button" class="clientes-clear" id="clienteClear" aria-label="Limpar busca" hidden><i class="fa-solid fa-xmark"></i></button>
+            </label>
+            <div class="clientes-contador">
+              <i class="fa-solid fa-users"></i>
+              <span class="clientes-count"><strong id="cliCount">0</strong> de <span id="cliTotal">0</span> clientes</span>
+            </div>
+          </div>
           <nav class="clientes-letras" id="clientesLetras" aria-label="Índice alfabético" hidden></nav>
         </div>
 
@@ -61,16 +143,23 @@
   <script src="assets/js/cookies.js"></script>
   <script src="assets/js/scroll-reveal.js?v=20260915b"></script>
 
-  <script type="module" src="assets/js/clientes.js?v=20261210"></script>
+  <!-- clientes-ui.js (ES5) monta os cards e a busca. Navegadores modernos
+       carregam os dados pelo Firebase (clientes.js, module); os antigos
+       (ex.: Chrome 49 no Windows XP) ignoram o module e usam
+       clientes-legacy.js (nomodule), que le data/clientes.json. -->
+  <script src="assets/js/clientes-ui.js?v=20261210"></script>
+  <script type="module" src="assets/js/clientes.js?v=20261210c"></script>
+  <script nomodule src="assets/js/clientes-legacy.js?v=20261210"></script>
 
   <script>
     (function () {
       var btn = document.getElementById("back-to-top");
       window.addEventListener("scroll", function () {
-        btn.classList.toggle("visible", window.scrollY > 400);
+        btn.classList.toggle("visible", (window.pageYOffset || 0) > 400);
       });
       btn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+        catch (e) { window.scrollTo(0, 0); }
       });
     })();
   </script>
