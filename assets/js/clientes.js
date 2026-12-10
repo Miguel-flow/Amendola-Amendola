@@ -175,6 +175,29 @@ function renderizar(clientes) {
   });
   filter();
 
+  // Destaca no indice a letra que esta na tela.
+  const toolbar = document.querySelector(".clientes-toolbar");
+  let agendado = false;
+  function letraAtual() {
+    agendado = false;
+    const limite = toolbar.getBoundingClientRect().bottom + 40;
+    let atual = null;
+    groups.forEach((g) => {
+      if (!g.sep.hidden && g.sep.getBoundingClientRect().top <= limite) atual = g;
+    });
+    groups.forEach((g) => g.btn.classList.toggle("is-atual", g === atual));
+    if (atual && letras.scrollWidth > letras.clientWidth) {
+      const b = atual.btn;
+      const alvo = b.offsetLeft - (letras.clientWidth - b.offsetWidth) / 2;
+      if (Math.abs(letras.scrollLeft - alvo) > 4) letras.scrollLeft = alvo;
+    }
+  }
+  window.addEventListener("scroll", () => {
+    if (!agendado) { agendado = true; requestAnimationFrame(letraAtual); }
+  }, { passive: true });
+  input.addEventListener("input", letraAtual);
+  letraAtual();
+
   // Sem o scroll-reveal novo (ex.: versao antiga em cache), mostra os cards
   // direto em vez de deixa-los invisiveis.
   if (window.srObserve) window.srObserve(grid);
