@@ -118,6 +118,20 @@ function init() {
     fl.addColorStop(1, `rgba(${c1},${theme.dark ? 0.35 : 0.28})`);
     g.fillStyle = fl;
     g.fillRect(0, 330, 1024, 182);
+    // manchas de luz laranja: halo atrás do símbolo e brilhos nos cantos
+    const blush = (x, y, r, a) => {
+      const b = g.createRadialGradient(x, y, 0, x, y, r);
+      b.addColorStop(0, `rgba(247,150,51,${a})`);
+      b.addColorStop(0.45, `rgba(247,150,51,${a * 0.35})`);
+      b.addColorStop(1, 'rgba(247,150,51,0)');
+      g.fillStyle = b;
+      g.fillRect(0, 0, 1024, 512);
+    };
+    const k = theme.dark ? 1.4 : 1;
+    blush(spot.x * 1024, spot.y * 512 + 10, 300, 0.16 * k);
+    blush(1024, 0, 420, 0.13 * k);
+    blush(0, 512, 380, 0.12 * k);
+    blush(1024, 512, 300, 0.08 * k);
     bgTex.needsUpdate = true;
   }
   paintBg();
@@ -368,7 +382,7 @@ function init() {
     void main(){
       float r = length(gl_PointCoord - 0.5);
       if (r > 0.5) discard;
-      vec3 col = vKind < 0.22 ? uOrange : (vKind < 0.62 ? uSilver : uWhite);
+      vec3 col = vKind < 0.36 ? uOrange : (vKind < 0.7 ? uSilver : uWhite);
       gl_FragColor = vec4(col, smoothstep(0.5, 0.15, r) * vAlpha);
       #include <colorspace_fragment>
     }`;
@@ -416,7 +430,7 @@ function init() {
     const pts = new THREE.Points(g, keep(new THREE.ShaderMaterial({ uniforms, vertexShader: pointsVS, fragmentShader: pointsFS, transparent: true, depthWrite: false })));
 
     // linhas luminosas laranja acompanhando 2 curvas de cada onda
-    const GU = low ? 420 : 900, rows = ri % 2 ? [0.5] : [0.3, 0.7];
+    const GU = low ? 420 : 900, rows = low ? (ri % 2 ? [0.5] : [0.3, 0.7]) : (ri % 2 ? [0.2, 0.5, 0.8] : [0.15, 0.3, 0.7, 0.85]);
     const guv = new Float32Array(GU * rows.length * 2), grnd = new Float32Array(GU * rows.length);
     rows.forEach((row, r) => {
       const off = Math.random();
@@ -438,6 +452,133 @@ function init() {
     BLOOM.push(glow);
   });
   scene.add(waveGroup);
+
+  /* =====================================================================
+     EFEITOS LARANJA EXTRAS: halo atrás do símbolo, ondas de luz saindo
+     da plataforma, partículas flutuantes e feixes de luz cruzando o fundo
+     ===================================================================== */
+  // halo laranja respirando atrás do símbolo
+  const halo = new THREE.Mesh(
+    keep(new THREE.PlaneGeometry(1, 1)),
+    keep(new THREE.MeshBasicMaterial({
+      map: radialTexture([[0, 'rgba(255,160,70,0.6)'], [0.3, 'rgba(255,150,60,0.28)'], [0.62, 'rgba(255,140,50,0.07)'], [1, 'rgba(255,140,50,0)']]),
+      transparent: true, depthWrite: false, toneMapped: false, opacity: 0
+    }))
+  );
+  halo.renderOrder = -1;
+  scene.add(halo);
+
+  // ondas de luz que se expandem a partir da base da plataforma
+  const SHOCK = 3;
+  const shocks = Array.from({ length: SHOCK }, () => {
+    const m = new THREE.Mesh(
+      keep(new THREE.RingGeometry(1, 1.012, seg)),
+      keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(BRAND_ORANGE), transparent: true, opacity: 0, toneMapped: false, side: THREE.DoubleSide, depthWrite: false }))
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.position.y = -0.258;
+    platform.add(m);
+    BLOOM.push(m);
+    return m;
+  });
+
+  // partículas laranja flutuando para cima (bokeh), calculadas na GPU
+  const fxUniforms = {
+    uTime: waveUniforms.uTime, uIntro: waveUniforms.uIntro, uText: waveUniforms.uText,
+    uSize: waveUniforms.uSize, uHalf: { value: new THREE.Vector2(6, 3.3) },
+    uOrange: { value: new THREE.Color('#ff9a3c') }, uWarm: { value: new THREE.Color('#ffc27a') }
+  };
+  const PN = low ? 110 : 260;
+  const pSeed = new Float32Array(PN * 4);
+  for (let i = 0; i < PN * 4; i++) pSeed[i] = Math.random();
+  const pGeo = keep(new THREE.BufferGeometry());
+  pGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PN * 3), 3));
+  pGeo.setAttribute('aSeed', new THREE.BufferAttribute(pSeed, 4));
+  const sparks = new THREE.Points(pGeo, keep(new THREE.ShaderMaterial({
+    uniforms: fxUniforms, transparent: true, depthWrite: false,
+    vertexShader: /* glsl */`
+      attribute vec4 aSeed;
+      uniform float uTime, uIntro, uSize; uniform vec2 uHalf; uniform vec4 uText;
+      varying float vAlpha; varying float vWarm;
+      void main(){
+        float z = mix(-4.0, 1.5, aSeed.z);
+        float sc = (12.0 - z) / 12.0;
+        float spd = 0.08 + aSeed.w * 0.16;
+        float y = mod(aSeed.y * 2.0 * uHalf.y * sc * 1.2 + uTime * spd, 2.0 * uHalf.y * sc * 1.2) - uHalf.y * sc * 1.2;
+        float x = (aSeed.x * 2.0 - 1.0) * uHalf.x * sc * 1.05 + sin(uTime * (0.3 + aSeed.w * 0.4) + aSeed.y * 6.28) * 0.18;
+        vec4 mv = modelViewMatrix * vec4(x, y, z, 1.0);
+        vec4 clip = projectionMatrix * mv;
+        gl_Position = clip;
+        float tw = 0.55 + 0.45 * sin(uTime * (1.2 + aSeed.x * 2.0) + aSeed.z * 20.0);
+        gl_PointSize = uSize * (2.0 + aSeed.w * 4.5) * (12.0 / -mv.z);
+        vec2 n = clip.xy / clip.w;
+        vec2 a = smoothstep(uText.xy - 0.08, uText.xy + 0.04, n) * (1.0 - smoothstep(uText.zw - 0.04, uText.zw + 0.08, n));
+        float edgeY = smoothstep(1.05, 0.75, abs(n.y));
+        vAlpha = tw * uIntro * (1.0 - 0.9 * a.x * a.y) * edgeY * (0.5 + 0.5 * aSeed.w);
+        vWarm = aSeed.x;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 uOrange, uWarm;
+      varying float vAlpha; varying float vWarm;
+      void main(){
+        float r = length(gl_PointCoord - 0.5);
+        if (r > 0.5 || vAlpha < 0.01) discard;
+        float core = smoothstep(0.5, 0.0, r);
+        gl_FragColor = vec4(mix(uOrange, uWarm, vWarm * 0.5), core * core * vAlpha);
+        #include <colorspace_fragment>
+      }`
+  })));
+  sparks.frustumCulled = false;
+  scene.add(sparks);
+  BLOOM.push(sparks);
+
+  // feixes de luz laranja (cometas) cruzando o fundo em diagonal, longe do texto
+  const STREAK_N = low ? 3 : 6;
+  const streakTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 16;
+    const g = c.getContext('2d');
+    const lg = g.createLinearGradient(0, 0, 256, 0);
+    lg.addColorStop(0, 'rgba(247,150,51,0)');
+    lg.addColorStop(0.75, 'rgba(247,150,51,0.55)');
+    lg.addColorStop(0.97, 'rgba(255,214,160,1)');
+    lg.addColorStop(1, 'rgba(255,214,160,0)');
+    g.fillStyle = lg;
+    g.fillRect(0, 0, 256, 16);
+    const vg = g.createLinearGradient(0, 0, 0, 16);
+    vg.addColorStop(0, 'rgba(0,0,0,1)'); vg.addColorStop(0.5, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,1)');
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = vg;
+    g.fillRect(0, 0, 256, 16);
+    const t = keep(new THREE.CanvasTexture(c));
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const streakGeo = keep(new THREE.PlaneGeometry(1, 1));
+  const streaks = Array.from({ length: STREAK_N }, (_, i) => {
+    const m = new THREE.Mesh(streakGeo, keep(new THREE.MeshBasicMaterial({
+      map: streakTex, transparent: true, depthWrite: false, toneMapped: false, opacity: 0
+    })));
+    m.userData = { t: -i * 1.7 - Math.random() * 2, dur: 1, band: i % 3 };
+    m.visible = false;
+    scene.add(m);
+    BLOOM.push(m);
+    return m;
+  });
+  const V3 = new THREE.Vector3();
+  function resetStreak(m) {
+    const d = m.userData;
+    d.dur = 2.2 + Math.random() * 1.6;
+    d.t = -(1.5 + Math.random() * 4.5);
+    // faixas: topo, base e coluna do símbolo (nunca sobre o texto)
+    const yBand = d.band === 0 ? 0.62 + Math.random() * 0.3 : d.band === 1 ? -0.95 + Math.random() * 0.25 : -0.2 + Math.random() * 0.6;
+    const xMax = d.band === 2 ? -0.15 : 1.0;
+    d.ang = (Math.random() < 0.5 ? 1 : -1) * (0.12 + Math.random() * 0.22);
+    d.len = 1.4 + Math.random() * 1.8;
+    d.y = yBand; d.xMax = xMax;
+    d.z = -1.5 - Math.random() * 2.5;
+  }
+  streaks.forEach((m) => { const t0 = m.userData.t; resetStreak(m); m.userData.t = t0; });
 
   /* =====================================================================
      BLOOM SELETIVO: renderiza só os elementos luminosos, desfoca e
@@ -527,6 +668,10 @@ function init() {
     }
     waveUniforms.uSize.value = 2.0 * renderer.getPixelRatio();
     waveUniforms.uStretch.value = Math.max(0.5, Math.min(1.25, W / H / 1.9));
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * CAM_Z;
+    fxUniforms.uHalf.value.set(halfH * camera.aspect, halfH);
+    halo.position.set(stageC.x, stageC.y + S * 0.08, -0.8);
+    halo.scale.setScalar(S * 1.25);
   }
 
   /* =====================================================================
@@ -629,6 +774,38 @@ function init() {
     waveT += dt * (reduceMotion ? 0 : intro.flow);
     waveUniforms.uTime.value = waveT + 3.0;
     waveUniforms.uIntro.value = intro.waves;
+
+    // efeitos laranja extras
+    const halfH = fxUniforms.uHalf.value.y, halfW = fxUniforms.uHalf.value.x;
+    halo.material.opacity = (0.55 + 0.25 * pulse) * intro.sym * (theme.dark ? 1.25 : 1);
+    halo.scale.setScalar(S * (1.2 + 0.06 * pulse));
+    const SHOCK_T = 4.2;
+    shocks.forEach((m, i) => {
+      const ph = reduceMotion ? (i + 0.5) / SHOCK : ((t / SHOCK_T) + i / SHOCK) % 1;
+      const r = 1.1 + ph * 2.0;
+      m.scale.set(r, r, 1);
+      m.material.opacity = Math.pow(1 - ph, 1.4) * Math.min(1, ph * 8) * 0.75 * p;
+    });
+    streaks.forEach((m) => {
+      const d = m.userData;
+      if (reduceMotion) { m.visible = false; return; }
+      d.t += dt * intro.flow;
+      if (d.t > d.dur) resetStreak(m);
+      if (d.t < 0) { m.visible = false; return; }
+      const q = d.t / d.dur;
+      const sz = (12 - d.z) / 12;
+      const x0 = -1.15 * halfW * sz, x1 = d.xMax * halfW * sz;
+      const ease = q * q * (3 - 2 * q);
+      const x = x0 + (x1 - x0) * ease;
+      const y = d.y * halfH * sz + Math.tan(d.ang) * (x - x0);
+      const len = d.len * Math.min(1, q * 4);
+      V3.set(Math.cos(d.ang), Math.sin(d.ang), 0);
+      m.position.set(x - V3.x * len / 2, y - V3.y * len / 2, d.z);
+      m.rotation.set(0, 0, d.ang);
+      m.scale.set(len, 0.06, 1);
+      m.material.opacity = Math.sin(Math.PI * q) * 0.9 * intro.waves;
+      m.visible = true;
+    });
 
     render();
 

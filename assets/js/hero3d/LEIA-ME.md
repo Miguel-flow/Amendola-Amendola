@@ -3,7 +3,7 @@
 O site carrega só `assets/js/hero3d.min.js` (já pronto, não precisa compilar nada para publicar).
 
 Esta pasta guarda o código-fonte:
-- `main.js`: cena 3D (símbolo extrudado girando 360° a cada 15 s, plataforma com LED embutido e reflexo, ondas de pontos com linhas luminosas, bloom seletivo, entrada com GSAP).
+- `main.js`: cena 3D (símbolo extrudado girando 360° a cada 15 s, plataforma com LED embutido e reflexo, ondas de pontos com linhas luminosas, efeitos laranja no fundo (halo atrás do símbolo, ondas de luz saindo da plataforma, partículas flutuantes e feixes de luz), bloom seletivo, entrada com GSAP).
 - `logo-shape.js`: contorno do símbolo, vetorizado a partir de `assets/img/logo grande.png`.
 
 Para alterar e gerar o `.min.js` de novo (precisa de Node.js):
