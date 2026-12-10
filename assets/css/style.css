@@ -1383,6 +1383,23 @@ html.i18n-carregando body {
   z-index: 0;
 }
 
+/* transição suave do fundo do hero para a seção seguinte (sem corte reto) */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(110px, 22%, 220px);
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--bg-section) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg-section) 55%, transparent) 45%,
+    color-mix(in srgb, var(--bg-section) 88%, transparent) 75%,
+    var(--bg-section) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 html.hero-3d-ready #waves-canvas { display: none; }
 html.hero-3d-off #hero-gl { display: none; }
 
