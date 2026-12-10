@@ -62,10 +62,10 @@ html.dark-mode .clientes-header::before { opacity: 0.55; }
     max-width: 1200px;
     margin: 0 auto 32px;
     position: sticky;
-    top: 92px;
+    top: 106px;
     z-index: 40;
     padding: 12px 16px;
-    border-radius: 999px;
+    border-radius: 24px;
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.72);
     -webkit-backdrop-filter: blur(14px);
@@ -95,7 +95,7 @@ html.dark-mode .clientes-toolbar {
 
 .clientes-search input {
     width: 100%;
-    padding: 12px 18px 12px 46px;
+    padding: 12px 44px 12px 46px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--bg-light);
@@ -121,6 +121,90 @@ html.dark-mode .clientes-search input { background: var(--bg-card); }
 
 .clientes-count strong { color: var(--orange); }
 
+/* Botao de limpar a busca */
+.clientes-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clientes-clear[hidden] { display: none; }
+
+.clientes-clear i {
+    position: static;
+    transform: none;
+    pointer-events: none;
+}
+
+.clientes-clear:hover,
+.clientes-clear:focus-visible {
+    background: var(--orange-soft);
+    color: var(--orange);
+    outline: none;
+}
+
+/* Indice A-Z */
+.clientes-letras {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.clientes-letras[hidden] { display: none; }
+
+.letra-link {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.letra-link:hover,
+.letra-link:focus-visible {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    outline: none;
+}
+
+html.dark-mode .letra-link:hover,
+html.dark-mode .letra-link:focus-visible { color: var(--orange); }
+
+.letra-link.is-off {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Trecho buscado em destaque no nome */
+.cliente-name mark {
+    background: var(--orange-soft);
+    color: inherit;
+    border-radius: 4px;
+    padding: 0 2px;
+    box-shadow: inset 0 -2px 0 rgba(255, 152, 0, 0.55);
+}
+
 /* Grid de cards */
 .clientes-grid {
     display: grid;
@@ -140,7 +224,22 @@ html.dark-mode .clientes-search input { background: var(--bg-card); }
     display: flex;
     flex-direction: column;
     gap: 18px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease,
+                opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-stagger, 0ms);
+}
+
+/* Entrada suave dos cards (antes o fade era instantaneo) */
+.sr-on .cliente-card[data-sr]:not(.sr-visible) {
+    transform: translateY(18px);
+}
+
+.sr-on .cliente-card[data-sr].sr-visible {
+    animation: cliente-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-stagger, 0ms) backwards;
+}
+
+@keyframes cliente-in {
+    from { transform: translateY(18px); }
+    to   { transform: none; }
 }
 
 .cliente-card[hidden] { display: none; }
@@ -208,7 +307,8 @@ html.dark-mode .cliente-badge { color: var(--orange); }
     overflow-wrap: anywhere;
 }
 
-.cliente-meta > a:hover { color: var(--orange); }
+.cliente-meta > a:hover,
+.cliente-meta > a:focus-visible { color: var(--orange); outline: none; }
 
 .cliente-meta i {
     flex: 0 0 16px;
@@ -229,8 +329,8 @@ html.dark-mode .cliente-badge { color: var(--orange); }
 .cliente-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 4px;
+    gap: 8px;
+    padding-top: 16px;
     border-top: 1px solid var(--border);
     margin-top: auto;
 }
@@ -260,6 +360,11 @@ html.dark-mode .cliente-badge { color: var(--orange); }
 }
 
 .sys-link:hover i { color: #fff !important; }
+
+.sys-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
 
 /* Ordem fixa dos sistemas em todos os cards */
 .sys-flow       { order: 1; }
@@ -304,6 +409,9 @@ html.dark-mode .sys-trib       { color: #facc15; }
 
 .letter-sep:first-child { margin-top: 0; }
 
+/* Ao pular pelo indice A-Z, a letra para abaixo do menu + barra de busca */
+.letter-sep { scroll-margin-top: 250px; }
+
 .letter-sep[hidden] { display: none; }
 
 .letter-sep .letter {
@@ -343,10 +451,208 @@ html.dark-mode .letter-sep .letter { color: var(--orange); }
 @media (max-width: 768px) {
     .clientes-header h2 { font-size: 30px; }
     .clientes-section { padding: 110px 0 80px; }
-    .clientes-toolbar { justify-content: center; }
+    .clientes-toolbar {
+        justify-content: center;
+        top: 96px;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 20px;
+    }
+    .clientes-search { flex-basis: 100%; max-width: none; }
+    .clientes-letras {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-top: 8px;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+        mask-image: linear-gradient(90deg, #000 88%, transparent);
+    }
+    .clientes-letras::-webkit-scrollbar { display: none; }
+    .letra-link { flex: 0 0 auto; }
+    .letter-sep { scroll-margin-top: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sr-on .cliente-card[data-sr].sr-visible { animation: none; }
+    .sr-on .cliente-card[data-sr]:not(.sr-visible) { transform: none; }
 }
 
 @media (max-width: 520px) {
     .clientes-grid { grid-template-columns: 1fr; }
     .cliente-card { padding: 20px; }
+}
+
+/* =========================================================
+   Acabamento visual (2026-12) - mesmo layout, mais refinado
+   ========================================================= */
+
+/* Brilho suave atrás do título */
+.clientes-section { position: relative; overflow-x: clip; }
+
+.clientes-section::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    width: min(900px, 90vw);
+    height: 420px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 152, 0, 0.10), transparent);
+    pointer-events: none;
+}
+
+html.dark-mode .clientes-section::before {
+    background: radial-gradient(closest-side, rgba(255, 152, 0, 0.08), transparent);
+}
+
+.clientes-section > .container { position: relative; }
+
+.clientes-header h2 {
+    background: linear-gradient(180deg, var(--text) 55%, color-mix(in srgb, var(--text) 70%, var(--orange)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Card */
+.cliente-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 0;
+    gap: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+html.dark-mode .cliente-card {
+    background: linear-gradient(180deg, #212123, #1b1b1d);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Faixa fina laranja no topo que cresce no hover */
+.cliente-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cliente-card:hover::before,
+.cliente-card:focus-within::before { transform: scaleX(1); }
+
+.cliente-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 152, 0, 0.45);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 48px rgba(15, 23, 42, 0.12);
+}
+
+html.dark-mode .cliente-card:hover {
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 152, 0, 0.18);
+}
+
+/* Cabeçalho do card com leve lavado laranja */
+.cliente-top {
+    padding: 22px 22px 16px;
+    background: linear-gradient(180deg, rgba(255, 152, 0, 0.06), transparent);
+}
+
+.cliente-badge {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    border: 0;
+    color: #fff;
+    font-size: 15px;
+    background: linear-gradient(145deg, #ffb24d, var(--orange) 45%, var(--orange-dark));
+    box-shadow: 0 6px 14px rgba(232, 117, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark-mode .cliente-badge { color: #fff; }
+
+.cliente-card:hover .cliente-badge { transform: scale(1.06) rotate(-3deg); }
+
+.cliente-name { font-size: 17.5px; }
+
+/* Dados (site, telefone, CNPJ) num bloco discreto */
+.cliente-meta {
+    margin: 0 22px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid var(--border);
+    gap: 8px;
+}
+
+html.dark-mode .cliente-meta { background: rgba(255, 255, 255, 0.03); }
+
+.cliente-meta:not(:has(> *)) { display: none; }
+
+/* Botões dos sistemas */
+.cliente-links {
+    margin: auto 0 0;
+    padding: 16px 22px 22px;
+    border-top: 0;
+    gap: 8px;
+}
+
+.sys-link {
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sys-link:hover { box-shadow: 0 6px 14px rgba(232, 117, 0, 0.25); }
+
+/* Separador de letra */
+.letter-sep { margin: 30px 0 2px; }
+
+.letter-sep .letter {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(145deg, #ffb24d, var(--orange) 45%, var(--orange-dark));
+    box-shadow: 0 8px 18px rgba(232, 117, 0, 0.25);
+}
+
+html.dark-mode .letter-sep .letter { color: #fff; }
+
+.letter-sep .line {
+    background: linear-gradient(90deg, rgba(255, 152, 0, 0.45), var(--border) 30%, transparent);
+}
+
+.letter-sep .letter-count {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+}
+
+html.dark-mode .letter-sep .letter-count { color: var(--orange); }
+
+/* Índice A-Z: letra ativa em destaque */
+.letra-link.is-atual {
+    background: var(--orange);
+    color: #fff;
+}
+
+@media (max-width: 520px) {
+    .cliente-top { padding: 18px 18px 14px; }
+    .cliente-meta { margin: 0 18px; }
+    .cliente-links { padding: 14px 18px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cliente-card::before,
+    .cliente-badge { transition: none; }
 }
