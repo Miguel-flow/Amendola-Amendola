@@ -62,10 +62,10 @@ html.dark-mode .clientes-header::before { opacity: 0.55; }
     max-width: 1200px;
     margin: 0 auto 32px;
     position: sticky;
-    top: 92px;
+    top: 106px;
     z-index: 40;
     padding: 12px 16px;
-    border-radius: 999px;
+    border-radius: 24px;
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.72);
     -webkit-backdrop-filter: blur(14px);
@@ -95,7 +95,7 @@ html.dark-mode .clientes-toolbar {
 
 .clientes-search input {
     width: 100%;
-    padding: 12px 18px 12px 46px;
+    padding: 12px 44px 12px 46px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--bg-light);
@@ -121,6 +121,90 @@ html.dark-mode .clientes-search input { background: var(--bg-card); }
 
 .clientes-count strong { color: var(--orange); }
 
+/* Botao de limpar a busca */
+.clientes-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clientes-clear[hidden] { display: none; }
+
+.clientes-clear i {
+    position: static;
+    transform: none;
+    pointer-events: none;
+}
+
+.clientes-clear:hover,
+.clientes-clear:focus-visible {
+    background: var(--orange-soft);
+    color: var(--orange);
+    outline: none;
+}
+
+/* Indice A-Z */
+.clientes-letras {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.clientes-letras[hidden] { display: none; }
+
+.letra-link {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.letra-link:hover,
+.letra-link:focus-visible {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    outline: none;
+}
+
+html.dark-mode .letra-link:hover,
+html.dark-mode .letra-link:focus-visible { color: var(--orange); }
+
+.letra-link.is-off {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Trecho buscado em destaque no nome */
+.cliente-name mark {
+    background: var(--orange-soft);
+    color: inherit;
+    border-radius: 4px;
+    padding: 0 2px;
+    box-shadow: inset 0 -2px 0 rgba(255, 152, 0, 0.55);
+}
+
 /* Grid de cards */
 .clientes-grid {
     display: grid;
@@ -140,7 +224,22 @@ html.dark-mode .clientes-search input { background: var(--bg-card); }
     display: flex;
     flex-direction: column;
     gap: 18px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease,
+                opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-stagger, 0ms);
+}
+
+/* Entrada suave dos cards (antes o fade era instantaneo) */
+.sr-on .cliente-card[data-sr]:not(.sr-visible) {
+    transform: translateY(18px);
+}
+
+.sr-on .cliente-card[data-sr].sr-visible {
+    animation: cliente-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-stagger, 0ms) backwards;
+}
+
+@keyframes cliente-in {
+    from { transform: translateY(18px); }
+    to   { transform: none; }
 }
 
 .cliente-card[hidden] { display: none; }
@@ -208,7 +307,8 @@ html.dark-mode .cliente-badge { color: var(--orange); }
     overflow-wrap: anywhere;
 }
 
-.cliente-meta > a:hover { color: var(--orange); }
+.cliente-meta > a:hover,
+.cliente-meta > a:focus-visible { color: var(--orange); outline: none; }
 
 .cliente-meta i {
     flex: 0 0 16px;
@@ -229,8 +329,8 @@ html.dark-mode .cliente-badge { color: var(--orange); }
 .cliente-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 4px;
+    gap: 8px;
+    padding-top: 16px;
     border-top: 1px solid var(--border);
     margin-top: auto;
 }
@@ -260,6 +360,11 @@ html.dark-mode .cliente-badge { color: var(--orange); }
 }
 
 .sys-link:hover i { color: #fff !important; }
+
+.sys-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
 
 /* Ordem fixa dos sistemas em todos os cards */
 .sys-flow       { order: 1; }
@@ -304,6 +409,9 @@ html.dark-mode .sys-trib       { color: #facc15; }
 
 .letter-sep:first-child { margin-top: 0; }
 
+/* Ao pular pelo indice A-Z, a letra para abaixo do menu + barra de busca */
+.letter-sep { scroll-margin-top: 250px; }
+
 .letter-sep[hidden] { display: none; }
 
 .letter-sep .letter {
@@ -343,7 +451,31 @@ html.dark-mode .letter-sep .letter { color: var(--orange); }
 @media (max-width: 768px) {
     .clientes-header h2 { font-size: 30px; }
     .clientes-section { padding: 110px 0 80px; }
-    .clientes-toolbar { justify-content: center; }
+    .clientes-toolbar {
+        justify-content: center;
+        top: 96px;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 20px;
+    }
+    .clientes-search { flex-basis: 100%; max-width: none; }
+    .clientes-letras {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-top: 8px;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+        mask-image: linear-gradient(90deg, #000 88%, transparent);
+    }
+    .clientes-letras::-webkit-scrollbar { display: none; }
+    .letra-link { flex: 0 0 auto; }
+    .letter-sep { scroll-margin-top: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sr-on .cliente-card[data-sr].sr-visible { animation: none; }
+    .sr-on .cliente-card[data-sr]:not(.sr-visible) { transform: none; }
 }
 
 @media (max-width: 520px) {

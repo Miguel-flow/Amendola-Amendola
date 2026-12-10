@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Amêndola &amp; Amêndola - Clientes</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261023">
-  <link rel="stylesheet" href="assets/css/clientes.css?v=20260717">
+  <link rel="stylesheet" href="assets/css/clientes.css?v=20261210">
   <link rel="stylesheet" href="assets/css/cookies.css?v=20260709">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
@@ -31,8 +31,10 @@
           <label class="clientes-search" for="clienteSearch">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="clienteSearch" placeholder="Buscar por nome, site ou CNPJ..." autocomplete="off">
+            <button type="button" class="clientes-clear" id="clienteClear" aria-label="Limpar busca" hidden><i class="fa-solid fa-xmark"></i></button>
           </label>
           <span class="clientes-count"><strong id="cliCount">0</strong> de <span id="cliTotal">0</span> clientes</span>
+          <nav class="clientes-letras" id="clientesLetras" aria-label="Índice alfabético" hidden></nav>
         </div>
 
         <div class="clientes-grid" id="clientesGrid"></div>
@@ -59,7 +61,7 @@
   <script src="assets/js/cookies.js"></script>
   <script src="assets/js/scroll-reveal.js?v=20260915b"></script>
 
-  <script type="module" src="assets/js/clientes.js?v=20260915b"></script>
+  <script type="module" src="assets/js/clientes.js?v=20261210"></script>
 
   <script>
     (function () {
