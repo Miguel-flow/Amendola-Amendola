@@ -31,7 +31,14 @@ function fallback() {
   }
 }
 
-function init() {
+// Devolve o controle ao navegador entre as etapas da montagem da cena, para a
+// página continuar respondendo a toques e cliques enquanto o 3D é preparado.
+const pause = () => new Promise((r) => {
+  if ('requestIdleCallback' in window) requestIdleCallback(() => r(), { timeout: 120 });
+  else setTimeout(r, 16);
+});
+
+async function init() {
   const hero = document.querySelector('.hero-section');
   const canvas = document.getElementById('hero-gl');
   const stage = document.getElementById('hero-stage');
@@ -46,6 +53,16 @@ function init() {
     (navigator.deviceMemory || 8) <= 4 ||
     conn.saveData === true;
 
+  // Material físico completo no computador. Em celular/aparelho fraco usa o
+  // MeshStandardMaterial (sem verniz/clearcoat e sem "sheen"): o shader é bem
+  // menor e compila muito mais rápido, que era o que travava a página.
+  const pbr = (p) => {
+    if (!low) return new THREE.MeshPhysicalMaterial(p);
+    const q = Object.assign({}, p);
+    ['clearcoat', 'clearcoatRoughness', 'sheen', 'sheenColor'].forEach((k) => delete q[k]);
+    return new THREE.MeshStandardMaterial(q);
+  };
+
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -54,9 +71,10 @@ function init() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.92;
   renderer.autoClear = false;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1.25 : 2));
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); fallback(); });
 
+  await pause();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
   const CAM_Z = 12;
@@ -72,6 +90,7 @@ function init() {
   scene.environmentIntensity = 0.3;
   room.dispose();
   pmrem.dispose();
+  await pause();
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.05);   // softbox principal
   keyLight.position.set(-3, 6, 8);
@@ -159,19 +178,19 @@ function init() {
   const swooshGeo = extrude(toShape(SWOOSH), S_DEPTH, 0.016, low ? 2 : 5);
 
   // laranja metálico acetinado (frente/verso) e laterais um pouco mais escuras
-  const matFace = keep(new THREE.MeshPhysicalMaterial({
+  const matFace = keep(pbr({
     color: '#ff7f0f', emissive: '#ff700a', emissiveIntensity: 0.1,
     metalness: 0.5, roughness: 0.38, envMapIntensity: 1.3,
     clearcoat: 0.35, clearcoatRoughness: 0.28, sheen: 0.3, sheenColor: new THREE.Color('#ffd2a0'),
     transparent: true, opacity: 0
   }));
-  const matSide = keep(new THREE.MeshPhysicalMaterial({
+  const matSide = keep(pbr({
     color: '#e8700e', emissive: '#b84e04', emissiveIntensity: 0.08,
     metalness: 0.7, roughness: 0.3, envMapIntensity: 2.0, clearcoat: 0.4,
     transparent: true, opacity: 0
   }));
   // prata metálica polida
-  const matSilver = keep(new THREE.MeshPhysicalMaterial({
+  const matSilver = keep(pbr({
     color: '#f4f6f8', metalness: 0.85, roughness: 0.14, envMapIntensity: 5.5,
     clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0
   }));
@@ -189,16 +208,17 @@ function init() {
   symbolSpin.add(spinPivot);
   scene.add(symbolRoot);
 
+  await pause();
   /* =====================================================================
      PLATAFORMA (fixa): Cylinder + Ring + Torus, materiais físicos
      ===================================================================== */
   const BLOOM = [];
   const platform = new THREE.Group();
-  const seg = low ? 80 : 160;
-  const silverMat = keep(new THREE.MeshPhysicalMaterial({
+  const seg = low ? 64 : 160;
+  const silverMat = keep(pbr({
     color: '#e6e9ec', metalness: 1, roughness: 0.26, envMapIntensity: 3.4, clearcoat: 0.6, clearcoatRoughness: 0.1
   }));
-  const whiteSatin = keep(new THREE.MeshPhysicalMaterial({
+  const whiteSatin = keep(pbr({
     color: '#ffffff', metalness: 0, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3,
     sheen: 0.4, sheenColor: new THREE.Color('#ffffff')
   }));
@@ -299,6 +319,7 @@ function init() {
   platform.add(floorShadow, floorGlow);
   scene.add(platform);
 
+  await pause();
   /* =====================================================================
      ONDAS 3D (pontos na GPU) + LINHAS LUMINOSAS
      ===================================================================== */
@@ -320,7 +341,7 @@ function init() {
     [[-9.5, 2.0, 2.9, -3.0], [0.4, 1.6, 3.1, 0.22], [0.9, 2.0, 0.5, -0.8]],
     [[3.0, 9.5, -0.6, -5.0], [0.9, 1.3, 4.4, 0.2], [1.2, 1.7, 0.7, 2.6]]
   ].slice(0, low ? 3 : 4);
-  const U = low ? 140 : 240, V = low ? 7 : 12;
+  const U = low ? 110 : 240, V = low ? 6 : 12;
 
   const ribbonGLSL = /* glsl */`
     uniform float uTime, uMouseStr, uIntro, uStretch;
@@ -416,7 +437,7 @@ function init() {
     const pts = new THREE.Points(g, keep(new THREE.ShaderMaterial({ uniforms, vertexShader: pointsVS, fragmentShader: pointsFS, transparent: true, depthWrite: false })));
 
     // linhas luminosas laranja acompanhando 2 curvas de cada onda
-    const GU = low ? 420 : 900, rows = ri % 2 ? [0.5] : [0.3, 0.7];
+    const GU = low ? 300 : 900, rows = ri % 2 ? [0.5] : [0.3, 0.7];
     const guv = new Float32Array(GU * rows.length * 2), grnd = new Float32Array(GU * rows.length);
     rows.forEach((row, r) => {
       const off = Math.random();
@@ -438,6 +459,7 @@ function init() {
     BLOOM.push(glow);
   });
   scene.add(waveGroup);
+  await pause();
 
   /* =====================================================================
      BLOOM SELETIVO: renderiza só os elementos luminosos, desfoca e
@@ -651,6 +673,11 @@ function init() {
   function stop() { running = false; cancelAnimationFrame(raf); }
   const still = () => { if (!running) frame(); };
 
+  // Compila os shaders em segundo plano (KHR_parallel_shader_compile) antes do
+  // primeiro quadro, em vez de travar a página no primeiro desenho.
+  try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); } catch (e) { /* segue sem */ }
+  await pause();
+
   if (theme.dark) {
     waveUniforms.uSilver.value.copy(cSilverD);
     waveUniforms.uWhite.value.copy(cWhiteD);
@@ -690,7 +717,7 @@ function init() {
 }
 
 function boot() {
-  try { init(); } catch (e) { console.error('[hero3d]', e); fallback(); }
+  init().catch((e) => { console.error('[hero3d]', e); fallback(); });
 }
 if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 500 });
 else setTimeout(boot, 1);
