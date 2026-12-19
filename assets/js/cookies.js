@@ -1,4 +1,16 @@
+// =====================================================================
+// cookies.js = aviso de cookies (LGPD). Usado em todas as páginas.
+// Guarda a escolha da pessoa no navegador (localStorage, chave
+// "amendola_cookie_consent_v2") e libera ou bloqueia conteúdo de
+// terceiros (ex.: mapa do Google) conforme a escolha.
+// O HTML da barra e da janela fica em assets/components/cookies.html.
+// Se este arquivo for removido: a barra de cookies aparece e não some
+// nunca (os botões não funcionam) e o mapa do Google não carrega.
+// =====================================================================
 function initCookies() {
+  // Nome da "gaveta" onde a escolha é guardada. Se mudar este nome (ou o
+    // "v2" abaixo), TODOS os visitantes veem a barra de cookies de novo,
+    // útil quando a política de privacidade mudar.
   const KEY = "amendola_cookie_consent_v2";
   const DEFAULT_CONSENT = {
     necessary: true,
@@ -7,6 +19,7 @@ function initCookies() {
     marketing: false
   };
 
+  // Lê a escolha guardada. Devolve null se a pessoa ainda não escolheu.
   function getConsent() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY));
@@ -47,6 +60,8 @@ function initCookies() {
     return !!(field && field.checked);
   }
 
+  // Cria o aviso "Conteúdo de terceiros bloqueado" que fica no lugar do
+    // mapa enquanto não há consentimento.
   function ensureEmbedPlaceholder(iframe) {
     const next = iframe.nextElementSibling;
     if (next && next.classList.contains("cookie-embed-placeholder")) return next;
@@ -71,6 +86,9 @@ function initCookies() {
     return placeholder;
   }
 
+  // Para cada iframe marcado (data-src ou data-cookie-category="functional"):
+    // com consentimento, copia data-src para src (carrega); sem, tira o src
+    // (não carrega nada do Google) e mostra o aviso.
   function applyThirdPartyEmbeds(functionalAllowed) {
     document.querySelectorAll("iframe[data-src], iframe[data-cookie-category='functional']").forEach((iframe) => {
       if (!iframe.dataset.src) {
@@ -93,6 +111,9 @@ function initCookies() {
     });
   }
 
+  // Aplica a escolha atual e avisa o resto do site pelo evento
+    // "amendolaCookieConsentChange" (útil se um dia entrar Google Analytics:
+    // ele só deve ser ligado quando analytics = true).
   function applyConsent() {
     const consent = getConsent() || DEFAULT_CONSENT;
     applyThirdPartyEmbeds(!!consent.functional);
@@ -106,6 +127,8 @@ function initCookies() {
     }));
   }
 
+  // Funções "window.xxx" são chamadas pelos onclick do cookies.html e pelo
+    // link "Cookies" do rodapé. Não renomeie sem renomear lá também.
   window.configurarCookies = function configurarCookies() {
     const overlay = document.getElementById("cookie-modal-overlay");
     if (!overlay) return;
@@ -169,6 +192,8 @@ function initCookies() {
     });
   }
 
+  // Se um mapa/iframe for adicionado depois (ex.: componente de contato que
+    // chega pelo loader.js), aplica a regra de consentimento nele também.
   const embedObserver = new MutationObserver((mutations) => {
     const hasNewEmbed = mutations.some((mutation) => Array.from(mutation.addedNodes).some((node) => {
       if (node.nodeType !== 1) return false;
@@ -187,6 +212,8 @@ function initCookies() {
   applyConsent();
 }
 
+// O cookies.html chega depois (via loader.js). Este "relógio" verifica a
+// cada 50 ms se a barra já está na página e só então inicia tudo.
 const waitCookies = setInterval(() => {
   if (document.getElementById("cookie-banner")) {
     clearInterval(waitCookies);

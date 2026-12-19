@@ -10,6 +10,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
 import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const firebaseConfig = {
+  // Se colocar "COLE_AQUI" em qualquer valor, o site para de usar o Firebase
+    // e passa a ler só os arquivos de data/ (modo offline).
   apiKey: "AIzaSyAeW1KWjvb5qmbls4Aj-GkX-BsJbziieWI",
   authDomain: "site-amendola.firebaseapp.com",
   projectId: "site-amendola",
@@ -22,6 +24,7 @@ export const configurado = !Object.values(firebaseConfig).includes("COLE_AQUI");
 export const app = configurado ? initializeApp(firebaseConfig) : null;
 export const db = app ? getFirestore(app) : null;
 
+// Lê o arquivo JSON local (ex.: data/clientes.json).
 async function carregarLocal(arquivoLocal) {
   const resposta = await fetch(arquivoLocal, { cache: "no-cache" });
   if (!resposta.ok) throw new Error(`Erro ao carregar ${arquivoLocal}`);

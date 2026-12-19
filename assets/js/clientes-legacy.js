@@ -8,6 +8,8 @@
 (function () {
   "use strict";
 
+  // Baixa um arquivo do servidor (modo antigo, sem fetch). O "_=" + hora no
+    // fim do endereço impede o navegador de usar uma cópia velha.
   function get(url, ok, falha) {
     var xhr = new XMLHttpRequest();
     xhr.open("GET", url + (url.indexOf("?") > -1 ? "&" : "?") + "_=" + new Date().getTime(), true);

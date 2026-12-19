@@ -1,3 +1,16 @@
+// =====================================================================
+// emunicipio-app.js = DEMONSTRAÇÃO do aplicativo e-Município dentro do
+// celular da página emunicipio.html (só imitação visual: nada aqui acessa
+// dados reais ou a internet).
+// - MODULOS: o conteúdo de cada tela (Ensino, Saúde, Folha, Portal...).
+//   Para mudar um texto ou item de uma tela, edite aqui.
+// - avisos: as notificações fictícias da aba de avisos.
+// - "cor" usa as cores --oc-<nome> definidas no emunicipio-app.css.
+// - "icone" usa o nome de um ícone Tabler já desenhado no emunicipio.html
+//   (<symbol id="ti-NOME">). Nome inexistente = ícone em branco.
+// Se remover este arquivo: o celular aparece, mas os toques não fazem nada.
+// ES5 puro (funciona no Chrome 49 / Windows XP): use var e function.
+// =====================================================================
 (function () {
   'use strict';
 
@@ -156,6 +169,9 @@
     el.style.setProperty('--mod-soft', 'var(--oc-' + cor + '-soft)');
   }
 
+  // Liga toda a demonstração: navegação entre telas (push = abre por cima,
+    // pop = volta), abas de baixo, relógio da barra de status e avisos.
+    // Procura o elemento com o atributo data-emapp no emunicipio.html.
   function init() {
     var app = document.querySelector('[data-emapp]');
     if (!app) return;
@@ -362,6 +378,7 @@
       });
     });
 
+    // Relógio do celular: atualiza a cada 30 s (30000 ms).
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
     renderAvisos();

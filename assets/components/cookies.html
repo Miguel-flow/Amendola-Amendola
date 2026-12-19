@@ -1,3 +1,14 @@
+<!--
+  AVISO DE COOKIES (LGPD), usado em todas as páginas (loader.js coloca no
+  <div id="cookies-area">). Duas partes:
+   1) #cookie-banner        = barra que aparece até a pessoa escolher.
+   2) #cookie-modal-overlay = janela "Preferências" com as chaves por categoria.
+  Os botões chamam funções do assets/js/cookies.js (aceitarCookies,
+  rejeitarCookies, configurarCookies, salvarCookies, fecharModal).
+  Os ids (cookie-banner, cookie-modal-overlay, functional, analytics,
+  marketing) são lidos pelo cookies.js: se mudar algum, a escolha da
+  pessoa deixa de ser salva ou a barra não some mais.
+-->
 <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de privacidade e cookies">
   <div class="cookie-content">
     <div class="cookie-badge" aria-hidden="true">
@@ -43,6 +54,9 @@
       <span>Retenção: varia por categoria e fornecedor, pelo tempo necessário à finalidade informada.</span>
     </div>
 
+    <!-- Categorias. "Necessários" fica sempre ligado (disabled = não dá para
+             desligar). "Funcionais" libera o mapa do Google (iframes com
+             data-cookie-category="functional"). -->
     <div class="cookie-options">
       <div class="cookie-option">
         <div>

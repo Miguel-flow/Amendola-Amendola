@@ -1,3 +1,11 @@
+/* =====================================================================
+   cookies.css = visual do aviso de cookies (barra de baixo) e da janela
+   "Preferências" (HTML em assets/components/cookies.html).
+   Usado em todas as páginas públicas. Se remover o <link> deste arquivo,
+   a barra e a janela aparecem sem formatação no fim da página.
+   ATENÇÃO: o bloco "html, body" logo abaixo vale para a PÁGINA INTEIRA
+   (tira margens e a rolagem lateral), não só para os cookies.
+   ===================================================================== */
 html,
 body {
   margin: 0 !important;

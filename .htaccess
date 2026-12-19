@@ -1,3 +1,10 @@
+# =====================================================================
+# .htaccess = configuracao para servidores APACHE (Linux).
+# O site hoje roda no IIS (Windows), que IGNORA este arquivo: quem vale
+# la e o web.config. Este fica guardado caso um dia o site va para um
+# servidor Apache. Alterar ou apagar nao muda nada no site atual.
+# Linhas que comecam com # sao comentarios.
+# =====================================================================
 DirectoryIndex index.html
 Options -MultiViews
 RewriteEngine On

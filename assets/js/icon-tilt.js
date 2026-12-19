@@ -1,3 +1,10 @@
+// =====================================================================
+// icon-tilt.js = efeito 3D nos quadrados de ícone (.icon-wrapper) das
+// páginas de cada sistema (sas, sia, sis...). O quadrado inclina até 7
+// graus seguindo o mouse e volta ao normal quando o mouse sai.
+// 14 = inclinação máxima total (+/- 7 graus); maior = inclina mais.
+// Se remover: os ícones ficam parados, nada mais muda.
+// =====================================================================
 (function () {
   'use strict';
   document.addEventListener('DOMContentLoaded', function () {

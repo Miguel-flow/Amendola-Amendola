@@ -1,3 +1,7 @@
+/* =====================================================================
+   Sistemas-global.css = usado só pela página sistemas.html (lista de
+   sistemas em "sanfona"/accordion). Mudanças aqui não afetam outras páginas.
+   ===================================================================== */
 /* Container principal */
 .accordion {
     font-family: var(--content-font, "Segoe UI", Roboto, Arial, sans-serif);

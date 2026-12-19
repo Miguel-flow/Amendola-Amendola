@@ -1,3 +1,12 @@
+// =====================================================================
+// phone-tilt.js = celular de demonstração da página e-Município.
+//  - Entrada: o celular gira "para dentro" quando a seção aparece.
+//  - No computador: inclina em 3D seguindo o mouse; sobre a tela do celular
+//    ele fica reto (o texto fica nítido e os cliques precisos).
+//  - No toque (celular/tablet): para de mexer enquanto a pessoa usa.
+// Respeita "reduzir movimento" do sistema (não anima nada).
+// Se remover: o celular aparece parado, a demonstração continua funcionando.
+// =====================================================================
 (function () {
   'use strict';
 
@@ -73,6 +82,7 @@
       // Sobre a tela o celular fica reto, para os cliques ficarem precisos e o texto nítido
       var overScreen = screen && screen.contains(e.target);
       var force = overScreen ? 0 : 1;
+      // 24 e 16 = força da inclinação lateral e vertical. Maior = inclina mais.
       targetRotY = relX * 24 * force;
       targetRotX = -relY * 16 * force;
       phone.classList.toggle('is-over-screen', !!overScreen);

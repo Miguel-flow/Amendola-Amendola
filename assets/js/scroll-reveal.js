@@ -1,3 +1,12 @@
+// =====================================================================
+// scroll-reveal.js = animação "aparecer ao rolar".
+// Todo elemento com o atributo data-sr começa invisível e surge suave
+// quando entra na tela (o CSS da animação fica no style.css, procure
+// "SCROLL REVEAL"). Variações: data-sr="up" (padrão, sobe), "left",
+// "right", "fade" (só esmaece). data-sr-delay="1..4" atrasa a entrada.
+// Se este arquivo for removido: tudo aparece direto, sem animação
+// (nada fica escondido, porque o CSS só esconde quando o script roda).
+// =====================================================================
 (function () {
   'use strict';
 
@@ -22,6 +31,9 @@
       }
     });
   }, {
+    // threshold 0.12 = aparece quando 12% do elemento está visível.
+        // rootMargin -48px = espera o elemento subir 48px além da borda de baixo.
+        // Aumentar esses números faz os elementos aparecerem mais "tarde".
     threshold: 0.12,
     rootMargin: '0px 0px -48px 0px'
   });

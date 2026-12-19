@@ -1,3 +1,12 @@
+// =====================================================================
+// ARQUIVO ANTIGO / SEM USO: nenhuma página carrega este arquivo hoje.
+// A lógica do menu de idiomas está no assets/components/loader.js
+// (função initFooter) e no assets/js/i18n.js.
+// Se incluir este arquivo numa página junto com o loader.js, o menu de
+// idiomas pode abrir e fechar no mesmo clique (dois códigos fazendo a
+// mesma coisa) e aparecem mensagens de teste no console.
+// Pode ser apagado do servidor sem efeito no site.
+// =====================================================================
 function initFooter() {
   const button = document.getElementById("langButton");
   const menu = document.getElementById("langMenu");

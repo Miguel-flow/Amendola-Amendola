@@ -12,6 +12,8 @@
 
   // Copia de SISTEMAS em assets/js/cadastros.js (usada so no modo antigo;
   // o modo moderno passa a lista original de cadastros.js).
+  // ATENÇÃO: se adicionar um sistema em cadastros.js, adicione aqui também,
+    // senão no Windows XP / Chrome 49 o botão desse sistema não aparece.
   var SISTEMAS_PADRAO = {
     flow:       { rotulo: "FlowDocs",      icone: "fa-file-signature" },
     integrador: { rotulo: "Integrador",    icone: "fa-plug" },
@@ -24,6 +26,8 @@
     trib:       { rotulo: "Tributos",      icone: "fa-landmark" }
   };
 
+  // Quantidade de colunas de cartões usada para calcular a animação em
+    // cascata (os cartões de uma mesma linha entram juntos).
   var COLUNAS = 3;
 
   function texto(v) { return v === null || v === undefined ? "" : String(v); }
@@ -131,6 +135,9 @@
       + '<i class="fa-solid ' + escapeHtml(icone) + '"></i><span>' + escapeHtml(rotulo) + "</span></a>";
   }
 
+  // Monta o HTML de um cartão de cliente (iniciais, nome, CNPJ, telefone,
+    // site e botões dos sistemas). Todo texto vindo do banco passa por
+    // escapeHtml (proteção); não remova essas chamadas.
   function montarCard(c, sistemas) {
     var card = document.createElement("article");
     card.className = "cliente-card";
@@ -170,6 +177,10 @@
     catch (e) { el.scrollIntoView(true); }
   }
 
+  // Ponto de entrada: recebe a lista de clientes e monta a página.
+    // Os ids abaixo (clienteSearch, clientesGrid, cliCount...) precisam existir
+    // no clientes.html; se mudar um id lá, mude aqui também, senão a página
+    // de clientes fica em branco.
   function iniciar(lista, sistemas) {
     sistemas = sistemas || SISTEMAS_PADRAO;
 
@@ -353,6 +364,7 @@
     else forEach(grid.querySelectorAll("[data-sr]"), function (el) { classe(el, "sr-visible", true); });
   }
 
+  // Mostra a mensagem de erro quando os dados não carregam.
   function erro() {
     var loading = document.getElementById("clientesLoading");
     var empty = document.getElementById("clientesEmpty");
@@ -363,5 +375,7 @@
     }
   }
 
+  // Deixa as funções disponíveis para clientes.js e clientes-legacy.js.
+    // Não renomeie "ClientesUI": os dois arquivos chamam por esse nome.
   window.ClientesUI = { iniciar: iniciar, erro: erro, compararNome: compararNome };
 })();

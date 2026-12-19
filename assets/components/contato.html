@@ -1,3 +1,11 @@
+<!--
+  BLOCO "FALE CONOSCO" (endereço, telefone, e-mail e mapa).
+  Aparece nas páginas que têm <div id="contato-area"> (o loader.js coloca aqui).
+  O mapa só carrega se a pessoa aceitar cookies "Funcionais": por isso o
+  endereço do mapa fica em data-src (e não em src). O cookies.js copia para
+  src quando há consentimento. Se trocar data-src por src, o mapa carrega
+  sem pedir consentimento (fora da LGPD).
+-->
 <section id="contato" class="contact-section">
     <div class="container">
         <div class="contact-grid">

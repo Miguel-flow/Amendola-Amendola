@@ -1,5 +1,12 @@
 // Painel admin: login (Firebase Authentication) + cadastro de clientes e
 // links rapidos (Firestore). Quem pode gravar e decidido em firestore.rules.
+// Usado só pelo painel.html. Fluxo: carrega > pede login > confere se o
+// e-mail tem permissão de admin > mostra as abas Clientes e Links.
+// O que é salvo aqui aparece nas páginas públicas clientes.html e
+// links.html (lido pelo firebase.js). Excluir no painel apaga de verdade
+// no banco (não há lixeira).
+// Os endereços gstatic.com/firebasejs/12.19.0 precisam ter a MESMA versão
+// dos que estão no firebase.js.
 import { app, db, configurado } from "./firebase.js";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut
@@ -19,6 +26,7 @@ let links = [];
 
 // ---------------------------------------------------------------- telas
 
+// Ids das "telas" do painel.html. Só uma aparece por vez (função mostrar).
 const TELAS = ["telaCarregando", "telaConfig", "telaLogin", "telaSemPermissao", "telaPainel"];
 
 function mostrar(tela) {

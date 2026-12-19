@@ -1,3 +1,10 @@
+/* =====================================================================
+   sistemas.css = visual das páginas de cada sistema (sas, sia, sis, scpi,
+   sip, sie, sse, sop, scim, sbb, flowdocs, lousadigital, emunicipio).
+   Mudanças aqui aparecem em TODAS essas páginas.
+   ATENÇÃO: este arquivo redefine as cores (:root) e é carregado junto
+   com o style.css; mudar uma cor aqui afeta só essas páginas.
+   ===================================================================== */
 :root {
   --bg: #f3f5f7;
   --bg-light: #ffffff;

@@ -1,3 +1,8 @@
+/* =====================================================================
+   links.css = usado pela página links.html (e pelo painel.html, para a
+   prévia dos cartões). As cores dos cartões (orange, teal, blue...) ficam
+   aqui; os nomes delas estão em assets/js/cadastros.js (CORES_LINK).
+   ===================================================================== */
 .links-page {
     background:
         linear-gradient(180deg, rgba(255, 152, 0, 0.08), transparent 330px),

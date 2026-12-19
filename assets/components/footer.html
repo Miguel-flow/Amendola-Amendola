@@ -1,3 +1,8 @@
+<!--
+  RODAPÉ, usado em TODAS as páginas (o loader.js coloca no <div id="footer-area">).
+  Aqui ficam: endereço/telefones, links, botão de modo escuro e o seletor
+  de idioma. Mudou aqui, muda no site inteiro.
+-->
 <footer class="tf-custom-footer">
     <div class="footer-container">
         <div class="footer-brand">
@@ -5,6 +10,8 @@
             <p>&copy; 2026 Amendola & Amendola</p>
         </div>
 
+        <!-- Endereço e contatos. Nos links tel: o número vai sem espaços e com +55.
+                     A classe phone-highlight deixa o número em destaque (laranja). -->
         <address class="footer-contact">
             <span>Rua Jean Carlos Mendes de Campos, 190 · Sales - SP</span>
             <span>CEP 14980-622</span>
@@ -13,6 +20,8 @@
             <a href="mailto:contato@amendolaeamendola.com.br">contato@amendolaeamendola.com.br</a>
         </address>
 
+        <!-- "Cookies" reabre a janela de preferências de cookies (função
+                     configurarCookies() do assets/js/cookies.js). -->
         <nav class="footer-nav">
             <a href="contato">Contato</a>
             <a href="politicadeprivacidade">Privacidade</a>
@@ -26,6 +35,9 @@
             
             <div class="v-line"></div>
 
+            <!-- Chave de MODO ESCURO. O id "darkModeToggle" é usado pelo loader.js
+                             (alterna e guarda a escolha no navegador). Se mudar o id, a chave
+                             para de funcionar. -->
             <button id="darkModeToggle" class="minimal-toggle" aria-label="Alternar Tema">
                 <span class="icon-sun">☀️</span>
                 <span class="toggle-track">
@@ -36,6 +48,11 @@
         </div>
 
         <div class="footer-bottom">
+            <!-- SELETOR DE IDIOMA. data-no-i18n = este trecho nunca é traduzido (os
+                             nomes dos idiomas ficam sempre na língua original). O data-lang de
+                             cada opção precisa existir em assets/i18n/<idioma>.json (pt-BR é o
+                             próprio texto do site, sem arquivo). Abrir/fechar: loader.js;
+                             trocar o idioma: i18n.js. -->
             <div class="lang-selector" id="langSelector" data-no-i18n>
                 <button type="button" id="langButton" class="lang-button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma / Language">
                     <i class="fa-solid fa-globe" aria-hidden="true"></i>

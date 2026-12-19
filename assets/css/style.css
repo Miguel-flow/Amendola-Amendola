@@ -1,3 +1,21 @@
+/* =====================================================================
+   style.css = VISUAL PRINCIPAL do site (usado em todas as páginas).
+   Ordem do arquivo: cores > base > menu > seções > rodapé > botões
+   flutuantes > animações > hero da home > transição entre páginas.
+   Os botões são finalizados pelo tema.css (carregado depois deste).
+
+   Dica: ao alterar este arquivo, mude o "?v=" do <link> dele nas páginas
+   para o visitante ver a mudança na hora (o navegador guarda o CSS por
+   1 dia). Comentários (como este) não afetam nada no visual.
+   ===================================================================== */
+
+/* ----- CORES DO MODO CLARO -----
+   Variáveis (--nome) usadas no site todo com var(--nome).
+   Mudar um valor aqui muda essa cor em TODO o site de uma vez.
+   Principais: --orange (laranja da marca), --orange-dark (laranja do
+   hover), --bg (fundo da página), --text (texto), --text-secondary
+   (texto cinza), --border (linhas finas). Apagar uma variável deixa sem
+   cor tudo que a usa. */
 :root {
   --bg: #f3f5f7;
   --bg-light: #ffffff;
@@ -32,6 +50,10 @@
   --shadow-medium: rgba(0, 0, 0, 0.15);
 }
 
+/* ----- CORES DO MODO ESCURO -----
+   Valem quando o <html> tem a classe "dark-mode" (chave do rodapé).
+   Só precisam estar aqui as cores que mudam no escuro; o resto herda do
+   modo claro acima. */
 html.dark-mode {
   --bg: #121212;
   --bg-light: #1b1b1d;
@@ -58,6 +80,9 @@ html.dark-mode {
   --f-border: rgba(255, 255, 255, 0.12);
 }
 
+/* ----- BASE -----
+   box-sizing: largura inclui borda e espaçamento (remover desalinha
+   muitos blocos). scroll-behavior: rolagem suave nos links "#". */
 *,
 *::before,
 *::after {
@@ -93,6 +118,8 @@ section p,
   letter-spacing: 0;
 }
 
+/* Caixa onde o menu é colocado: "sticky" deixa o menu grudado no topo ao
+   rolar. z-index 1000 mantém o menu por cima do resto. */
 #navbar {
   position: sticky;
   top: 0;
@@ -201,6 +228,8 @@ section p,
   transition: 0.3s;
 }
 
+/* MENU NO CELULAR: abaixo de 850px de largura os links somem e aparece o
+   botão hambúrguer; o menu abre como uma gaveta (classe "active"). */
 @media (max-width: 850px) {
   .mobile-menu-icon {
     display: flex;
@@ -249,6 +278,9 @@ section p,
 }
 
 /* ===== HERO - ABOUT AMENDOLA ===== */
+/* (Seção "about-amendola": estilo de um bloco com foto de fundo; não é
+   usado na home atual, mas pode estar em outras páginas. Apagar pode
+   afetar a página que usar a classe.) */
 .about-amendola {
   position: relative;
   overflow: hidden;
@@ -320,6 +352,8 @@ section p,
 }
 
 /* ===== CARDS ===== */
+/* Cartões "Por que escolher a Amendola?" da home. O efeito 3D do mouse
+   é feito por script no index.html; aqui ficam cor, borda e sombra. */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -378,6 +412,7 @@ section p,
 }
 
 /* ===== CTA SUPORTE ===== */
+/* Bloco laranja "Está com alguma dúvida...?" com o botão Chamados. */
 .cta-suporte {
   max-width: 1200px;
   margin: 0 auto;
@@ -471,6 +506,8 @@ section p,
 }
 
 /* ===== E-MUNICÍPIO ===== */
+/* Página emunicipio.html: lista de recursos e o celular 3D
+   (classes phone-*, animadas pelo assets/js/phone-tilt.js). */
 .emunicipio-section {
   padding: 100px 0;
   background-color: var(--bg-section);
@@ -798,6 +835,8 @@ section p,
 }
 
 /* ===== FOOTER ===== */
+/* Rodapé (HTML em assets/components/footer.html). As cores vêm das
+   variáveis --f-bg, --f-text e --f-border lá do começo do arquivo. */
 .tf-custom-footer {
   background-color: var(--f-bg);
   color: var(--f-text);
@@ -994,6 +1033,9 @@ html.dark-mode .icon-sun {
 }
 
 /* Seletor de idioma (a logica fica em assets/js/i18n.js) */
+/* html.i18n-carregando: esconde a página por até 2 s enquanto a tradução
+   chega, para o texto não "piscar" em português. Remover = a página
+   aparece em português e troca de idioma logo depois. */
 html.i18n-carregando body {
   visibility: hidden;
 }
@@ -1138,6 +1180,8 @@ html.i18n-carregando body {
 }
 
 /* ===== BACK TO TOP ===== */
+/* Botão "voltar ao topo": fica invisível até ganhar a classe "visible"
+   (posta pelo script da página após 400px de rolagem). */
 #back-to-top {
   position: fixed;
   bottom: 28px;
@@ -1171,6 +1215,8 @@ html.i18n-carregando body {
 }
 
 /* ===== WHATSAPP ===== */
+/* Botão verde flutuante do WhatsApp, com animação de "pulso".
+   Para mudar a posição na tela, altere bottom/right do .whatsapp-btn. */
 .whatsapp-btn {
   position: fixed;
   bottom: 20px;
@@ -1318,6 +1364,8 @@ html.i18n-carregando body {
 [data-sr-delay="4"] { transition-delay: 0.40s; }
 
 /* ===== HERO ENTRANCE ===== */
+/* Animação de entrada (sobe e aparece). Os números são: duração e atraso
+   em segundos. Atraso maior = o item entra mais tarde. */
 @keyframes heroUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -1330,6 +1378,7 @@ html.i18n-carregando body {
 .hero-actions      { animation: heroUp 0.6s ease-out 0.44s both; }
 
 /* ===== HERO LIMPO ===== */
+/* TOPO DA HOME (hero). #waves-canvas = fundo 2D de reserva. */
 .hero-section {
   position: relative;
   overflow: hidden;
@@ -1383,9 +1432,15 @@ html.i18n-carregando body {
   z-index: 0;
 }
 
+/* Classes colocadas no <html> pelo script do 3D:
+   hero-3d-pending = 3D carregando (esconde o símbolo estático);
+   hero-3d-ready   = 3D funcionando (esconde o fundo 2D e o símbolo estático);
+   hero-3d-off     = 3D indisponível (esconde o quadro do 3D). */
 html.hero-3d-ready #waves-canvas { display: none; }
 html.hero-3d-off #hero-gl { display: none; }
 
+/* Duas colunas: símbolo 3D à esquerda (42%) e textos à direita (58%).
+   Para mudar a proporção, altere os números 42fr / 58fr. */
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -1463,6 +1518,7 @@ html.hero-3d-ready .hero-stage-fallback { opacity: 0; }
   .hero-grid .hero-actions { animation: none; }
 }
 
+/* Hero no celular/tablet (até 860px): vira uma coluna só. */
 @media (max-width: 860px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1514,6 +1570,8 @@ html.hero-3d-ready .hero-stage-fallback { opacity: 0; }
   flex-wrap: wrap;
 }
 
+/* Botões principal (laranja) e secundário (contorno). O visual final
+   dos botões é definido pelo tema.css, que "ganha" destas regras. */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -1556,6 +1614,7 @@ html.hero-3d-ready .hero-stage-fallback { opacity: 0; }
 }
 
 /* ===== FEATURES SECTION ===== */
+/* Seção dos 3 cartões da home (título "Por que escolher..."). */
 .features-section {
   padding: 60px 40px 80px;
   background: var(--bg-section);

@@ -3,6 +3,10 @@
    Só muda os botões: cantos levemente arredondados (8px), cor sólida,
    sem brilho/sombra e sem "pular" no hover. Todo o resto do site
    (cores, cartões, animações, menu, fundo) continua igual.
+      Os "!important" garantem que estas regras ganhem das antigas do
+      style.css. Para mudar a COR dos botões, mude --orange / --orange-dark
+      no começo do style.css (vale para o site inteiro). Para cantos mais ou
+      menos redondos, mude os "8px" abaixo.
    Carregado por último em todas as páginas. Para desfazer, remova o
    <link> de tema.css.
    ===================================================================== */

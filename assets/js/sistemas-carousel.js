@@ -1,3 +1,14 @@
+// =====================================================================
+// sistemas-carousel.js = esteira de "Funcionalidades" nas páginas de cada
+// sistema (sas, sia, sis, scpi...). Os cartões deslizam sozinhos para a
+// esquerda sem parar; as setas avançam/voltam um cartão.
+// Como funciona: copia os cartões (clones) atrás dos originais e, quando
+// chega ao fim do primeiro conjunto, volta ao começo sem a pessoa perceber.
+// Velocidade: atributo data-carousel-speed na <section> (padrão 62 px por
+// segundo). Se remover este arquivo: os cartões ficam parados, lado a lado.
+// Usa sintaxe moderna (=>, crases): não roda no Chrome 49 / Windows XP
+// (lá os cartões só ficam parados).
+// =====================================================================
 (function () {
   function createButton(direction) {
     const button = document.createElement("button");
@@ -12,6 +23,8 @@
     return button;
   }
 
+  // Prepara uma seção .functionalities: cria a "janela" (viewport), as setas
+    // e os clones, e começa a animação.
   function setupCarousel(section) {
     if (section.dataset.carouselReady === "true") return;
 
@@ -114,6 +127,8 @@
       lastTime = null;
     }
 
+    // Move a esteira a cada quadro da tela. O limite de 64 ms evita um "pulo"
+        // grande quando a aba volta de segundo plano.
     function animate(time) {
       if (!loopWidth) measureLoop();
       if (lastTime === null) lastTime = time;
