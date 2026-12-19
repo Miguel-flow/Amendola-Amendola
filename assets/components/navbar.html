@@ -1,10 +1,24 @@
+<!--
+  MENU DO TOPO, usado em TODAS as páginas.
+  O loader.js lê este arquivo e coloca dentro do <div id="navbar"> de cada
+  página. Mudou aqui, muda no site inteiro (não precisa mexer nas páginas).
+  Os ids "mobile-menu-icon" e "navbar-menu" são usados pelo loader.js para
+  abrir/fechar o menu no celular: se mudar, o menu do celular para de abrir.
+  O link da página atual fica destacado sozinho (classe "active", posta
+  pelo loader.js comparando o href com o endereço da página).
+-->
 <nav class="navbar">
    <div class="navbar-logo">
     <a href="./">
+        <!-- Logo. width/height evitam que o menu "pule" enquanto a imagem carrega.
+                 A altura visível é a do style (36px); para aumentar o logo, mude
+                 height:36px no style abaixo. -->
         <img src="assets/img/logo-navbar.png" alt="Logo Amendola & Amendola" width="190" height="36" style="height:36px;width:auto;display:block;">
     </a>
 </div>
 
+    <!-- Botão "hambúrguer" (3 risquinhos), só aparece no celular/tablet.
+             Cada <span> é um risco; o CSS os transforma em "X" quando abre. -->
     <button class="mobile-menu-icon" id="mobile-menu-icon" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span></span>
         <span></span>
@@ -12,6 +26,9 @@
     </button>
 
     <div class="navbar-container-right" id="navbar-menu">
+        <!-- Links do menu. Para adicionar uma página: copie uma linha <li> e troque
+                     o href (sem .html) e o texto. O "Sobre" está desativado (comentado);
+                     para voltar, apague as marcas de comentário em volta dele. -->
         <ul class="navbar-links">
             <li><a href="./">Home</a></li>
             <!--<li><a href="sobre">Sobre</a></li>-->
@@ -19,6 +36,8 @@
             <li><a href="contato">Contato</a></li>
         </ul>
 
+        <!-- Botão "Área do Cliente": abre o portal de chamados (echocrm) em nova aba.
+                     Para trocar o destino, mude só o endereço entre aspas simples. -->
         <div class="navbar-buttons">
             <button type="button" onclick="window.open('https://amendola.echocrm.com.br/customer/auth/login','_blank','noopener,noreferrer')"
                 class="btn-flowdocs">

@@ -1,6 +1,23 @@
+// =====================================================================
+// loader.js = "montador" das páginas. Usado em TODAS as páginas.
+// O que faz:
+//  1. Aplica o modo escuro salvo antes de desenhar (evita "piscar" branco).
+//  2. Busca os pedaços repetidos (menu, rodapé, cookies, contato) em
+//     assets/components/ e coloca nos <div> com os ids certos.
+//  3. Liga o menu do celular, o destaque do link atual, o modo escuro e
+//     o menu de idioma.
+// Se este arquivo falhar ou for removido: as páginas ficam sem menu e sem
+// rodapé (o conteúdo principal continua aparecendo).
+// Atenção: usa sintaxe moderna (async/await, =>). No Chrome 49 (Windows XP)
+// ele NÃO roda; por isso a página de clientes tem o clientes-legacy.js
+// como reserva.
+// =====================================================================
 // =============================
 // 1. APLICAR TEMA IMEDIATAMENTE
 // =============================
+// Lê a escolha guardada no navegador (localStorage "darkMode") e coloca a
+// classe "dark-mode" no <html>. As cores escuras estão no style.css em
+// "html.dark-mode { ... }".
 (function applyThemeEarly() {
   const saved = localStorage.getItem("darkMode") === "true";
   if (saved) {
@@ -11,6 +28,11 @@
 // =============================
 // 2. FUNÇÃO PARA CARREGAR COMPONENTES
 // =============================
+// loadComponent("navbar", "assets/components/navbar.html"):
+// baixa o arquivo e coloca o conteúdo dentro do elemento com aquele id.
+// No servidor tenta primeiro sem ".html" (URL limpa); no computador local
+// (localhost ou arquivo aberto direto) tenta primeiro com ".html".
+// Devolve true se deu certo, false se não achou o arquivo.
 async function loadComponent(id, file) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -46,6 +68,9 @@ async function loadComponent(id, file) {
 // =============================
 //  DARK MODE
 // =============================
+// Clique na chave do rodapé (#darkModeToggle): liga/desliga o modo escuro
+// e guarda a escolha. Funciona por "delegação" (escuta o documento todo),
+// por isso funciona mesmo o rodapé chegando depois.
 function initDarkMode() {
   document.addEventListener("click", (e) => {
     const toggle = e.target.closest("#darkModeToggle");
@@ -59,6 +84,8 @@ function initDarkMode() {
 // =============================
 //  NAVBAR (Menu Mobile)
 // =============================
+// Menu do celular: o botão hambúrguer abre/fecha (classe "active" no menu,
+// "open" no botão). Clicar num link do menu fecha o menu.
 function initNavbarLogic() {
   document.addEventListener('click', (e) => {
     const menuIcon = e.target.closest('#mobile-menu-icon');
@@ -78,6 +105,8 @@ function initNavbarLogic() {
   });
 }
 
+// Destaca no menu o link da página atual (classe "active" + aria-current).
+// Compara o nome da página do endereço com o href de cada link.
 function initActiveNavLink() {
   function getPageSlug(value) {
     const cleanPath = (value || '').split(/[?#]/)[0];
@@ -101,6 +130,10 @@ function initActiveNavLink() {
   });
 }
 
+// SÓ NO COMPUTADOR LOCAL (localhost): os links do site não têm ".html"
+// (no servidor o web.config completa). Localmente não há quem complete,
+// então aqui o clique em "contato" vira "contato.html". No site publicado
+// esta função não faz nada.
 function initLocalCleanUrlFallback() {
   const localHosts = ['localhost', '127.0.0.1', '::1'];
   const isLocalPreview = localHosts.includes(window.location.hostname);
@@ -153,6 +186,8 @@ function initLocalCleanUrlFallback() {
 // =============================
 //  3. FOOTER (IDIOMA)
 // =============================
+// Abre/fecha a lista de idiomas do rodapé; clicar fora fecha.
+// (A troca de idioma em si fica no i18n.js.)
 function initFooter() {
   document.addEventListener("click", (e) => {
     const button = e.target.closest("#langButton");
@@ -171,6 +206,10 @@ function initFooter() {
 // =============================
 //  5. INICIALIZAÇÃO GERAL
 // =============================
+// Ponto de partida: carrega todos os componentes ao mesmo tempo e, quando
+// todos chegarem, liga os comportamentos. Para criar um novo componente
+// compartilhado: crie o .html em assets/components/, ponha um
+// <div id="..."> nas páginas e acrescente um "if" igual aos de baixo.
 async function initPage() {
   const tasks = [];
 

@@ -1,3 +1,7 @@
+/* =====================================================================
+   admin.css = usado só pelo painel administrativo (painel.html), onde se
+   cadastram clientes e links. Não afeta as páginas públicas.
+   ===================================================================== */
 /* Painel admin (painel.html) */
 
 .admin-page [hidden] { display: none !important; }

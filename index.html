@@ -3,13 +3,46 @@
 
 <head>
     <meta charset="UTF-8">
+    <!--
+      ============================================================
+      index.html = HOME do site (página inicial).
+      ============================================================
+      O que tem aqui: o topo animado (hero 3D), os 3 cartões "Por que
+      escolher a Amendola?" e o bloco laranja "Chamados".
+      O menu, o rodapé e o aviso de cookies NÃO ficam neste arquivo:
+      eles são carregados de assets/components/ pelo loader.js, para
+      serem iguais em todas as páginas (mude lá, muda no site todo).
+
+      Ao mudar um TEXTO aqui: as traduções ficam em assets/i18n/*.json
+      e a chave de cada tradução é o próprio texto em português. Se o
+      texto em português mudar, aquele trecho passa a aparecer em
+      português nos outros idiomas até a chave ser atualizada nos JSON.
+
+      A linha <meta charset="UTF-8"> logo acima deve continuar sendo a
+      PRIMEIRA dentro do <head>: é ela que faz os acentos aparecerem certos.
+
+      Este bloco é só anotação (comentário): o navegador ignora.
+      ============================================================
+    -->
+    <!-- Faz o site se ajustar a largura do celular. Sem isso, no celular a
+         página aparece "miniatura", como se fosse a versão de computador. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título da aba do navegador e do resultado no Google. -->
     <title>Amêndola & Amêndola - Home</title>
+    <!-- Descrição que o Google costuma mostrar abaixo do título na busca. -->
     <meta name="description" content="Amêndola & Amêndola Software — soluções tecnológicas focadas em eficiência, segurança e inovação para gestão pública municipal.">
+    <!-- Ícone da aba (favicon) e ícone ao salvar o site na tela do iPhone. -->
     <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
     <link rel="apple-touch-icon" href="assets/img/logo-amendola-2.png">
+    <!-- Font Awesome: biblioteca dos ícones (<i class="fa-solid ...">).
+         Se remover, todos os ícones do site somem (ficam quadrados vazios). -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- style.css = visual principal do site (cores, menu, hero, cartões, rodapé).
+         O "?v=20261209" é a VERSÃO: o servidor manda o navegador guardar CSS/JS
+         por 1 dia (web.config). Ao alterar o style.css, troque esse número
+         (ex.: ?v=20261220) para os visitantes verem a mudança na hora. -->
     <link href="assets/css/style.css?v=20261209" rel="stylesheet">
+    <!-- Visual do aviso de cookies (a barra de baixo e a janela de preferências). -->
     <link href="assets/css/cookies.css" rel="stylesheet">
     <script>
     /* Hero 3D: esconde o símbolo estático enquanto a versão 3D carrega (volta sozinho se falhar). */
@@ -20,21 +53,40 @@
       setTimeout(function () { d.classList.remove('hero-3d-pending'); }, 6000);
     })();
     </script>
+    <!-- tema.css = padrão dos BOTÕES (laranja sólido, cantos de 8px).
+         Precisa ser o ÚLTIMO CSS da página para "ganhar" dos outros.
+         Se remover, os botões voltam ao visual antigo do style.css. -->
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Espaço onde o loader.js coloca o MENU (assets/components/navbar.html).
+         Não apague nem mude o id="navbar": sem ele a página fica sem menu. -->
     <div id="navbar"></div>
+    <!-- Conteúdo principal. O style.css usa o id "main-content" para o tamanho
+         das letras dos parágrafos e para a animação de troca de página. -->
     <main id="main-content">
 
         <!-- Hero -->
         <section class="hero-section">
+            <!-- "Quadros" de desenho do fundo animado:
+                 hero-gl      = versão 3D (WebGL, arquivo assets/js/hero3d.min.js).
+                 waves-canvas = versão 2D de reserva (assets/js/hero-3d.js), usada quando
+                                o computador não suporta 3D (ex.: PCs antigos / XP).
+                 Os ids são procurados pelos scripts: se mudar ou apagar, o fundo para
+                 de animar (o texto continua aparecendo normalmente). -->
             <canvas id="hero-gl" aria-hidden="true"></canvas>
             <canvas id="waves-canvas" aria-hidden="true"></canvas>
             <div class="hero-grid">
+                <!-- Lado esquerdo do topo: área do símbolo AA girando na plataforma.
+                     A imagem logo-simbolo.png abaixo é a reserva: aparece enquanto o 3D
+                     carrega ou se o 3D falhar. -->
                 <div class="hero-stage" id="hero-stage" aria-hidden="true">
                     <img src="assets/img/logo-simbolo.png" alt="" width="161" height="123" class="hero-stage-fallback">
                 </div>
+                <!-- Lado direito do topo: selo, logotipo escrito, frase e botão.
+                     Cada parte entra com uma animação em sequência (definida no style.css,
+                     procure por "Entrada do hero"). -->
                 <div class="hero-content">
                     <span class="hero-badge">
                         <i class="fa-solid fa-shield-halved"></i> Soluções Tecnológicas para Municípios
@@ -45,6 +97,8 @@
                         ajudando municípios a otimizarem processos e alcançarem melhores resultados.
                     </p>
                     <div class="hero-actions">
+                        <!-- Botão principal. href="sistemas" abre sistemas.html (o servidor
+                             completa o ".html" sozinho, regra "URLs limpas" do web.config). -->
                         <a href="sistemas" class="btn-primary">
                             Ver Sistemas <i class="fa-solid fa-arrow-right"></i>
                         </a>
@@ -55,10 +109,16 @@
 
         <!-- Diferenciais -->
         <section class="features-section">
+            <!-- data-sr = "aparecer ao rolar": o elemento surge suave quando entra na
+                 tela (assets/js/scroll-reveal.js). data-sr-delay="1/2/3" atrasa um
+                 pouco cada cartão para entrarem em cascata. Se remover o atributo, o
+                 elemento só aparece direto, sem animação. -->
             <div class="section-header" data-sr>
                 <h2>Por que escolher a Amendola?</h2>
                 <p>Comprometidos com a eficiência e a modernização da gestão pública municipal.</p>
             </div>
+            <!-- Os 3 cartões. Eles inclinam em 3D seguindo o mouse (script no fim
+                 desta página, que procura a classe "card"). -->
             <div class="cards">
                 <div class="card" data-sr data-sr-delay="1">
                     <div class="icon"><i class="fa-solid fa-headset"></i></div>
@@ -98,6 +158,9 @@
                         Nossa equipe está pronta para ajudar você de forma rápida,
                         eficiente e segura.
                     </p>
+                    <!-- Botão "Chamados": abre conversa no WhatsApp do suporte.
+                         Para trocar o número, mude só os dígitos depois de wa.me/
+                         (55 = Brasil, 17 = DDD). target="_blank" abre em nova aba. -->
                     <a href="https://wa.me/551735579090" target="_blank" rel="noopener noreferrer">Chamados</a>
                 </section>
             </section>
@@ -105,17 +168,29 @@
 
     </main>
 
+    <!-- Espaços onde o loader.js coloca o RODAPÉ e o AVISO DE COOKIES
+         (assets/components/footer.html e cookies.html). Não mude os ids. -->
     <div id="footer-area"></div>
     <div id="cookies-area"></div>
 
+    <!-- Botão verde flutuante do WhatsApp (canto da tela) e botão "voltar ao
+         topo" (aparece depois de rolar 400px; lógica no script logo abaixo). -->
     <a href="https://wa.me/551735579090" class="whatsapp-btn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
     <button id="back-to-top" aria-label="Voltar ao topo">↑</button>
 
+    <!-- Scripts da página (a ordem importa):
+         i18n.js         = tradução (pt-PT, inglês, espanhol, japonês).
+         loader.js       = coloca menu/rodapé/cookies e liga o modo escuro.
+         cookies.js      = aviso de cookies (LGPD) e preferências.
+         scroll-reveal.js= animação de aparecer ao rolar (data-sr).
+         Se tirar o loader.js a página fica sem menu e sem rodapé. -->
     <script src="assets/js/i18n.js?v=20261009"></script>
     <script src="assets/components/loader.js?v=20260901"></script>
     <script src="assets/js/cookies.js"></script>
     <script src="assets/js/scroll-reveal.js"></script>
 
+    <!-- Botão "voltar ao topo": mostra depois de 400px de rolagem e, no clique,
+         sobe a página suavemente. Para mudar quando aparece, troque o 400. -->
     <script>
     (function () {
       var btn = document.getElementById('back-to-top');
@@ -128,6 +203,10 @@
     })();
     </script>
 
+    <!-- Efeito 3D dos cartões: inclinam até 8 graus seguindo o mouse e voltam
+         ao lugar quando o mouse sai. O 16 = inclinação máxima total (16 = +/- 8
+         graus). Número maior = inclina mais. Remover este bloco: os cartões
+         ficam parados (continuam funcionando normalmente). -->
     <script>
     document.querySelectorAll('.card').forEach(function (card) {
       card.addEventListener('mousemove', function (e) {

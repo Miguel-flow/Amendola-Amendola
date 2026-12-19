@@ -1,3 +1,7 @@
+/* =====================================================================
+   contato.css = usado só pela página contato.html (formulário/bloco de
+   contato e mapa). Mudanças aqui não afetam outras páginas.
+   ===================================================================== */
 .contact-section {
     padding: 130px 0 100px;
     background-color: var(--bg);

@@ -1,6 +1,11 @@
 // Regras compartilhadas entre as paginas publicas (clientes, links) e o
 // painel admin. Mudou um sistema, categoria ou cor? Mude so aqui.
 
+// Sistemas que aparecem como botões nos cartões de clientes.
+// A chave da esquerda (flow, scpi...) é o "tipo" gravado no banco: NÃO
+// mude uma chave existente, senão os links já cadastrados somem dos
+// cartões. "rotulo" = texto do botão; "icone" = ícone do Font Awesome.
+// A ORDEM aqui é a ordem dos botões nos cartões.
 export const SISTEMAS = {
   flow:       { rotulo: "FlowDocs",      icone: "fa-file-signature" },
   integrador: { rotulo: "Integrador",    icone: "fa-plug" },
@@ -13,6 +18,7 @@ export const SISTEMAS = {
   trib:       { rotulo: "Tributos",      icone: "fa-landmark" }
 };
 
+// Abas/filtros da página links.html.
 export const CATEGORIAS_LINK = {
   all:        { label: "Todos",      icon: "fa-border-all" },
   sistemas:   { label: "Sistemas",   icon: "fa-display" },
@@ -21,6 +27,8 @@ export const CATEGORIAS_LINK = {
   suporte:    { label: "Suporte",    icon: "fa-headset" }
 };
 
+// Cores disponíveis para os cartões da página links.html (as cores em
+// si ficam no links.css).
 export const CORES_LINK = {
   orange: "Laranja",
   teal:   "Verde-água",
@@ -30,6 +38,7 @@ export const CORES_LINK = {
   red:    "Vermelho"
 };
 
+// Deixa o texto minúsculo e sem acentos (para a busca achar "agua" em "Água").
 export function normalizar(texto) {
   return String(texto ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
@@ -42,6 +51,8 @@ export function digitos(texto) {
   return String(texto ?? "").replace(/\D/g, "");
 }
 
+// Proteção: impede que um texto do banco vire código HTML na página.
+// Nunca remova o uso desta função ao mostrar dados cadastrados.
 export function escapeHtml(texto) {
   return String(texto ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
@@ -89,6 +100,7 @@ export function compararNome(a, b) {
   return String(a.nome).localeCompare(String(b.nome), "pt-BR", { sensitivity: "base" });
 }
 
+// Formatadores: 12345678000199 -> 12.345.678/0001-99 e 17999998888 -> (17) 99999-8888.
 export function formatarCnpj(valor) {
   const d = digitos(valor);
   return d.length === 14

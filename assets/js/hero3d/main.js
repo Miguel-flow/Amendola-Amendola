@@ -7,6 +7,11 @@
    Bloom seletivo só no LED, nos anéis e nas linhas luminosas.
    Fonte editável. O site usa assets/js/hero3d.min.js (veja LEIA-ME.md).
    ========================================================================= */
+/* IMPORTANTE: o site NÃO usa este arquivo diretamente. Ele usa o
+   assets/js/hero3d.min.js, gerado a partir daqui. Se alterar este arquivo,
+   é preciso gerar o .min.js de novo (comando no LEIA-ME.md desta pasta) e
+   publicar o hero3d.min.js; senão nada muda no site.
+   Também não é preciso enviar esta pasta (hero3d/) por FTP. */
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -17,9 +22,13 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { ORANGE_PARTS, SWOOSH } from './logo-shape.js';
 
 const ROOT = document.documentElement;
+// Laranja da marca usado nas luzes/LED e segundos para uma volta completa
+// do símbolo (número maior = gira mais devagar).
 const BRAND_ORANGE = '#f79633';
 const TURN_SECONDS = 15;
 
+// Plano B: se o 3D falhar (sem WebGL ou erro), marca hero-3d-off no <html>
+// e carrega o fundo 2D antigo (assets/js/hero-3d.js).
 function fallback() {
   ROOT.classList.remove('hero-3d-pending', 'hero-3d-ready');
   ROOT.classList.add('hero-3d-off');
@@ -77,6 +86,7 @@ async function init() {
   await pause();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+  // Distância da câmera: maior = cena menor/mais longe.
   const CAM_Z = 12;
   camera.position.set(0, 0, CAM_Z);
   const disposables = [];

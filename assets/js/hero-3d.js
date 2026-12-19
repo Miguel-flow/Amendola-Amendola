@@ -4,6 +4,11 @@
    Canvas 2D puro (sem bibliotecas). Só o fundo se move:
    o texto e o logo grande do hero não recebem transform.
    ========================================================= */
+/* QUANDO É USADO: é a versão de RESERVA do fundo da home. O site tenta
+   primeiro o 3D de verdade (hero3d.min.js, WebGL). Se o computador não
+   tiver WebGL (ex.: PC antigo, Windows XP), o hero3d.min.js carrega este
+   arquivo. Apagar este arquivo: nesses computadores o fundo fica parado.
+   Os números de cor (rgb) definem o laranja da malha nos modos claro/escuro. */
 (function () {
   var canvas = document.getElementById('waves-canvas');
   if (!canvas || !canvas.getContext) return;
@@ -45,6 +50,8 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
     var mobile = W < 768;
+    // Quantidade de colunas/linhas de pontos (celular : computador).
+        // Mais pontos = mais bonito, porém mais pesado em PCs fracos.
     COLS = mobile ? 34 : 64;
     ROWS = mobile ? 22 : 30;
     SPACING_X = mobile ? 34 : 38;
@@ -84,6 +91,7 @@
     ctx.clearRect(0, 0, W, H);
 
     var dark = isDark();
+    // Cor da malha: modo escuro : modo claro (vermelho, verde, azul).
     var rgb = dark ? '255,152,0' : '239,140,20';
     var maxZ = ROWS * SPACING_Z;
     var halfW = (COLS - 1) * SPACING_X / 2;

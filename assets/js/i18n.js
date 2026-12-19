@@ -15,6 +15,11 @@
 // (F12) com o idioma desejado selecionado e rode:  i18n.faltando()
 //
 // Para manter um trecho sempre em portugues, use o atributo data-no-i18n.
+//
+// Se este arquivo for removido: o site fica só em português e o seletor de
+// idioma do rodapé deixa de funcionar. Os arquivos .json NÃO aceitam
+// comentários: ao editar um dicionário, mantenha aspas e vírgulas certinhas
+// (um erro de vírgula faz aquele idioma inteiro voltar ao português).
 (function () {
   const IDIOMAS = {
     "pt-BR": "Português (Brasil)",
@@ -25,6 +30,7 @@
   };
   const PADRAO = "pt-BR";
   const CHAVE = "idioma";
+  // Atributos que também são traduzidos (textos de dica, leitores de tela...).
   const ATRIBUTOS = ["placeholder", "aria-label", "title", "alt"];
   const IGNORAR = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "IFRAME", "TEXTAREA", "svg"]);
   const INLINE = new Set(["A", "B", "STRONG", "EM", "I", "SPAN", "BR", "SMALL", "U", "SUP", "SUB", "MARK", "ABBR"]);

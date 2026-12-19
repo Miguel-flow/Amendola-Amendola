@@ -1,3 +1,7 @@
+/* =====================================================================
+   carro.css = usado só pela página carro.html.
+   Mudanças aqui não afetam outras páginas.
+   ===================================================================== */
 .fleet-page {
   background:
     linear-gradient(180deg, rgba(255, 152, 0, 0.08), transparent 340px),
