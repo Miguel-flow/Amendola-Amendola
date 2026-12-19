@@ -147,8 +147,20 @@
     });
     </script>
 
-    <!-- Hero 3D (WebGL/Three.js). Sem WebGL, ele mesmo carrega a versão 2D (hero-3d.js). -->
-    <script src="assets/js/hero3d.min.js?v=20261209" defer></script>
+    <!-- Hero 3D (WebGL/Three.js). Sem WebGL, ele mesmo carrega a versão 2D (hero-3d.js).
+         Só é baixado depois que a página terminou de carregar, para o arquivo grande
+         (~700 KB) não atrasar o texto, o menu e os botões. -->
+    <script>
+    (function () {
+      function carregar() {
+        var s = document.createElement('script');
+        s.src = 'assets/js/hero3d.min.js?v=20261209';
+        document.body.appendChild(s);
+      }
+      if (document.readyState === 'complete') carregar();
+      else window.addEventListener('load', carregar);
+    })();
+    </script>
 </body>
 
 </html>
