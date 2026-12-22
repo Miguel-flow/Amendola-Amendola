@@ -7,8 +7,7 @@
       ============================================================
       index.html = HOME do site (página inicial).
       ============================================================
-      O que tem aqui: o topo (ondas e notebook), os 3 cartões "Por que
-      escolher a Amendola?" e o bloco laranja "Chamados".
+      O que tem aqui: o topo (ondas e notebook) e o bloco laranja "Chamados".
       O menu, o rodapé e o aviso de cookies NÃO ficam neste arquivo:
       eles são carregados de assets/components/ pelo loader.js, para
       serem iguais em todas as páginas (mude lá, muda no site todo).
@@ -41,7 +40,7 @@
          O "?v=20261209" é a VERSÃO: o servidor manda o navegador guardar CSS/JS
          por 1 dia (web.config). Ao alterar o style.css, troque esse número
          (ex.: ?v=20261220) para os visitantes verem a mudança na hora. -->
-    <link href="assets/css/style.css?v=20261222d" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261222e" rel="stylesheet">
     <!-- Visual do aviso de cookies (a barra de baixo e a janela de preferências). -->
     <link href="assets/css/cookies.css" rel="stylesheet">
     <!-- clientes.css: aqui só entram o fundo de ondas e o notebook do topo (classes "cli-"),
@@ -163,47 +162,6 @@
             </div>
         </section>
 
-        <!-- Diferenciais -->
-        <section class="features-section">
-            <!-- data-sr = "aparecer ao rolar": o elemento surge suave quando entra na
-                 tela (assets/js/scroll-reveal.js). data-sr-delay="1/2/3" atrasa um
-                 pouco cada cartão para entrarem em cascata. Se remover o atributo, o
-                 elemento só aparece direto, sem animação. -->
-            <div class="section-header" data-sr>
-                <h2>Por que escolher a Amendola?</h2>
-                <p>Comprometidos com a eficiência e a modernização da gestão pública municipal.</p>
-            </div>
-            <!-- Os 3 cartões. Eles inclinam em 3D seguindo o mouse (script no fim
-                 desta página, que procura a classe "card"). -->
-            <div class="cards">
-                <div class="card" data-sr data-sr-delay="1">
-                    <div class="icon"><i class="fa-solid fa-headset"></i></div>
-                    <h3>Suporte Especializado</h3>
-                    <p>
-                        Garantimos que os sistemas da Fiorilli funcionem sem interrupções, oferecendo
-                        atendimento rápido, soluções eficientes e acompanhamento contínuo para que sua
-                        operação nunca pare.
-                    </p>
-                </div>
-                <div class="card" data-sr data-sr-delay="2">
-                    <div class="icon"><i class="fa-solid fa-handshake"></i></div>
-                    <h3>Parceria e Confiança</h3>
-                    <p>
-                        Atuamos lado a lado com nossos clientes, oferecendo suporte contínuo,
-                        transparência e compromisso em cada etapa do projeto.
-                    </p>
-                </div>
-                <div class="card" data-sr data-sr-delay="3">
-                    <div class="icon"><i class="fa-solid fa-rocket"></i></div>
-                    <h3>Inovação e Tecnologia</h3>
-                    <p>
-                        Utilizamos tecnologias modernas e boas práticas de mercado para
-                        entregar sistemas seguros, escaláveis e preparados para o futuro.
-                    </p>
-                </div>
-            </div>
-        </section>
-
         <!-- CTA -->
         <div>
             <section class="divisao-demo">
@@ -257,29 +215,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     })();
-    </script>
-
-    <!-- Efeito 3D dos cartões: inclinam até 8 graus seguindo o mouse e voltam
-         ao lugar quando o mouse sai. O 16 = inclinação máxima total (16 = +/- 8
-         graus). Número maior = inclina mais. Remover este bloco: os cartões
-         ficam parados (continuam funcionando normalmente). -->
-    <script>
-    document.querySelectorAll('.card').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var rect = card.getBoundingClientRect();
-        var relX = (e.clientX - rect.left) / rect.width  - 0.5;
-        var relY = (e.clientY - rect.top)  / rect.height - 0.5;
-        var rotY =  relX * 16;  // ±8 deg
-        var rotX = -relY * 16;  // ±8 deg
-        card.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease, transform 0.1s ease';
-        card.style.transform  = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-6px)';
-      });
-
-      card.addEventListener('mouseleave', function () {
-        card.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease';
-        card.style.transform  = '';
-      });
-    });
     </script>
 </body>
 
