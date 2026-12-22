@@ -692,8 +692,8 @@
   "Carregando clientes...": "Loading clients...",
   "Nenhum cliente encontrado.": "No clients found.",
   "Central de acesso": "Access hub",
-  "Links rapidos Amendola": "Amendola quick links",
-  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma unica tela.": "Shortcuts organized for support, systems, downloads and internal channels on a single screen.",
+  "Links rápidos Amendola": "Amendola quick links",
+  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma única tela.": "Shortcuts organized for support, systems, downloads and internal channels on a single screen.",
   "Busca de links": "Link search",
   "Buscar ferramenta, sistema ou suporte...": "Search for a tool, system or support...",
   "Filtrar categoria": "Filter category",
@@ -801,5 +801,11 @@
   "Não foi possível carregar os clientes. Tente novamente em instantes.": "Could not load the clients. Please try again shortly.",
   "Clientes e <0>Sistemas</0>": "Clients and <0>Systems</0>",
   "Encontre rapidamente os sistemas de cada prefeitura e entidade.": "Quickly find the systems of each city hall and entity.",
-  "Clientes iniciados com": "Clients starting with"
+  "Clientes iniciados com": "Clients starting with",
+  "Canais de contato": "Contact channels",
+  "Copiar e-mail": "Copy email",
+  "Abrir no Google Maps": "Open in Google Maps",
+  "Atalho para buscar": "Search shortcut",
+  "Solicitar Suporte": "Request Support",
+  "E-mail": "Email"
 }

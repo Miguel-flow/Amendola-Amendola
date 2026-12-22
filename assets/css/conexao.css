@@ -1,0 +1,96 @@
+/* =====================================================================
+   conexao.css = base visual das páginas contato.html e links.html:
+   fundo de pontos (o mesmo "mar de pontos" da home) e painéis de vidro.
+   Carregado antes do contato.css / links.css.
+   ===================================================================== */
+:root {
+  --vidro: rgba(255, 255, 255, 0.78);
+  --vidro-borda: rgba(20, 23, 26, 0.09);
+  --vidro-sombra: 0 18px 44px rgba(15, 23, 42, 0.08);
+}
+
+html.dark-mode {
+  --vidro: rgba(30, 30, 32, 0.76);
+  --vidro-borda: rgba(255, 255, 255, 0.1);
+  --vidro-sombra: 0 18px 44px rgba(0, 0, 0, 0.32);
+}
+
+/* Topo com o fundo de pontos. O desenho é feito pelo assets/js/rede-pontos.js
+   no canvas; a margem negativa leva os pontos até atrás do menu. */
+.conexao-topo {
+  position: relative;
+  overflow: hidden;
+  padding-top: 128px;
+}
+
+.conexao-pontos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.conexao-largura {
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--orange-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html.dark-mode .selo { color: #ffb04d; }
+
+/* Painel de vidro. A luz laranja acompanha o mouse (variáveis --mx / --my,
+   atualizadas pelo rede-pontos.js em quem tem a classe "luz"). */
+.vidro {
+  position: relative;
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: 16px;
+  box-shadow: var(--vidro-sombra);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.luz::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--orange), transparent 70%);
+  /* mostra o degradê só na borda de 1px */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Sem suporte à máscara, a luz cobriria o cartão: nesse caso ela fica desligada. */
+@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+  .luz:hover::after,
+  .luz:focus-within::after { opacity: 1; }
+}
+
+@media (max-width: 720px) {
+  .conexao-topo { padding-top: 112px; }
+  .conexao-largura { width: calc(100% - 32px); }
+}
