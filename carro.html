@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="assets/css/style.css?v=20261222" rel="stylesheet">
   <link href="assets/css/conexao.css?v=20261222" rel="stylesheet">
-  <link href="assets/css/carro.css?v=20261222f" rel="stylesheet">
+  <link href="assets/css/carro.css?v=20261222e" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -156,17 +156,14 @@
       };
 
       const copyTask = navigator.clipboard ? navigator.clipboard.writeText(plate) : fallbackCopy();
-      const face = button.querySelector(".plate-btn-face");
       copyTask.catch(fallbackCopy).then(() => {
-        face.innerHTML = '<i class="fa-solid fa-check"></i> Copiada';
-        button.classList.add("copiada");
-        clearTimeout(button.resetTimer);
-        button.resetTimer = setTimeout(() => {
-          face.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar placa';
-          button.classList.remove("copiada");
-        }, 1400);
+        const original = button.innerHTML;
+        button.innerHTML = '<i class="fa-solid fa-check"></i> Copiada';
+        setTimeout(() => {
+          button.innerHTML = original;
+        }, 1200);
       }).catch(() => {
-        face.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+        button.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
       });
     }
 
@@ -239,8 +236,8 @@
             </span>
             <strong>${plate}</strong>
           </div>
-          <button type="button" class="plate-btn" aria-label="Copiar placa ${vehicle.plate}" ${vehicle.plate ? "" : "disabled"}>
-            <span class="plate-btn-face"><i class="fa-regular fa-copy"></i> Copiar placa</span>
+          <button type="button" class="btn-primary" aria-label="Copiar placa ${vehicle.plate}" ${vehicle.plate ? "" : "disabled"}>
+            <i class="fa-regular fa-copy"></i> Copiar placa
           </button>
         `;
         const copyButton = card.querySelector("button");
@@ -259,21 +256,6 @@
       resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"}`;
       noVehicles.hidden = filtered.length !== 0;
     }
-
-    // Botão 3D: inclina na direção do mouse.
-    fleetGrid.addEventListener("mousemove", (event) => {
-      const button = event.target.closest(".plate-btn");
-      if (!button || button.disabled) return;
-      const box = button.getBoundingClientRect();
-      button.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - 0.5) * 18}deg`);
-      button.style.setProperty("--rx", `${(0.5 - (event.clientY - box.top) / box.height) * 22}deg`);
-    });
-    fleetGrid.addEventListener("mouseout", (event) => {
-      const button = event.target.closest(".plate-btn");
-      if (!button || button.contains(event.relatedTarget)) return;
-      button.style.removeProperty("--rx");
-      button.style.removeProperty("--ry");
-    });
 
     fillFilters();
     updateStats();
