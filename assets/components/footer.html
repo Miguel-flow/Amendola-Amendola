@@ -38,12 +38,27 @@
             <!-- Chave de MODO ESCURO. O id "darkModeToggle" é usado pelo loader.js
                              (alterna e guarda a escolha no navegador). Se mudar o id, a chave
                              para de funcionar. -->
-            <button id="darkModeToggle" class="minimal-toggle" aria-label="Alternar Tema">
-                <span class="icon-sun">☀️</span>
-                <span class="toggle-track">
-                    <span class="toggle-thumb"></span>
+            <button type="button" id="darkModeToggle" class="minimal-toggle" aria-label="Alternar Tema">
+                <!-- Cápsula com céu de dia e de noite; a esfera gira em 3D de sol
+                     para lua. É só desenho (CSS no style.css), sem imagens. -->
+                <span class="toggle-track" aria-hidden="true">
+                    <span class="tt-sky tt-day">
+                        <span class="tt-cloud tt-cloud-1"></span>
+                        <span class="tt-cloud tt-cloud-2"></span>
+                    </span>
+                    <span class="tt-sky tt-night">
+                        <span class="tt-star tt-star-1"></span>
+                        <span class="tt-star tt-star-2"></span>
+                        <span class="tt-star tt-star-3"></span>
+                        <span class="tt-star tt-star-4"></span>
+                    </span>
+                    <span class="toggle-thumb">
+                        <span class="tt-orb">
+                            <span class="tt-face tt-sun"></span>
+                            <span class="tt-face tt-moon"></span>
+                        </span>
+                    </span>
                 </span>
-                <span class="icon-moon">🌙</span>
             </button>
         </div>
 
