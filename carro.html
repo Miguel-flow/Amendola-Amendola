@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="assets/css/style.css?v=20261222" rel="stylesheet">
   <link href="assets/css/conexao.css?v=20261222" rel="stylesheet">
-  <link href="assets/css/carro.css?v=20261222" rel="stylesheet">
+  <link href="assets/css/carro.css?v=20261222b" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -89,7 +89,6 @@
                 <th>Número</th>
                 <th>Modelo</th>
                 <th>Placa</th>
-                <th>Status</th>
               </tr>
             </thead>
             <tbody id="fleetTableBody"></tbody>
@@ -223,7 +222,6 @@
           <div class="vehicle-card-top">
             <span class="vehicle-number">${vehicle.number}</span>
             <span class="vehicle-model">${vehicle.model}</span>
-            <span class="vehicle-status" title="Disponível"></span>
           </div>
           <div class="vehicle-plate ${mercosul ? "mercosul" : "antiga"}">
             <span class="vehicle-plate-band" aria-hidden="true" data-no-i18n>${mercosul ? "BRASIL" : ""}</span>
@@ -242,7 +240,6 @@
           <td>${vehicle.number}</td>
           <td>${vehicle.model}</td>
           <td><strong>${vehicle.plate}</strong></td>
-          <td><span class="status-pill">Disponível</span></td>
         `;
         fleetTableBody.appendChild(row);
       });

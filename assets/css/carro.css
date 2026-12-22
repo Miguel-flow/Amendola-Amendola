@@ -264,14 +264,6 @@
 
 .vehicle-model { flex: 1; color: var(--text); font-size: 19px; font-weight: 800; }
 
-.vehicle-status {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #19a65a;
-  box-shadow: 0 0 0 4px rgba(25, 166, 90, 0.16);
-}
-
 /* Plaquinha: faixa azul nas Mercosul, cinza nas antigas. */
 .vehicle-plate {
   overflow: hidden;
@@ -348,18 +340,6 @@
 .fleet-table-card td { color: var(--text); font-size: 16px; white-space: nowrap; }
 .fleet-table-card tbody tr:hover { background: var(--orange-soft); }
 
-.status-pill {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: rgba(25, 166, 90, 0.14);
-  color: #0f7a41;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-html.dark-mode .status-pill { color: #4fd58c; }
-
 .fleet-empty {
   padding: 46px 22px;
   color: var(--text-secondary);
@@ -388,7 +368,6 @@ html.dark-mode .status-pill { color: #4fd58c; }
   .fleet-grid { grid-template-columns: 1fr; }
   .fleet-table-card th,
   .fleet-table-card td { padding: 12px 6px; font-size: 13px; }
-  .status-pill { padding: 2px 8px; font-size: 12px; }
   .orbita img { width: 118px; }
   .no { padding: 8px 10px; font-size: 13px; }
 }
