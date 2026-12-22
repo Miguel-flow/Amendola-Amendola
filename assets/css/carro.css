@@ -150,7 +150,7 @@
 /* ----- Resumo: um painel só, dividido por linhas ----- */
 .fleet-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: -68px;
   z-index: 2;
 }
@@ -249,7 +249,7 @@
   gap: 12px;
 }
 
-.vehicle-number {
+.vehicle-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -363,9 +363,11 @@
   .fleet-main .fleet-hero p { margin-right: auto; margin-left: auto; }
   .fleet-search { text-align: left; }
   .orbita { flex: 0 0 340px; width: 100%; max-width: 440px; }
-  .fleet-stats { grid-template-columns: 1fr 1fr; }
-  .fleet-stat:nth-child(3) { border-left: 0; }
-  .fleet-stat:nth-child(n+3) { border-top: 1px solid var(--vidro-borda); }
+}
+
+@media (max-width: 720px) {
+  .fleet-stats { grid-template-columns: 1fr; }
+  .fleet-stat + .fleet-stat { border-left: 0; border-top: 1px solid var(--vidro-borda); }
 }
 
 @media (max-width: 520px) {

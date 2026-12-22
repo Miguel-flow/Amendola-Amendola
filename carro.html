@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="assets/css/style.css?v=20261222" rel="stylesheet">
   <link href="assets/css/conexao.css?v=20261222" rel="stylesheet">
-  <link href="assets/css/carro.css?v=20261222c" rel="stylesheet">
+  <link href="assets/css/carro.css?v=20261222d" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -26,10 +26,10 @@
         <div class="fleet-hero-copy">
           <span class="selo"><i class="fa-solid fa-car-side"></i> Frota Amendola</span>
           <h1 id="fleet-title">Painel de Veículos</h1>
-          <p>Consulta rápida de placas, modelos e identificação interna para deixar a rotina mais simples.</p>
+          <p>Consulta rápida de placas e modelos para deixar a rotina mais simples.</p>
           <label class="fleet-search vidro" for="fleetSearch">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="fleetSearch" type="search" placeholder="Buscar por número, modelo ou placa..." autocomplete="off">
+            <input id="fleetSearch" type="search" placeholder="Buscar por modelo ou placa..." autocomplete="off">
           </label>
         </div>
 
@@ -53,10 +53,6 @@
         <div><span>Modelo destaque</span><strong id="statTopModel">-</strong></div>
       </article>
       <article class="fleet-stat luz">
-        <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
-        <div><span>Numerados</span><strong id="statNumbered">0</strong></div>
-      </article>
-      <article class="fleet-stat luz">
         <i class="fa-solid fa-shapes" aria-hidden="true"></i>
         <div><span>Modelos</span><strong id="statModels">0</strong></div>
       </article>
@@ -73,7 +69,7 @@
       <div id="noVehicles" class="fleet-empty vidro" hidden>
         <i class="fa-solid fa-car-burst"></i>
         <h2>Nenhum veículo encontrado</h2>
-        <p>Tente buscar por outro modelo, número ou placa.</p>
+        <p>Tente buscar por outro modelo ou placa.</p>
       </div>
 
       <section class="fleet-table-card vidro" aria-labelledby="fleet-table-title" data-sr>
@@ -86,7 +82,6 @@
           <table>
             <thead>
               <tr>
-                <th>Número</th>
                 <th>Modelo</th>
                 <th>Placa</th>
               </tr>
@@ -111,15 +106,15 @@
 
   <script>
     const vehicles = [
-      { number: "01", model: "Yaris", plate: "SWH-9I21" },
-      { number: "03", model: "Voyage", plate: "BWW-2953" },
-      { number: "06", model: "Voyage", plate: "FXZ-4656" },
-      { number: "06", model: "Gol", plate: "FKQ-1816" },
-      { number: "07", model: "Voyage", plate: "GHI-0F27" },
-      { number: "-", model: "Polo", plate: "FVV-6065" },
-      { number: "-", model: "Polo", plate: "UGI-5C65" },
-      { number: "-", model: "Polo", plate: "UPG-4G74" },
-      { number: "-", model: "Virtus", plate: "" } // ainda sem placa: preencha quando chegar
+      { model: "Yaris", plate: "SWH-9I21" },
+      { model: "Voyage", plate: "BWW-2953" },
+      { model: "Voyage", plate: "FXZ-4656" },
+      { model: "Gol", plate: "FKQ-1816" },
+      { model: "Voyage", plate: "GHI-0F27" },
+      { model: "Polo", plate: "FVV-6065" },
+      { model: "Polo", plate: "UGI-5C65" },
+      { model: "Polo", plate: "UPG-4G74" },
+      { model: "Virtus", plate: "" } // ainda sem placa: preencha quando chegar
     ];
 
     const fleetGrid = document.getElementById("fleetGrid");
@@ -199,12 +194,11 @@
       const topModel = modelCounts[0];
       document.getElementById("statTotal").textContent = vehicles.length;
       document.getElementById("statTopModel").textContent = `${topModel[0]} (${topModel[1]})`;
-      document.getElementById("statNumbered").textContent = vehicles.filter((vehicle) => vehicle.number !== "-").length;
       document.getElementById("statModels").textContent = modelCounts.length;
     }
 
     function vehicleMatches(vehicle, query, model) {
-      const content = `${vehicle.number} ${vehicle.model} ${vehicle.plate}`.toLowerCase();
+      const content = `${vehicle.model} ${vehicle.plate}`.toLowerCase();
       const matchesQuery = content.includes(query) || content.replace(/-(?=\d)/g, "").includes(query);
       const matchesModel = model === "all" || vehicle.model === model;
       return matchesQuery && matchesModel;
@@ -226,7 +220,7 @@
         const plateClass = !vehicle.plate ? "sem-placa" : mercosul ? "mercosul" : "antiga";
         card.innerHTML = `
           <div class="vehicle-card-top">
-            <span class="vehicle-number">${vehicle.number}</span>
+            <span class="vehicle-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
             <span class="vehicle-model">${vehicle.model}</span>
           </div>
           <div class="vehicle-plate ${plateClass}">
@@ -243,7 +237,6 @@
 
         const row = document.createElement("tr");
         row.innerHTML = `
-          <td>${vehicle.number}</td>
           <td>${vehicle.model}</td>
           <td><strong>${vehicle.plate || "Sem placa"}</strong></td>
         `;
