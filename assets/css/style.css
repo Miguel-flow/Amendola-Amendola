@@ -1669,6 +1669,17 @@ html.hero-3d-ready .hero-stage-fallback { opacity: 0; }
   }
 }
 
+/* Topo da home com o fundo e o notebook da página de clientes (clientes.css). */
+.hero-section.cli-hero { padding: 130px 40px 60px; }
+.hero-section .hero-stage { aspect-ratio: auto; height: 360px; display: flex; align-items: center; justify-content: center; }
+.hero-section .cli-arte { flex: 0 0 auto; transform: scale(1.4); }
+@media (max-width: 1100px) { .hero-section .cli-arte { transform: scale(1.15); } }
+@media (max-width: 860px) {
+  .hero-section.cli-hero { padding: 120px 20px 44px; }
+  .hero-section .hero-stage { height: 230px; margin: 0 auto 14px; }
+  .hero-section .cli-arte { transform: none; margin-top: 0; }
+}
+
 .hero-content h1 {
   font-size: 52px;
   font-weight: 800;
