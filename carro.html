@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="assets/css/style.css?v=20261222" rel="stylesheet">
   <link href="assets/css/conexao.css?v=20261222" rel="stylesheet">
-  <link href="assets/css/carro.css?v=20261222b" rel="stylesheet">
+  <link href="assets/css/carro.css?v=20261222c" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -118,7 +118,8 @@
       { number: "07", model: "Voyage", plate: "GHI-0F27" },
       { number: "-", model: "Polo", plate: "FVV-6065" },
       { number: "-", model: "Polo", plate: "UGI-5C65" },
-      { number: "-", model: "Polo", plate: "UPG-4G74" }
+      { number: "-", model: "Polo", plate: "UPG-4G74" },
+      { number: "-", model: "Virtus", plate: "" } // ainda sem placa: preencha quando chegar
     ];
 
     const fleetGrid = document.getElementById("fleetGrid");
@@ -187,8 +188,8 @@
       modelPills.appendChild(filterButton("fleet-pill", "all", `<span>Todos os modelos</span> <b>${vehicles.length}</b>`));
       modelCounts.forEach(([model, count], index) => {
         modelPills.appendChild(filterButton("fleet-pill", model, `<span>${model}</span> <b>${count}</b>`));
-        // A órbita tem 4 lugares; se houver mais modelos, ficam só nos botões.
-        if (index < 4) {
+        // A órbita tem 5 lugares; se houver mais modelos, ficam só nos botões.
+        if (index < 5) {
           fleetOrbit.appendChild(filterButton(`no no-${index + 1}`, model, `<i class="fa-solid fa-car-side"></i><span>${model}</span><b>${count}</b>`));
         }
       });
@@ -221,16 +222,18 @@
         const mercosul = /^[A-Z]{3}-?\d[A-Z]\d{2}$/.test(vehicle.plate);
         const card = document.createElement("article");
         card.className = "vehicle-card vidro luz";
+        const plate = vehicle.plate || "Sem placa";
+        const plateClass = !vehicle.plate ? "sem-placa" : mercosul ? "mercosul" : "antiga";
         card.innerHTML = `
           <div class="vehicle-card-top">
             <span class="vehicle-number">${vehicle.number}</span>
             <span class="vehicle-model">${vehicle.model}</span>
           </div>
-          <div class="vehicle-plate ${mercosul ? "mercosul" : "antiga"}">
+          <div class="vehicle-plate ${plateClass}">
             <span class="vehicle-plate-band" aria-hidden="true" data-no-i18n>${mercosul ? "BRASIL" : ""}</span>
-            <strong data-no-i18n>${vehicle.plate}</strong>
+            <strong>${plate}</strong>
           </div>
-          <button type="button" class="btn-primary" aria-label="Copiar placa ${vehicle.plate}">
+          <button type="button" class="btn-primary" aria-label="Copiar placa ${vehicle.plate}" ${vehicle.plate ? "" : "disabled"}>
             <i class="fa-regular fa-copy"></i> Copiar placa
           </button>
         `;
@@ -242,7 +245,7 @@
         row.innerHTML = `
           <td>${vehicle.number}</td>
           <td>${vehicle.model}</td>
-          <td><strong>${vehicle.plate}</strong></td>
+          <td><strong>${vehicle.plate || "Sem placa"}</strong></td>
         `;
         fleetTableBody.appendChild(row);
       });

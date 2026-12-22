@@ -145,6 +145,7 @@
 .no-2 { top: 62px; right: 0; }
 .no-3 { bottom: 58px; left: 0; }
 .no-4 { bottom: 24px; right: 14px; }
+.no-5 { top: 150px; right: -6px; }
 
 /* ----- Resumo: um painel só, dividido por linhas ----- */
 .fleet-stats {
@@ -297,6 +298,12 @@
 .vehicle-plate.antiga { border-color: #6b7076; }
 .vehicle-plate.antiga .vehicle-plate-band { min-height: 21px; background: #b9bec4; color: #2a2d31; }
 .vehicle-plate.antiga strong { background: #d4d7db; }
+
+/* Veículo que ainda não recebeu placa. */
+.vehicle-plate.sem-placa { border-style: dashed; border-color: #9a9da1; }
+.vehicle-plate.sem-placa .vehicle-plate-band { min-height: 21px; background: transparent; }
+.vehicle-plate.sem-placa strong { background: transparent; color: var(--text-secondary); }
+.vehicle-card button:disabled { opacity: 0.45; cursor: default; }
 
 .vehicle-card button {
   display: inline-flex;
