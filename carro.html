@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="assets/css/style.css?v=20261222" rel="stylesheet">
   <link href="assets/css/conexao.css?v=20261222" rel="stylesheet">
-  <link href="assets/css/carro.css?v=20261222d" rel="stylesheet">
+  <link href="assets/css/carro.css?v=20261222e" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -29,7 +29,7 @@
           <p>Consulta rápida de placas e modelos para deixar a rotina mais simples.</p>
           <label class="fleet-search vidro" for="fleetSearch">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="fleetSearch" type="search" placeholder="Buscar por modelo ou placa..." autocomplete="off">
+            <input id="fleetSearch" type="search" placeholder="Buscar por número, modelo ou placa..." autocomplete="off">
           </label>
         </div>
 
@@ -82,6 +82,7 @@
           <table>
             <thead>
               <tr>
+                <th>Número</th>
                 <th>Modelo</th>
                 <th>Placa</th>
               </tr>
@@ -117,6 +118,11 @@
       { model: "Virtus", plate: "" } // ainda sem placa: preencha quando chegar
     ];
 
+    // O número de cada carro é o último dígito da placa (sem placa fica "-").
+    // A lista é mostrada em ordem de número.
+    vehicles.forEach((vehicle) => { vehicle.number = vehicle.plate.slice(-1) || "-"; });
+    vehicles.sort((a, b) => (a.plate ? Number(a.number) : 10) - (b.plate ? Number(b.number) : 10));
+
     const fleetGrid = document.getElementById("fleetGrid");
     const fleetTableBody = document.getElementById("fleetTableBody");
     const fleetSearch = document.getElementById("fleetSearch");
@@ -131,6 +137,9 @@
       acc[vehicle.model] = (acc[vehicle.model] || 0) + 1;
       return acc;
     }, {})).sort((a, b) => b[1] - a[1]);
+
+    // Bandeira do Brasil do canto da placa (desenho em SVG, não depende de imagem).
+    const brazilFlag = '<svg viewBox="0 0 20 14" focusable="false"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.5 18.5 7 10 12.5 1.5 7Z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.2" fill="#002776"/><path d="M6.9 6.2c2.2-.5 4.4 0 6.1 1.5" fill="none" stroke="#fff" stroke-width=".7"/></svg>';
 
     function copyPlate(plate, button) {
       const fallbackCopy = () => {
@@ -198,7 +207,7 @@
     }
 
     function vehicleMatches(vehicle, query, model) {
-      const content = `${vehicle.model} ${vehicle.plate}`.toLowerCase();
+      const content = `${vehicle.number} ${vehicle.model} ${vehicle.number} ${vehicle.plate}`.toLowerCase();
       const matchesQuery = content.includes(query) || content.replace(/-(?=\d)/g, "").includes(query);
       const matchesModel = model === "all" || vehicle.model === model;
       return matchesQuery && matchesModel;
@@ -212,19 +221,19 @@
       fleetTableBody.innerHTML = "";
 
       filtered.forEach((vehicle) => {
-        // Placa Mercosul (ABC1D23) ou antiga (ABC1234): muda o desenho da plaquinha.
-        const mercosul = /^[A-Z]{3}-?\d[A-Z]\d{2}$/.test(vehicle.plate);
         const card = document.createElement("article");
         card.className = "vehicle-card vidro luz";
         const plate = vehicle.plate || "Sem placa";
-        const plateClass = !vehicle.plate ? "sem-placa" : mercosul ? "mercosul" : "antiga";
+        const plateClass = vehicle.plate ? "mercosul" : "sem-placa";
         card.innerHTML = `
           <div class="vehicle-card-top">
-            <span class="vehicle-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+            <span class="vehicle-number">${vehicle.number}</span>
             <span class="vehicle-model">${vehicle.model}</span>
           </div>
           <div class="vehicle-plate ${plateClass}">
-            <span class="vehicle-plate-band" aria-hidden="true" data-no-i18n>${mercosul ? "BRASIL" : ""}</span>
+            <span class="vehicle-plate-band" aria-hidden="true" data-no-i18n>
+              ${vehicle.plate ? `<small>MERCOSUL</small>BRASIL${brazilFlag}` : ""}
+            </span>
             <strong>${plate}</strong>
           </div>
           <button type="button" class="btn-primary" aria-label="Copiar placa ${vehicle.plate}" ${vehicle.plate ? "" : "disabled"}>
@@ -237,6 +246,7 @@
 
         const row = document.createElement("tr");
         row.innerHTML = `
+          <td>${vehicle.number}</td>
           <td>${vehicle.model}</td>
           <td><strong>${vehicle.plate || "Sem placa"}</strong></td>
         `;

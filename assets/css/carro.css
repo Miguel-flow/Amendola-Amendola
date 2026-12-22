@@ -249,7 +249,7 @@
   gap: 12px;
 }
 
-.vehicle-icon {
+.vehicle-number {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,7 +265,7 @@
 
 .vehicle-model { flex: 1; color: var(--text); font-size: 19px; font-weight: 800; }
 
-/* Plaquinha: faixa azul nas Mercosul, cinza nas antigas. */
+/* Plaquinha no padrão Mercosul. */
 .vehicle-plate {
   overflow: hidden;
   border: 2px solid #2a2d31;
@@ -283,6 +283,26 @@
   letter-spacing: 4px;
 }
 
+.vehicle-plate.mercosul .vehicle-plate-band { position: relative; }
+
+.vehicle-plate-band small {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 6px;
+  letter-spacing: 0;
+}
+
+.vehicle-plate-band svg {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 13px;
+}
+
 .vehicle-plate strong {
   display: block;
   padding: 6px 4px 8px;
@@ -294,10 +314,6 @@
   line-height: 1.2;
   white-space: nowrap;
 }
-
-.vehicle-plate.antiga { border-color: #6b7076; }
-.vehicle-plate.antiga .vehicle-plate-band { min-height: 21px; background: #b9bec4; color: #2a2d31; }
-.vehicle-plate.antiga strong { background: #d4d7db; }
 
 /* Veículo que ainda não recebeu placa. */
 .vehicle-plate.sem-placa { border-style: dashed; border-color: #9a9da1; }
