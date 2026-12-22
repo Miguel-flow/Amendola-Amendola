@@ -274,8 +274,8 @@
   "Acesse rapidamente os sistemas de cada prefeitura e entidade: FlowDocs, ISS, Serviços, Transparência, Holerite, SCPI e mais.": "Aceda rapidamente aos sistemas de cada autarquia e entidade: FlowDocs, ISS, Serviços, Transparência, Recibo de vencimento, SCPI e mais.",
   "Buscar por nome, site ou CNPJ...": "Procurar por nome, site ou CNPJ...",
   "Carregando clientes...": "A carregar clientes...",
-  "Links rapidos Amendola": "Links rápidos Amendola",
-  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma unica tela.": "Atalhos organizados para suporte, sistemas, downloads e canais internos num único ecrã.",
+  "Links rápidos Amendola": "Links rápidos Amendola",
+  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma única tela.": "Atalhos organizados para suporte, sistemas, downloads e canais internos num único ecrã.",
   "Busca de links": "Pesquisa de links",
   "Buscar ferramenta, sistema ou suporte...": "Procurar ferramenta, sistema ou suporte...",
   "Carregando links...": "A carregar links...",
@@ -327,5 +327,12 @@
   "Por que escolher a Amendola?": "Porquê escolher a Amendola?",
   "Clientes e <0>Sistemas</0>": "Clientes e <0>Sistemas</0>",
   "Encontre rapidamente os sistemas de cada prefeitura e entidade.": "Encontre rapidamente os sistemas de cada câmara municipal e entidade.",
-  "Clientes iniciados com": "Clientes começados por"
+  "Clientes iniciados com": "Clientes começados por",
+  "Canais de contato": "Canais de contacto",
+  "Copiar e-mail": "Copiar e-mail",
+  "Abrir no Google Maps": "Abrir no Google Maps",
+  "Atalho para buscar": "Atalho para pesquisar",
+  "Solicitar Suporte": "Pedir Suporte",
+  "Telefone": "Telefone",
+  "E-mail": "E-mail"
 }

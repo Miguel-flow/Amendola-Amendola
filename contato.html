@@ -3,8 +3,9 @@
 
 <head>
   <meta charset="utf-8" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261023">
-  <link rel="stylesheet" href="assets/css/contato.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222">
+  <link rel="stylesheet" href="assets/css/conexao.css?v=20261222">
+  <link rel="stylesheet" href="assets/css/contato.css?v=20261222">
   <link rel="stylesheet" href="assets/css/cookies.css">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Amêndola & Amêndola - Contato</title>
@@ -18,54 +19,71 @@
 <body>
 
   <div id="navbar"></div>
-  <section id="contato" class="contact-section">
-    <div class="container">
+  <main id="contato" class="contato">
 
-      <div class="contact-header" data-sr>
-        <span class="badge">Contato</span>
-        <h2>Vamos iniciar uma conversa?</h2>
-        <p>Escolha o canal de sua preferência para falar com a nossa equipe.</p>
-      </div>
-
-      <div class="contact-main-grid">
-
-        <div class="contact-sidebar">
-          <div class="card-info" data-sr>
-            <div class="card-icon">📍</div>
-            <div class="card-text">
-              <h3>Localização</h3>
-              <p>Rua Jean Carlos Mendes de Campos, 190<br>Sales/SP • CEP 14980-622</p>
-            </div>
-          </div>
-
-          <div class="card-info" data-sr>
-            <div class="card-icon">📞</div>
-            <div class="card-text">
-              <h3>Telefone</h3>
-              <p>+55 (17) 3557-9090</p>
-              <p>+55 (17) 2137-2200</p>
-            </div>
-          </div>
-
-          <div class="card-info highlight">
-            <div class="card-icon">🚀</div>
-            <div class="card-text">
-              <h3>Suporte Técnico</h3>
-              <p>Acesse nossa plataforma</p>
-              <a href="https://wa.me/551735579090" class="link-flow" target="_blank" rel="noopener noreferrer">Solicitar Suporte →</a>
-            </div>
-          </div>
+    <section class="conexao-topo contato-topo">
+      <canvas class="conexao-pontos" aria-hidden="true"></canvas>
+      <div class="conexao-largura contato-hero">
+        <div class="contato-texto">
+          <span class="selo"><i class="fa-solid fa-comments"></i> Contato</span>
+          <h1>Vamos iniciar uma conversa?</h1>
+          <p>Escolha o canal de sua preferência para falar com a nossa equipe.</p>
+          <a href="https://wa.me/551735579090" class="btn-primary contato-acao" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Solicitar Suporte</a>
         </div>
 
+        <!-- Símbolo AA no centro e os 4 canais em órbita (mesmos anéis da home). -->
+        <nav class="orbita" aria-label="Canais de contato">
+          <span class="orbita-anel" aria-hidden="true"></span>
+          <span class="orbita-anel orbita-anel-2" aria-hidden="true"></span>
+          <span class="orbita-giro" aria-hidden="true"><i></i></span>
+          <img src="assets/img/logo-simbolo.png" alt="" width="161" height="123">
+          <a class="no no-1" href="https://wa.me/551735579090" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+          <a class="no no-2" href="tel:+551735579090"><i class="fa-solid fa-phone"></i><span>Telefone</span></a>
+          <a class="no no-3" href="mailto:contato@amendolaeamendola.com.br"><i class="fa-solid fa-envelope"></i><span>E-mail</span></a>
+          <a class="no no-4" href="#mapa"><i class="fa-solid fa-location-dot"></i><span>Localização</span></a>
+        </nav>
       </div>
+    </section>
 
-      <div class="contact-map-panel">
-        <div class="contact-map-header">
-          <span class="badge">Localização</span>
-          <h3>Como chegar</h3>
+    <section class="conexao-largura canais vidro" data-sr>
+      <div class="canal luz">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <div>
+          <h2>Telefone</h2>
+          <a href="tel:+551735579090">+55 (17) 3557-9090</a>
+          <a href="tel:+551721372200">+55 (17) 2137-2200</a>
         </div>
-        <div class="contact-map-frame">
-          <iframe
+      </div>
+      <div class="canal luz">
+        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+        <div>
+          <h2>Suporte Técnico</h2>
+          <p>Acesse nossa plataforma</p>
+          <a class="canal-acao" href="https://wa.me/551735579090" target="_blank" rel="noopener noreferrer">Solicitar Suporte <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+      <div class="canal luz">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <div>
+          <h2>E-mail</h2>
+          <a href="mailto:contato@amendolaeamendola.com.br">contato@amendolaeamendola.com.br</a>
+          <button type="button" class="canal-acao" id="copiarEmail"><i class="fa-regular fa-copy"></i> <span>Copiar e-mail</span></button>
+        </div>
+      </div>
+      <div class="canal luz">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <div>
+          <h2>Localização</h2>
+          <p>Rua Jean Carlos Mendes de Campos, 190<br>Sales/SP • CEP 14980-622</p>
+          <a class="canal-acao" href="https://www.google.com/maps/search/?api=1&amp;query=Amendola+%26+Amendola+Software+Sales+SP" target="_blank" rel="noopener noreferrer">Abrir no Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapa" class="conexao-largura mapa vidro" data-sr>
+      <h2>Como chegar</h2>
+      <div class="contact-map-frame map-frame">
+        <iframe
             data-cookie-category="functional"
             data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3716.2693484360702!2d-49.496204299999995!3d-21.339868499999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94be7867b6fa1d17%3A0x42c5472c9c2ed4c8!2sAMENDOLA%20%26%20AMENDOLA%20SOFTWARE%20LTDA!5e0!3m2!1spt-BR!2sbr!4v1772020766483!5m2!1spt-BR!2sbr"
             title="Localização da Amendola & Amendola"
@@ -73,11 +91,10 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
-        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+  </main>
   <div id="footer-area"></div>
   <div id="cookies-area"></div>
 
@@ -89,6 +106,31 @@
 
   <script src="assets/js/cookies.js"></script>
   <script src="assets/js/scroll-reveal.js"></script>
+  <script src="assets/js/rede-pontos.js?v=20261222"></script>
+    <script>
+    // Botão "Copiar e-mail".
+    (function () {
+      var botao = document.getElementById('copiarEmail');
+      botao.addEventListener('click', function () {
+        var area = document.createElement('textarea');
+        area.value = 'contato@amendolaeamendola.com.br';
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        if (!ok) return;
+        botao.className = 'canal-acao copiado';
+        botao.querySelector('i').className = 'fa-solid fa-check';
+        setTimeout(function () {
+          botao.className = 'canal-acao';
+          botao.querySelector('i').className = 'fa-regular fa-copy';
+        }, 1600);
+      });
+    })();
+    </script>
     <script>
     (function () {
       var btn = document.getElementById('back-to-top');

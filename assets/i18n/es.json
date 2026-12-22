@@ -670,8 +670,8 @@
   "Nenhum cliente encontrado.": "No se encontró ningún cliente.",
   "Amêndola & Amêndola - Links": "Amêndola & Amêndola - Enlaces",
   "Central de acesso": "Centro de acceso",
-  "Links rapidos Amendola": "Enlaces rápidos Amendola",
-  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma unica tela.": "Atajos organizados para soporte, sistemas, descargas y canales internos en una sola pantalla.",
+  "Links rápidos Amendola": "Enlaces rápidos Amendola",
+  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma única tela.": "Atajos organizados para soporte, sistemas, descargas y canales internos en una sola pantalla.",
   "Busca de links": "Búsqueda de enlaces",
   "Buscar ferramenta, sistema ou suporte...": "Buscar herramienta, sistema o soporte...",
   "Filtrar categoria": "Filtrar categoría",
@@ -773,5 +773,11 @@
   "Não foi possível carregar os clientes. Tente novamente em instantes.": "No fue posible cargar los clientes. Inténtelo de nuevo en unos instantes.",
   "Clientes e <0>Sistemas</0>": "Clientes y <0>Sistemas</0>",
   "Encontre rapidamente os sistemas de cada prefeitura e entidade.": "Encuentre rápidamente los sistemas de cada municipalidad y entidad.",
-  "Clientes iniciados com": "Clientes que empiezan con"
+  "Clientes iniciados com": "Clientes que empiezan con",
+  "Canais de contato": "Canales de contacto",
+  "Copiar e-mail": "Copiar correo",
+  "Abrir no Google Maps": "Abrir en Google Maps",
+  "Atalho para buscar": "Atajo para buscar",
+  "Solicitar Suporte": "Solicitar Soporte",
+  "E-mail": "Correo"
 }

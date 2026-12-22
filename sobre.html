@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8"><link rel="stylesheet" href="assets/css/style.css?v=20261023">
+    <meta charset="UTF-8"><link rel="stylesheet" href="assets/css/style.css?v=20261222">
     <link rel="stylesheet" href="assets/css/cookies.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Amêndola & Amêndola - Sobre</title>
@@ -14,35 +14,36 @@
            🎨 VARIÁVEIS (APPLE STYLE)
            ========================================= */
         :root {
-            --bg: #F5F5F7;
-            --bg-card: rgba(255, 255, 255, 0.7);
-            --text: #1D1D1F;
-            --text-secondary: #86868B;
-            --orange: #FD7A02;
-            --icon-bg: rgba(253, 122, 2, 0.1);
-            --border: rgba(0, 0, 0, 0.08);
+            --sobre-bg: #F5F5F7;
+            --sobre-bg-card: rgba(255, 255, 255, 0.7);
+            --sobre-text: #1D1D1F;
+            --sobre-text-secondary: #86868B;
+            --sobre-orange: #FD7A02;
+            --sobre-icon-bg: rgba(253, 122, 2, 0.1);
+            --sobre-border: rgba(0, 0, 0, 0.08);
             --nav-bg: rgba(245, 245, 247, 0.7);
             --shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
         }
 
         html.dark-mode {
-            --bg: #000000;
-            --bg-card: #1C1C1E;
-            --text: #F5F5F7;
-            --text-secondary: #A1A1A6;
-            --orange: #FF9F0A; 
-            --border: rgba(255, 255, 255, 0.1);
+            --sobre-bg: #000000;
+            --sobre-bg-card: #1C1C1E;
+            --sobre-text: #F5F5F7;
+            --sobre-text-secondary: #A1A1A6;
+            --sobre-orange: #FF9F0A; 
+            --sobre-border: rgba(255, 255, 255, 0.1);
             --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
         }
 
         /* =========================================
            🛠️ RESET E BASE
            ========================================= */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--content-font, "Segoe UI", Roboto, Arial, sans-serif); }
+        * { box-sizing: border-box; }
+        body, .main-container * { margin: 0; padding: 0; font-family: var(--content-font, "Segoe UI", Roboto, Arial, sans-serif); }
         
         body {
-            background-color: var(--bg);
-            color: var(--text);
+            background-color: var(--sobre-bg);
+            color: var(--sobre-text);
             overflow: hidden; 
             height: 100dvh; 
             display: flex;
@@ -67,18 +68,18 @@
             padding-bottom: 60px; /* Ajuda a centralizar melhor fugindo do footer */
         }
 
-        .progress-bar-top { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--border); }
-        .progress-fill-top { height: 100%; width: 0%; background: var(--orange); transition: width 0.5s ease-out; }
+        .progress-bar-top { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--sobre-border); }
+        .progress-fill-top { height: 100%; width: 0%; background: var(--sobre-orange); transition: width 0.5s ease-out; }
 
         .timeline-line {
             width: 80%; max-width: 500px; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            background: linear-gradient(90deg, transparent, var(--sobre-border), transparent);
             position: relative; margin-bottom: 40px;
         }
         .timeline-dot {
             position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%);
             width: 14px; height: 14px; border-radius: 50%;
-            background: var(--orange); box-shadow: 0 0 15px var(--orange);
+            background: var(--sobre-orange); box-shadow: 0 0 15px var(--sobre-orange);
             transition: left 0.6s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
@@ -91,17 +92,17 @@
             position: absolute; width: 90%; max-width: 600px;
             opacity: 0; pointer-events: none; transform: translateX(50px);
             transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            background: var(--bg-card); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--border); border-radius: 8px;
+            background: var(--sobre-bg-card); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--sobre-border); border-radius: 8px;
             padding: 40px; text-align: center; box-shadow: var(--shadow);
         }
 
         .card-item.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
         .card-item.exiting { transform: translateX(-50px); }
 
-        .card-year { font-size: 14px; font-weight: 700; color: var(--orange); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .card-year { font-size: 14px; font-weight: 700; color: var(--sobre-orange); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; display: block; }
         .card-title { font-size: clamp(24px, 5vw, 36px); font-weight: 700; margin-bottom: 15px; }
-        .card-desc { font-size: var(--content-text-size, 18px); line-height: var(--content-line-height, 1.6); font-weight: 400; letter-spacing: 0; color: var(--text-secondary); }
+        .card-desc { font-size: var(--content-text-size, 18px); line-height: var(--content-line-height, 1.6); font-weight: 400; letter-spacing: 0; color: var(--sobre-text-secondary); }
 
         /* =========================================
            🎮 CONTROLES
@@ -113,10 +114,10 @@
         }
 
         .dots { display: flex; gap: 8px; }
-        .dot { width: 30px; height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; }
-        .dot-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--orange); }
+        .dot { width: 30px; height: 6px; background: var(--sobre-border); border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; }
+        .dot-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--sobre-orange); }
 
-        .hint { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+        .hint { font-size: 12px; color: var(--sobre-text-secondary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
 
         .whatsapp-btn {
             position: fixed; bottom: 20px; left: 20px; width: 50px; height: 50px;

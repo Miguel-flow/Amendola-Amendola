@@ -701,8 +701,8 @@
   "Nenhum cliente encontrado.": "顧客が見つかりません。",
   "Amêndola & Amêndola - Links": "Amêndola & Amêndola - リンク",
   "Central de acesso": "アクセスセンター",
-  "Links rapidos Amendola": "Amendola クイックリンク",
-  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma unica tela.": "サポート、システム、ダウンロード、社内窓口へのショートカットを 1 画面にまとめました。",
+  "Links rápidos Amendola": "Amendola クイックリンク",
+  "Atalhos organizados para suporte, sistemas, downloads e canais internos em uma única tela.": "サポート、システム、ダウンロード、社内窓口へのショートカットを 1 画面にまとめました。",
   "Busca de links": "リンク検索",
   "Buscar ferramenta, sistema ou suporte...": "ツール、システム、サポートを検索...",
   "Filtrar categoria": "カテゴリーで絞り込む",
@@ -810,5 +810,11 @@
   "Não foi possível carregar os clientes. Tente novamente em instantes.": "顧客を読み込めませんでした。しばらくしてからもう一度お試しください。",
   "Clientes e <0>Sistemas</0>": "顧客と<0>システム</0>",
   "Encontre rapidamente os sistemas de cada prefeitura e entidade.": "各自治体・団体のシステムをすばやく見つけられます。",
-  "Clientes iniciados com": "頭文字"
+  "Clientes iniciados com": "頭文字",
+  "Canais de contato": "お問い合わせ窓口",
+  "Copiar e-mail": "メールアドレスをコピー",
+  "Abrir no Google Maps": "Google マップで開く",
+  "Atalho para buscar": "検索ショートカット",
+  "Solicitar Suporte": "サポートを依頼",
+  "E-mail": "メール"
 }

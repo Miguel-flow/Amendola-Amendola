@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Amêndola & Amêndola - Links</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261023">
-  <link rel="stylesheet" href="assets/css/links.css?v=20260717">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222">
+  <link rel="stylesheet" href="assets/css/conexao.css?v=20261222">
+  <link rel="stylesheet" href="assets/css/links.css?v=20261222">
   <link rel="stylesheet" href="assets/css/cookies.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
@@ -18,38 +19,29 @@
 <body class="links-page">
   <div id="navbar"></div>
 
-  <main class="links-shell">
-    <section class="links-hero" aria-labelledby="links-title">
-      <div class="links-hero-copy" data-sr>
-        <span class="links-kicker"><i class="fa-solid fa-bolt"></i> Central de acesso</span>
-        <h1 id="links-title">Links rapidos Amendola</h1>
-        <p>Atalhos organizados para suporte, sistemas, downloads e canais internos em uma unica tela.</p>
-      </div>
+  <main class="links-main">
+    <section class="conexao-topo links-topo" aria-labelledby="links-title">
+      <canvas class="conexao-pontos" aria-hidden="true"></canvas>
+      <div class="conexao-largura links-hero">
+        <span class="selo"><i class="fa-solid fa-bolt"></i> Central de acesso</span>
+        <h1 id="links-title">Links rápidos Amendola</h1>
+        <p>Atalhos organizados para suporte, sistemas, downloads e canais internos em uma única tela.</p>
 
+        <label class="search-box vidro" for="searchInput">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Buscar ferramenta, sistema ou suporte..." autocomplete="off">
+          <kbd title="Atalho para buscar">/</kbd>
+        </label>
+
+        <div class="category-pills" id="categoryPills" aria-label="Categorias"></div>
+      </div>
     </section>
 
-    <section class="links-command-center" aria-label="Busca de links">
-      <div class="links-toolbar">
-        <label class="search-box" for="searchInput">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="searchInput" placeholder="Buscar ferramenta, sistema ou suporte...">
-        </label>
-
-        <label class="select-box" for="catFilter">
-          <i class="fa-solid fa-layer-group"></i>
-          <select id="catFilter" aria-label="Filtrar categoria">
-            <option value="all">Todos</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="category-pills" id="categoryPills" aria-label="Categorias"></div>
-
+    <div class="conexao-largura">
       <div class="links-summary">
         <span id="resultCount">Carregando links...</span>
-        <button type="button" id="clearSearch">Limpar filtros</button>
+        <button type="button" id="clearSearch" hidden>Limpar filtros</button>
       </div>
-    </section>
 
     <section class="links-grid" id="linksGrid" aria-label="Lista de links"></section>
 
@@ -57,6 +49,7 @@
       <i class="fa-solid fa-link-slash"></i>
       <h2>Nenhum link encontrado</h2>
       <p>Tente limpar os filtros ou buscar por outro termo.</p>
+    </div>
     </div>
   </main>
 
@@ -70,6 +63,7 @@
   <script src="assets/components/loader.js?v=20260901"></script>
   <script src="assets/js/cookies.js"></script>
   <script src="assets/js/scroll-reveal.js?v=20260915"></script>
+  <script src="assets/js/rede-pontos.js?v=20261222"></script>
 
   <script type="module">
     // Os links sao cadastrados no painel (painel.html) e vem do Firebase.
@@ -80,7 +74,7 @@
 
     const grid = document.getElementById("linksGrid");
     const searchInput = document.getElementById("searchInput");
-    const catFilter = document.getElementById("catFilter");
+    let category = "all";
     const categoryPills = document.getElementById("categoryPills");
     const resultCount = document.getElementById("resultCount");
     const clearSearch = document.getElementById("clearSearch");
@@ -91,27 +85,30 @@
     }
 
     function fillCategories() {
-      Object.entries(categories).forEach(([value, category]) => {
-        if (value !== "all") {
-          const option = document.createElement("option");
-          option.value = value;
-          option.textContent = category.label;
-          catFilter.appendChild(option);
-        }
-
+      Object.entries(categories).forEach(([value, cat]) => {
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = value === "all" ? "category-pill active" : "category-pill";
+        pill.setAttribute("aria-pressed", value === "all");
         pill.dataset.category = value;
-        pill.innerHTML = `<i class="fa-solid ${category.icon}"></i>${category.label}`;
+        pill.innerHTML = `<i class="fa-solid ${cat.icon}"></i><span>${cat.label}</span><b></b>`;
         categoryPills.appendChild(pill);
       });
     }
 
-    function setCategory(category) {
-      catFilter.value = category;
-      document.querySelectorAll(".category-pill").forEach((pill) => {
-        pill.classList.toggle("active", pill.dataset.category === category);
+    // Número de links de cada categoria, dentro do botão dela.
+    function contarCategorias() {
+      categoryPills.querySelectorAll(".category-pill").forEach((pill) => {
+        const cat = pill.dataset.category;
+        pill.querySelector("b").textContent = linksData.filter((l) => cat === "all" || l.cat === cat).length;
+      });
+    }
+
+    function setCategory(value) {
+      category = value;
+      categoryPills.querySelectorAll(".category-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.category === value);
+        pill.setAttribute("aria-pressed", pill.dataset.category === value);
       });
       renderLinks();
     }
@@ -149,7 +146,7 @@
 
     function renderLinks() {
       const query = searchInput.value.trim().toLowerCase();
-      const category = catFilter.value;
+      clearSearch.hidden = !query && category === "all";
       grid.innerHTML = "";
       let count = 0;
 
@@ -161,7 +158,7 @@
 
         if (matchText && matchCat) {
           const card = document.createElement("article");
-          card.className = link.featured ? "link-card featured" : "link-card";
+          card.className = `link-card vidro luz tom-${link.tone}${link.featured ? " featured" : ""}`;
           card.innerHTML = `
             <div class="link-card-top">
               <span class="link-icon ${escapeHtml(link.tone)}">
@@ -200,7 +197,13 @@
 
     fillCategories();
     searchInput.addEventListener("input", renderLinks);
-    catFilter.addEventListener("change", () => setCategory(catFilter.value));
+    // Tecla "/" leva o cursor para a busca.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
     categoryPills.addEventListener("click", (event) => {
       const pill = event.target.closest(".category-pill");
       if (pill) setCategory(pill.dataset.category);
@@ -224,6 +227,7 @@
             tone: CORES_LINK[l.cor] ? l.cor : "orange",
             tag: l.tag || ""
           }));
+        contarCategorias();
         renderLinks();
       })
       .catch((err) => {
