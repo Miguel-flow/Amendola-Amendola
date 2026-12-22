@@ -265,6 +265,26 @@
 
 .vehicle-model { flex: 1; color: var(--text); font-size: 19px; font-weight: 800; }
 
+/* Imagem do modelo (4:3, fundo branco nos dois temas). */
+.vehicle-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.vehicle-photo.sem-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-photo.sem-foto i { color: var(--orange); font-size: 40px; }
+
 /* Plaquinha no padrão Mercosul. */
 .vehicle-plate {
   overflow: hidden;
