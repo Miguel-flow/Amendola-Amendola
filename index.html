@@ -7,8 +7,7 @@
       ============================================================
       index.html = HOME do site (página inicial).
       ============================================================
-      O que tem aqui: o topo animado (hero 3D), os 3 cartões "Por que
-      escolher a Amendola?" e o bloco laranja "Chamados".
+      O que tem aqui: o topo (ondas e notebook) e o bloco laranja "Chamados".
       O menu, o rodapé e o aviso de cookies NÃO ficam neste arquivo:
       eles são carregados de assets/components/ pelo loader.js, para
       serem iguais em todas as páginas (mude lá, muda no site todo).
@@ -41,18 +40,12 @@
          O "?v=20261209" é a VERSÃO: o servidor manda o navegador guardar CSS/JS
          por 1 dia (web.config). Ao alterar o style.css, troque esse número
          (ex.: ?v=20261220) para os visitantes verem a mudança na hora. -->
-    <link href="assets/css/style.css?v=20261222b" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261222e" rel="stylesheet">
     <!-- Visual do aviso de cookies (a barra de baixo e a janela de preferências). -->
     <link href="assets/css/cookies.css" rel="stylesheet">
-    <script>
-    /* Hero 3D: esconde o símbolo estático enquanto a versão 3D carrega (volta sozinho se falhar). */
-    (function () {
-      var d = document.documentElement;
-      if (!window.WebGLRenderingContext) return;
-      d.classList.add('hero-3d-pending');
-      setTimeout(function () { d.classList.remove('hero-3d-pending'); }, 6000);
-    })();
-    </script>
+    <!-- clientes.css: aqui só entram o fundo de ondas e o notebook do topo (classes "cli-"),
+         os mesmos da página de clientes. -->
+    <link href="assets/css/clientes.css?v=20261210d" rel="stylesheet">
     <!-- tema.css = padrão dos BOTÕES (laranja sólido, cantos de 8px).
          Precisa ser o ÚLTIMO CSS da página para "ganhar" dos outros.
          Se remover, os botões voltam ao visual antigo do style.css. -->
@@ -68,21 +61,83 @@
     <main id="main-content">
 
         <!-- Hero -->
-        <section class="hero-section">
-            <!-- "Quadros" de desenho do fundo animado:
-                 hero-gl      = versão 3D (WebGL, arquivo assets/js/hero3d.min.js).
-                 waves-canvas = versão 2D de reserva (assets/js/hero-3d.js), usada quando
-                                o computador não suporta 3D (ex.: PCs antigos / XP).
-                 Os ids são procurados pelos scripts: se mudar ou apagar, o fundo para
-                 de animar (o texto continua aparecendo normalmente). -->
-            <canvas id="hero-gl" aria-hidden="true"></canvas>
-            <canvas id="waves-canvas" aria-hidden="true"></canvas>
+        <section class="hero-section cli-hero">
+            <!-- Topo leve: ondas em SVG e notebook em SVG/CSS (os mesmos da página de
+                 clientes, visual em assets/css/clientes.css). Sem 3D: não pesa no computador. -->
+            <div class="cli-ondas" aria-hidden="true">
+              <svg class="cli-ondas-svg cli-ondas-a" viewBox="0 0 2400 360" preserveAspectRatio="none" focusable="false">
+                <path class="cli-onda-cheia" d="M0 250 C 300 170 520 330 820 250 S 1340 160 1600 240 S 2100 330 2400 250 L 2400 360 L 0 360 Z"/>
+                <g class="cli-onda-linhas">
+                  <path d="M0 200 C 300 120 520 280 820 200 S 1340 110 1600 190 S 2100 280 2400 200"/>
+                  <path d="M0 220 C 300 140 520 300 820 220 S 1340 130 1600 210 S 2100 300 2400 220"/>
+                  <path d="M0 240 C 300 160 520 320 820 240 S 1340 150 1600 230 S 2100 320 2400 240"/>
+                </g>
+              </svg>
+              <svg class="cli-ondas-svg cli-ondas-c" viewBox="0 0 2400 360" preserveAspectRatio="none" focusable="false">
+                <g class="cli-feixe">
+                  <path d="M0 108 C 500 32 900 131 1300 70 S 2000 17 2400 47"/>
+                  <path d="M0 118 C 500 36 900 143 1300 77 S 2000 20 2400 52"/>
+                  <path d="M0 128 C 500 40 900 154 1300 84 S 2000 22 2400 58"/>
+                  <path d="M0 138 C 500 44 900 166 1300 91 S 2000 25 2400 63"/>
+                  <path d="M0 148 C 500 48 900 178 1300 98 S 2000 28 2400 68"/>
+                  <path d="M0 158 C 500 52 900 190 1300 105 S 2000 31 2400 73"/>
+                  <path d="M0 168 C 500 56 900 202 1300 112 S 2000 34 2400 78"/>
+                  <path d="M0 178 C 500 60 900 213 1300 119 S 2000 36 2400 84"/>
+                  <path d="M0 188 C 500 64 900 225 1300 126 S 2000 39 2400 89"/>
+                  <path d="M0 198 C 500 68 900 237 1300 133 S 2000 42 2400 94"/>
+                  <path d="M0 208 C 500 72 900 249 1300 140 S 2000 45 2400 99"/>
+                  <path d="M0 218 C 500 76 900 261 1300 147 S 2000 48 2400 104"/>
+                  <path d="M0 228 C 500 80 900 272 1300 154 S 2000 50 2400 110"/>
+                  <path d="M0 238 C 500 84 900 284 1300 161 S 2000 53 2400 115"/>
+                </g>
+              </svg>
+              <svg class="cli-ondas-svg cli-ondas-b" viewBox="0 0 2400 360" preserveAspectRatio="none" focusable="false">
+                <path class="cli-onda-branca" d="M0 290 C 340 230 620 350 980 290 S 1620 230 1900 290 S 2250 340 2400 300 L 2400 360 L 0 360 Z"/>
+                <g class="cli-onda-linhas cli-onda-linhas-b">
+                  <path d="M0 120 C 360 40 700 200 1100 110 S 1800 40 2400 130"/>
+                  <path d="M0 140 C 360 60 700 220 1100 130 S 1800 60 2400 150"/>
+                </g>
+              </svg>
+            </div>
             <div class="hero-grid">
-                <!-- Lado esquerdo do topo: área do símbolo AA girando na plataforma.
-                     A imagem logo-simbolo.png abaixo é a reserva: aparece enquanto o 3D
-                     carrega ou se o 3D falhar. -->
-                <div class="hero-stage" id="hero-stage" aria-hidden="true">
-                    <img src="assets/img/logo-simbolo.png" alt="" width="161" height="123" class="hero-stage-fallback">
+                <!-- Lado esquerdo do topo: notebook com o símbolo AA e os ícones flutuando. -->
+                <div class="hero-stage">
+                    <div class="cli-arte" aria-hidden="true">
+                      <span class="cli-brilho"></span>
+                      <div class="cli-notebook">
+                        <svg viewBox="0 0 300 210" focusable="false">
+                          <defs>
+                            <linearGradient id="homeTampa" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0" stop-color="#5b6068"/>
+                              <stop offset="1" stop-color="#2f3237"/>
+                            </linearGradient>
+                            <linearGradient id="homeTela" x1="0" y1="0" x2="1" y2="1">
+                              <stop class="cli-tela-a" offset="0" stop-color="#ffffff"/>
+                              <stop class="cli-tela-b" offset="1" stop-color="#fff1e2"/>
+                            </linearGradient>
+                            <linearGradient id="homeBase" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0" stop-color="#eef0f3"/>
+                              <stop offset="1" stop-color="#c9cdd3"/>
+                            </linearGradient>
+                          </defs>
+                          <ellipse class="cli-nb-sombra" cx="150" cy="198" rx="128" ry="9"/>
+                          <rect x="52" y="14" width="196" height="132" rx="10" fill="url(#homeTampa)"/>
+                          <rect x="60" y="22" width="180" height="114" rx="4" fill="url(#homeTela)"/>
+                          <path d="M60 22 L150 22 L96 136 L60 136 Z" fill="#ffffff" opacity=".45"/>
+                          <image href="assets/img/logo-simbolo.png" xlink:href="assets/img/logo-simbolo.png" x="108" y="40" width="84" height="64"/>
+                          <rect x="112" y="114" width="76" height="5" rx="2.5" fill="#f79633" opacity=".35"/>
+                          <path d="M20 152 L280 152 L296 182 C 297 186 294 190 289 190 L11 190 C 6 190 3 186 4 182 Z" fill="url(#homeBase)"/>
+                          <path d="M4 182 L296 182 L296 184 C 296 188 293 190 289 190 L11 190 C 7 190 4 188 4 184 Z" fill="#aeb3ba"/>
+                          <path d="M44 158 L256 158 L262 172 L38 172 Z" fill="#d7dbe0"/>
+                          <rect x="122" y="175" width="56" height="5" rx="2.5" fill="#bfc4ca"/>
+                        </svg>
+                      </div>
+                      <span class="cli-chip cli-chip-1"><i class="fa-solid fa-landmark"></i></span>
+                      <span class="cli-chip cli-chip-2"><i class="fa-solid fa-chart-column"></i></span>
+                      <span class="cli-chip cli-chip-3"><i class="fa-solid fa-users"></i></span>
+                      <span class="cli-ponto cli-ponto-1"></span>
+                      <span class="cli-ponto cli-ponto-2"></span>
+                    </div>
                 </div>
                 <!-- Lado direito do topo: selo, logotipo escrito, frase e botão.
                      Cada parte entra com uma animação em sequência (definida no style.css,
@@ -103,47 +158,6 @@
                             Ver Sistemas <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Diferenciais -->
-        <section class="features-section">
-            <!-- data-sr = "aparecer ao rolar": o elemento surge suave quando entra na
-                 tela (assets/js/scroll-reveal.js). data-sr-delay="1/2/3" atrasa um
-                 pouco cada cartão para entrarem em cascata. Se remover o atributo, o
-                 elemento só aparece direto, sem animação. -->
-            <div class="section-header" data-sr>
-                <h2>Por que escolher a Amendola?</h2>
-                <p>Comprometidos com a eficiência e a modernização da gestão pública municipal.</p>
-            </div>
-            <!-- Os 3 cartões. Eles inclinam em 3D seguindo o mouse (script no fim
-                 desta página, que procura a classe "card"). -->
-            <div class="cards">
-                <div class="card" data-sr data-sr-delay="1">
-                    <div class="icon"><i class="fa-solid fa-headset"></i></div>
-                    <h3>Suporte Especializado</h3>
-                    <p>
-                        Garantimos que os sistemas da Fiorilli funcionem sem interrupções, oferecendo
-                        atendimento rápido, soluções eficientes e acompanhamento contínuo para que sua
-                        operação nunca pare.
-                    </p>
-                </div>
-                <div class="card" data-sr data-sr-delay="2">
-                    <div class="icon"><i class="fa-solid fa-handshake"></i></div>
-                    <h3>Parceria e Confiança</h3>
-                    <p>
-                        Atuamos lado a lado com nossos clientes, oferecendo suporte contínuo,
-                        transparência e compromisso em cada etapa do projeto.
-                    </p>
-                </div>
-                <div class="card" data-sr data-sr-delay="3">
-                    <div class="icon"><i class="fa-solid fa-rocket"></i></div>
-                    <h3>Inovação e Tecnologia</h3>
-                    <p>
-                        Utilizamos tecnologias modernas e boas práticas de mercado para
-                        entregar sistemas seguros, escaláveis e preparados para o futuro.
-                    </p>
                 </div>
             </div>
         </section>
@@ -200,44 +214,6 @@
       btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-    })();
-    </script>
-
-    <!-- Efeito 3D dos cartões: inclinam até 8 graus seguindo o mouse e voltam
-         ao lugar quando o mouse sai. O 16 = inclinação máxima total (16 = +/- 8
-         graus). Número maior = inclina mais. Remover este bloco: os cartões
-         ficam parados (continuam funcionando normalmente). -->
-    <script>
-    document.querySelectorAll('.card').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var rect = card.getBoundingClientRect();
-        var relX = (e.clientX - rect.left) / rect.width  - 0.5;
-        var relY = (e.clientY - rect.top)  / rect.height - 0.5;
-        var rotY =  relX * 16;  // ±8 deg
-        var rotX = -relY * 16;  // ±8 deg
-        card.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease, transform 0.1s ease';
-        card.style.transform  = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-6px)';
-      });
-
-      card.addEventListener('mouseleave', function () {
-        card.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease';
-        card.style.transform  = '';
-      });
-    });
-    </script>
-
-    <!-- Hero 3D (WebGL/Three.js). Sem WebGL, ele mesmo carrega a versão 2D (hero-3d.js).
-         Só é baixado depois que a página terminou de carregar, para o arquivo grande
-         (~700 KB) não atrasar o texto, o menu e os botões. -->
-    <script>
-    (function () {
-      function carregar() {
-        var s = document.createElement('script');
-        s.src = 'assets/js/hero3d.min.js?v=20261219';
-        document.body.appendChild(s);
-      }
-      if (document.readyState === 'complete') carregar();
-      else window.addEventListener('load', carregar);
     })();
     </script>
 </body>
