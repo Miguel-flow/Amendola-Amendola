@@ -9,8 +9,9 @@
     <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
     <link rel="apple-touch-icon" href="assets/img/logo-amendola-2.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="assets/css/style.css?v=20261222b" rel="stylesheet">
-  <link href="assets/css/carro.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261222f" rel="stylesheet">
+  <link href="assets/css/conexao.css?v=20261222" rel="stylesheet">
+  <link href="assets/css/carro.css?v=20261222g" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -19,87 +20,77 @@
   <div id="navbar"></div>
 
   <main class="fleet-main">
-    <section class="fleet-hero" aria-labelledby="fleet-title">
-      <div class="fleet-hero-copy">
-        <span class="fleet-kicker"><i class="fa-solid fa-car-side"></i> Frota Amendola</span>
-        <h1 id="fleet-title">Painel de Veiculos</h1>
-        <p>Consulta rapida de placas, modelos e identificacao interna para deixar a rotina mais simples.</p>
-      </div>
-
-      <div class="fleet-hero-panel">
-        <span>Resumo da frota</span>
-        <strong id="fleetTotal">10</strong>
-        <p>veiculos cadastrados</p>
-      </div>
-    </section>
-
-    <section class="fleet-stats" aria-label="Resumo dos veiculos">
-      <article class="fleet-stat">
-        <i class="fa-solid fa-list-ol"></i>
-        <span>Total</span>
-        <strong id="statTotal">0</strong>
-      </article>
-      <article class="fleet-stat">
-        <i class="fa-solid fa-star"></i>
-        <span>Modelo destaque</span>
-        <strong id="statTopModel">-</strong>
-      </article>
-      <article class="fleet-stat">
-        <i class="fa-solid fa-hashtag"></i>
-        <span>Numerados</span>
-        <strong id="statNumbered">0</strong>
-      </article>
-      <article class="fleet-stat">
-        <i class="fa-solid fa-shapes"></i>
-        <span>Modelos</span>
-        <strong id="statModels">0</strong>
-      </article>
-    </section>
-
-    <section class="fleet-tools" aria-label="Ferramentas de busca">
-      <label class="fleet-search" for="fleetSearch">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="fleetSearch" type="search" placeholder="Buscar por numero, modelo ou placa...">
-      </label>
-
-      <label class="fleet-select" for="modelFilter">
-        <i class="fa-solid fa-filter"></i>
-        <select id="modelFilter" aria-label="Filtrar por modelo">
-          <option value="all">Todos os modelos</option>
-        </select>
-      </label>
-    </section>
-
-    <section class="fleet-grid" id="fleetGrid" aria-label="Cards dos veiculos"></section>
-
-    <section class="fleet-table-card" aria-labelledby="fleet-table-title">
-      <div class="fleet-table-head">
-        <div>
-          <span>Conferencia rapida</span>
-          <h2 id="fleet-table-title">Tabela de Veiculos</h2>
+    <section class="conexao-topo fleet-topo" aria-labelledby="fleet-title">
+      <canvas class="conexao-pontos" aria-hidden="true"></canvas>
+      <div class="conexao-largura fleet-hero">
+        <div class="fleet-hero-copy">
+          <span class="selo"><i class="fa-solid fa-car-side"></i> Frota Amendola</span>
+          <h1 id="fleet-title">Painel de Veículos</h1>
+          <p>Consulta rápida de placas e modelos para deixar a rotina mais simples.</p>
+          <label class="fleet-search vidro" for="fleetSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="fleetSearch" type="search" placeholder="Buscar por número, modelo ou placa..." autocomplete="off">
+          </label>
         </div>
-        <strong id="resultCount">0 resultados</strong>
-      </div>
 
-      <div class="fleet-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Numero</th>
-              <th>Modelo</th>
-              <th>Placa</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="fleetTableBody"></tbody>
-        </table>
+        <!-- Símbolo AA no centro e os modelos em órbita (clicar filtra a lista). -->
+        <div class="orbita" id="fleetOrbit">
+          <span class="orbita-anel" aria-hidden="true"></span>
+          <span class="orbita-anel orbita-anel-2" aria-hidden="true"></span>
+          <span class="orbita-giro" aria-hidden="true"><i></i></span>
+          <img src="assets/img/logo-simbolo.png" alt="" width="161" height="123">
+        </div>
       </div>
     </section>
 
-    <div id="noVehicles" class="fleet-empty" hidden>
-      <i class="fa-solid fa-car-burst"></i>
-      <h2>Nenhum veiculo encontrado</h2>
-      <p>Tente buscar por outro modelo, numero ou placa.</p>
+    <section class="conexao-largura fleet-stats vidro" aria-label="Resumo dos veículos" data-sr>
+      <article class="fleet-stat luz">
+        <i class="fa-solid fa-car-side" aria-hidden="true"></i>
+        <div><span>Total</span><strong id="statTotal">0</strong></div>
+      </article>
+      <article class="fleet-stat luz">
+        <i class="fa-solid fa-star" aria-hidden="true"></i>
+        <div><span>Modelo destaque</span><strong id="statTopModel">-</strong></div>
+      </article>
+      <article class="fleet-stat luz">
+        <i class="fa-solid fa-shapes" aria-hidden="true"></i>
+        <div><span>Modelos</span><strong id="statModels">0</strong></div>
+      </article>
+    </section>
+
+    <div class="conexao-largura">
+      <div class="fleet-toolbar">
+        <div class="fleet-pills" id="modelPills" aria-label="Filtrar por modelo"></div>
+        <span id="resultCount">0 resultados</span>
+      </div>
+
+      <section class="fleet-grid" id="fleetGrid" aria-label="Cards dos veículos"></section>
+
+      <div id="noVehicles" class="fleet-empty vidro" hidden>
+        <i class="fa-solid fa-car-burst"></i>
+        <h2>Nenhum veículo encontrado</h2>
+        <p>Tente buscar por outro modelo ou placa.</p>
+      </div>
+
+      <section class="fleet-table-card vidro" aria-labelledby="fleet-table-title" data-sr>
+        <div class="fleet-table-head">
+          <span class="selo"><i class="fa-solid fa-list-check"></i> Conferência rápida</span>
+          <h2 id="fleet-table-title">Tabela de Veículos</h2>
+        </div>
+
+        <div class="fleet-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Número</th>
+                <th>Modelo</th>
+                <th>Placa</th>
+              </tr>
+            </thead>
+            <tbody id="fleetTableBody"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </main>
 <div id="footer-area"></div>
@@ -112,34 +103,43 @@
   <script src="assets/components/loader.js?v=20260901"></script>
   <script src="assets/js/cookies.js"></script>
   <script src="assets/js/scroll-reveal.js"></script>
+  <script src="assets/js/rede-pontos.js?v=20261222"></script>
 
   <script>
     const vehicles = [
-      { number: "01", model: "Yaris", plate: "SWH-9I21" },
-      { number: "02", model: "Voyage", plate: "EOD-6252" },
-      { number: "03", model: "Voyage", plate: "BWW-2953" },
-      { number: "04", model: "Voyage", plate: "FHY-9894" },
-      { number: "05", model: "Gol", plate: "GCH-3945" },
-      { number: "06", model: "Voyage", plate: "FXZ-4656" },
-      { number: "07", model: "Voyage", plate: "GHI-0F27" },
-      { number: "08", model: "Gol", plate: "FWR-9928" },
-      { number: "09", model: "Gol", plate: "FCH-3939" },
-      { number: "-", model: "Polo", plate: "FVV-6065" }
+      { model: "Yaris", plate: "SWH-9I21" },
+      { model: "Voyage", plate: "BWW-2953" },
+      { model: "Voyage", plate: "FXZ-4656" },
+      { model: "Gol", plate: "FKQ-1816" },
+      { model: "Voyage", plate: "GHI-0F27" },
+      { model: "Polo", plate: "FVV-6065" },
+      { model: "Polo", plate: "UGI-5C65" },
+      { model: "Polo", plate: "UPG-4G74" },
+      { model: "Virtus", plate: "" } // ainda sem placa: preencha quando chegar
     ];
 
-    const modelColors = {
-      Yaris: "blue",
-      Voyage: "orange",
-      Gol: "teal",
-      Polo: "slate"
-    };
+    // O número de cada carro é o último dígito da placa (sem placa fica "-").
+    // A lista é mostrada em ordem de número.
+    vehicles.forEach((vehicle) => { vehicle.number = vehicle.plate.slice(-1) || "-"; });
+    vehicles.sort((a, b) => (a.plate ? Number(a.number) : 10) - (b.plate ? Number(b.number) : 10));
 
     const fleetGrid = document.getElementById("fleetGrid");
     const fleetTableBody = document.getElementById("fleetTableBody");
     const fleetSearch = document.getElementById("fleetSearch");
-    const modelFilter = document.getElementById("modelFilter");
+    const modelPills = document.getElementById("modelPills");
+    const fleetOrbit = document.getElementById("fleetOrbit");
     const noVehicles = document.getElementById("noVehicles");
     const resultCount = document.getElementById("resultCount");
+    let selectedModel = "all";
+
+    // Quantos carros há de cada modelo, do mais comum para o menos comum.
+    const modelCounts = Object.entries(vehicles.reduce((acc, vehicle) => {
+      acc[vehicle.model] = (acc[vehicle.model] || 0) + 1;
+      return acc;
+    }, {})).sort((a, b) => b[1] - a[1]);
+
+    // Bandeira do Brasil do canto da placa (desenho em SVG, não depende de imagem).
+    const brazilFlag = '<svg viewBox="0 0 20 14" focusable="false"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.5 18.5 7 10 12.5 1.5 7Z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.2" fill="#002776"/><path d="M6.9 6.2c2.2-.5 4.4 0 6.1 1.5" fill="none" stroke="#fff" stroke-width=".7"/></svg>';
 
     function copyPlate(plate, button) {
       const fallbackCopy = () => {
@@ -167,60 +167,78 @@
       });
     }
 
-    function fillModelFilter() {
-      [...new Set(vehicles.map((vehicle) => vehicle.model))].sort().forEach((model) => {
-        const option = document.createElement("option");
-        option.value = model;
-        option.textContent = model;
-        modelFilter.appendChild(option);
+    function selectModel(model) {
+      selectedModel = model;
+      document.querySelectorAll("[data-model]").forEach((button) => {
+        const active = button.dataset.model === model;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active);
+      });
+      renderVehicles();
+    }
+
+    function filterButton(className, model, html) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.dataset.model = model;
+      button.innerHTML = html;
+      // Na órbita, clicar de novo no mesmo modelo volta a mostrar todos.
+      button.addEventListener("click", () => selectModel(selectedModel === model && className !== "fleet-pill" ? "all" : model));
+      return button;
+    }
+
+    function fillFilters() {
+      modelPills.appendChild(filterButton("fleet-pill", "all", `<span>Todos os modelos</span> <b>${vehicles.length}</b>`));
+      modelCounts.forEach(([model, count], index) => {
+        modelPills.appendChild(filterButton("fleet-pill", model, `<span>${model}</span> <b>${count}</b>`));
+        // A órbita tem 5 lugares; se houver mais modelos, ficam só nos botões.
+        if (index < 5) {
+          fleetOrbit.appendChild(filterButton(`no no-${index + 1}`, model, `<i class="fa-solid fa-car-side"></i><span>${model}</span><b>${count}</b>`));
+        }
       });
     }
 
     function updateStats() {
-      const counts = vehicles.reduce((acc, vehicle) => {
-        acc[vehicle.model] = (acc[vehicle.model] || 0) + 1;
-        return acc;
-      }, {});
-      const topModel = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-
-      document.getElementById("fleetTotal").textContent = vehicles.length;
+      const topModel = modelCounts[0];
       document.getElementById("statTotal").textContent = vehicles.length;
       document.getElementById("statTopModel").textContent = `${topModel[0]} (${topModel[1]})`;
-      document.getElementById("statNumbered").textContent = vehicles.filter((vehicle) => vehicle.number !== "-").length;
-      document.getElementById("statModels").textContent = Object.keys(counts).length;
+      document.getElementById("statModels").textContent = modelCounts.length;
     }
 
     function vehicleMatches(vehicle, query, model) {
-      const content = `${vehicle.number} ${vehicle.model} ${vehicle.plate}`.toLowerCase();
-      const matchesQuery = content.includes(query);
+      const content = `${vehicle.number} ${vehicle.model} ${vehicle.number} ${vehicle.plate}`.toLowerCase();
+      const matchesQuery = content.includes(query) || content.replace(/-(?=\d)/g, "").includes(query);
       const matchesModel = model === "all" || vehicle.model === model;
       return matchesQuery && matchesModel;
     }
 
     function renderVehicles() {
       const query = fleetSearch.value.trim().toLowerCase();
-      const model = modelFilter.value;
-      const filtered = vehicles.filter((vehicle) => vehicleMatches(vehicle, query, model));
+      const filtered = vehicles.filter((vehicle) => vehicleMatches(vehicle, query, selectedModel));
 
       fleetGrid.innerHTML = "";
       fleetTableBody.innerHTML = "";
 
       filtered.forEach((vehicle) => {
-        const color = modelColors[vehicle.model] || "orange";
         const card = document.createElement("article");
-        card.className = "vehicle-card";
+        card.className = "vehicle-card vidro luz";
+        const plate = vehicle.plate || "Sem placa";
+        const plateClass = vehicle.plate ? "mercosul" : "sem-placa";
         card.innerHTML = `
           <div class="vehicle-card-top">
-            <span class="vehicle-number ${color}">${vehicle.number}</span>
+            <span class="vehicle-number">${vehicle.number}</span>
             <span class="vehicle-model">${vehicle.model}</span>
           </div>
-          <div class="vehicle-plate">${vehicle.plate}</div>
-          <div class="vehicle-card-actions">
-            <span><i class="fa-solid fa-circle-check"></i> Disponivel</span>
-            <button type="button" aria-label="Copiar placa ${vehicle.plate}">
-              <i class="fa-regular fa-copy"></i> Copiar placa
-            </button>
+          <div class="vehicle-plate ${plateClass}">
+            <span class="vehicle-plate-band" aria-hidden="true" data-no-i18n>
+              ${vehicle.plate ? `<small>MERCOSUL</small>BRASIL${brazilFlag}` : ""}
+            </span>
+            <strong>${plate}</strong>
           </div>
+          <button type="button" class="btn-primary" aria-label="Copiar placa ${vehicle.plate}" ${vehicle.plate ? "" : "disabled"}>
+            <i class="fa-regular fa-copy"></i> Copiar placa
+          </button>
         `;
         const copyButton = card.querySelector("button");
         copyButton.addEventListener("click", () => copyPlate(vehicle.plate, copyButton));
@@ -230,8 +248,7 @@
         row.innerHTML = `
           <td>${vehicle.number}</td>
           <td>${vehicle.model}</td>
-          <td><strong>${vehicle.plate}</strong></td>
-          <td><span class="status-pill">Disponivel</span></td>
+          <td><strong>${vehicle.plate || "Sem placa"}</strong></td>
         `;
         fleetTableBody.appendChild(row);
       });
@@ -240,12 +257,11 @@
       noVehicles.hidden = filtered.length !== 0;
     }
 
-    fillModelFilter();
+    fillFilters();
     updateStats();
-    renderVehicles();
+    selectModel("all");
 
     fleetSearch.addEventListener("input", renderVehicles);
-    modelFilter.addEventListener("change", renderVehicles);
   </script>
     <script>
     (function () {
