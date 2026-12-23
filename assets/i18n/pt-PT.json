@@ -387,5 +387,22 @@
   "Registrar saída": "Registar saída",
   "Veículos no pátio que o motorista pode dirigir": "Veículos no parque que o motorista pode conduzir",
   "Registrar chegada": "Registar chegada",
-  "Informe o retorno do veículo": "Indique o regresso do veículo"
+  "Informe o retorno do veículo": "Indique o regresso do veículo",
+  "Ficha completa do paciente, com prevenção de cadastros duplicados, biometria, busca por fonética e importação da base do Cartão SUS.": "Ficha completa do paciente, com prevenção de registos duplicados, biometria, busca por fonética e importação da base do Cartão SUS.",
+  "Estoque de bolsas de sangue, cadastro de doadores, aptidão, histórico de doações e sugestão da próxima doação.": "Estoque de bolsas de sangue, registo de doadores, aptidão, histórico de doações e sugestão da próxima doação.",
+  "Cadastro dos animais do município, registro de vacinação e laudos dos exames realizados.": "Registo dos animais do município, registo de vacinação e laudos dos exames realizados.",
+  "Faturamento ambulatorial e hospitalar, arquivos de produção do SUS e de convênios, com consistência dos dados já no lançamento para evitar glosas.": "Faturamento ambulatorial e hospitalar, ficheiros de produção do SUS e de convênios, com consistência dos dados já no lançamento para evitar glosas.",
+  "- Processamento de todos os arquivos gerados;": "- Processamento de todos os ficheiros gerados;",
+  "IPTU e taxas de serviços urbanos, cadastro dos imóveis, histórico, memória de cálculo, guias e certidões.": "IPTU e taxas de serviços urbanos, registo dos imóveis, histórico, memória de cálculo, guias e certidões.",
+  "Cadastro de propriedades rurais e taxa de conservação de estradas rurais, com emissão de guias.": "Registo de propriedades rurais e taxa de conservação de estradas rurais, com emissão de guias.",
+  "Baixas, parcelamentos, suspensões, livros de dívida ativa, CDA, protesto, execução fiscal e arquivos bancários.": "Baixas, parcelamentos, suspensões, livros de dívida ativa, CDA, protesto, execução fiscal e ficheiros bancários.",
+  "Digitalização de documentos vinculados ao cadastro, formando uma pasta digital do contribuinte.": "Digitalização de documentos vinculados ao registo, formando uma pasta digital do contribuinte.",
+  "Consulta de cadastro e dívidas, certidões, autenticidade, guias, solicitação de serviços e consulta de sepultamentos pela internet.": "Consulta de registo e dívidas, certidões, autenticidade, guias, solicitação de serviços e consulta de sepultamentos pela internet.",
+  "Cadastro de terrenos, óbitos, sepultamentos, transferências de ossadas e exumações, com estatísticas e relatórios.": "Registo de terrenos, óbitos, sepultamentos, transferências de ossadas e exumações, com estatísticas e relatórios.",
+  "Certificados digitais gratuitos para usuários internos e externos assinarem documentos.": "Certificados digitais gratuitos para utilizadores internos e externos assinarem documentos.",
+  "Importação do cadastro de pessoas, famílias e endereços do CadÚnico por arquivo, tanto na implantação quanto nas atualizações.": "Importação do registo de pessoas, famílias e endereços do CadÚnico por ficheiro, tanto na implantação quanto nas atualizações.",
+  "O Sistema de Cemitério Municipal (SCM) controla e gerencia os cemitérios: terrenos, óbitos, sepultamentos, transferência de ossada e exumações, com controle estatístico, relatórios e consultas simples e rápidas.": "O Sistema de Cemitério Municipal (SCM) controla e gere os cemitérios: terrenos, óbitos, sepultamentos, transferência de ossada e exumações, com controle estatístico, relatórios e consultas simples e rápidas.",
+  "Cadastro rápido e completo, com localização, características físicas e fotos frontais e laterais.": "Registo rápido e completo, com localização, características físicas e fotos frontais e laterais.",
+  "Cadastro dos óbitos, mesmo com sepultamento fora da cidade, com dados do cartório, do médico e do hospital.": "Registo dos óbitos, mesmo com sepultamento fora da cidade, com dados do cartório, do médico e do hospital.",
+  "Controle de usuários com senhas e permissões por tela e operação.": "Controle de utilizadores com senhas e permissões por tela e operação."
 }
