@@ -1617,11 +1617,11 @@ html.hero-3d-ready .hero-stage-fallback { opacity: 0; }
   margin: 0 0 22px;
 }
 
-/* Entrada do hero (~2 s): fundo, plataforma e símbolo no WebGL; textos por último */
-.hero-grid .hero-badge    { animation: heroUp 0.7s ease-out 0.95s both; }
-.hero-grid .hero-wordmark { animation: heroUp 0.7s ease-out 1.05s both; }
-.hero-grid .hero-subtitle { animation: heroUp 0.7s ease-out 1.15s both; }
-.hero-grid .hero-actions  { animation: heroUp 0.7s ease-out 1.25s both; }
+/* Entrada do hero (~0,6 s): os textos sobem em sequência rápida, sem espera */
+.hero-grid .hero-badge    { animation: heroUp 0.45s ease-out 0s both; }
+.hero-grid .hero-wordmark { animation: heroUp 0.45s ease-out 0.05s both; }
+.hero-grid .hero-subtitle { animation: heroUp 0.45s ease-out 0.1s both; }
+.hero-grid .hero-actions  { animation: heroUp 0.45s ease-out 0.15s both; }
 
 /* Botão Ver Sistemas: a seta desliza no hover (sem pular nem brilhar, padrão do tema) */
 .hero-actions .btn-primary i {
