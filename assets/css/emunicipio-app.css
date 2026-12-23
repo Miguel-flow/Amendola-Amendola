@@ -28,6 +28,8 @@
   --oc-teal:   #0ca678; --oc-teal-soft:   #e1f4f0;
   --oc-red:    #e03131; --oc-red-soft:    #fbe6e5;
   --oc-grape:  #ae3ec9; --oc-grape-soft:  #f8ecfa;
+  --oc-brown:  #9c6b1f; --oc-brown-soft:  #f6eee1;
+  --oc-slate:  #495a6b; --oc-slate-soft:  #eaeef2;
 
   position: relative;
   width: 320px;
@@ -406,6 +408,8 @@
 .tone-teal   { --tile-bg: var(--oc-teal-soft);   --tile-fg: var(--oc-teal); }
 .tone-red    { --tile-bg: var(--oc-red-soft);    --tile-fg: var(--oc-red); }
 .tone-grape  { --tile-bg: var(--oc-grape-soft);  --tile-fg: var(--oc-grape); }
+.tone-brown  { --tile-bg: var(--oc-brown-soft);  --tile-fg: var(--oc-brown); }
+.tone-slate  { --tile-bg: var(--oc-slate-soft);  --tile-fg: var(--oc-slate); }
 
 /* ===== BARRA DE ABAS ===== */
 .app-tabbar {
@@ -971,3 +975,17 @@
     animation: none;
   }
 }
+
+/* Perfil: entidades da cidade (Prefeitura, Câmara, SAAE) e Acessibilidade.
+   O perfil rola quando o conteúdo passa da altura do celular. */
+.app-view[data-view="perfil"] { top: 46px; padding-top: 0; }
+.app-view[data-view="perfil"] > * { flex-shrink: 0; }
+.app-profile-title { margin: 12px 14px 6px; font-size: 12px; text-align: left; }
+.app-rows li .app-entity {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  text-align: left; cursor: pointer;
+}
+.app-entity span { flex: 1; }
+.app-entity .app-entity-check { visibility: hidden; color: var(--app-primary); }
+.app-entity.is-selected .app-entity-check { visibility: visible; }

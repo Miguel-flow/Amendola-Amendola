@@ -12,7 +12,7 @@
   <link href="assets/css/style.css?v=20261222f" rel="stylesheet">
   <link href="assets/css/sistemas.css" rel="stylesheet">
   <link href="assets/css/cookies.css" rel="stylesheet">
-  <link href="assets/css/emunicipio-app.css?v=20260923g" rel="stylesheet">
+  <link href="assets/css/emunicipio-app.css?v=20261223" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
 </head>
@@ -59,7 +59,7 @@
               <div class="icon-box">🩺</div>
               <div class="feature-text">
                 <h4>Saúde</h4>
-                <p>Agendamento de consultas e carteira de vacinação digital.</p>
+                <p>Consultas, carteira de vacinação e atendimento para o seu animal.</p>
               </div>
             </div>
             <div class="feature-item" data-sr data-app-open="folha" tabindex="0" role="button">
@@ -69,6 +69,13 @@
                 <p>Vínculos e serviços para o servidor municipal de forma simplificada.</p>
               </div>
             </div>
+            <div class="feature-item" data-sr data-app-open="assistencia" tabindex="0" role="button">
+              <div class="icon-box">🤝</div>
+              <div class="feature-text">
+                <h4>Assistência Social</h4>
+                <p>Onde ser atendido e quais benefícios o município oferece.</p>
+              </div>
+            </div>
           </div>
 
           <div class="phone-showcase">
@@ -76,6 +83,36 @@
               <div class="phone-wrapper">
                 <div class="phone-device">
                   <svg class="app-sprite" aria-hidden="true" focusable="false">
+                  <symbol id="ti-shield-plus" viewBox="0 0 24 24"><path d="M12.462 20.87c-.153 .047 -.307 .09 -.462 .13a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 .11 6.37"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol>
+                  <symbol id="ti-paw" viewBox="0 0 24 24"><path d="M14.7 13.5c-1.1 -2 -1.441 -2.5 -2.7 -2.5c-1.259 0 -1.736 .755 -2.836 2.747c-.942 1.703 -2.846 1.845 -3.321 3.291c-.097 .265 -.145 .677 -.143 .962c0 1.176 .787 2 1.8 2c1.259 0 3 -1 4.5 -1s3.241 1 4.5 1c1.013 0 1.8 -.823 1.8 -2c0 -.285 -.049 -.697 -.146 -.962c-.475 -1.451 -2.512 -1.835 -3.454 -3.538"/><path d="M20.188 8.082a1.039 1.039 0 0 0 -.406 -.082h-.015c-.735 .012 -1.56 .75 -1.993 1.866c-.519 1.335 -.28 2.7 .538 3.052c.129 .055 .267 .082 .406 .082c.739 0 1.575 -.742 2.011 -1.866c.516 -1.335 .273 -2.7 -.54 -3.052l-.001 0"/><path d="M9.474 9c.055 0 .109 0 .163 -.011c.944 -.128 1.533 -1.346 1.32 -2.722c-.203 -1.297 -1.047 -2.267 -1.932 -2.267c-.055 0 -.109 0 -.163 .011c-.944 .128 -1.533 1.346 -1.32 2.722c.204 1.293 1.048 2.267 1.933 2.267"/><path d="M16.456 6.733c.214 -1.376 -.375 -2.594 -1.32 -2.722a1.164 1.164 0 0 0 -.162 -.011c-.885 0 -1.728 .97 -1.93 2.267c-.214 1.376 .375 2.594 1.32 2.722c.054 .007 .108 .011 .162 .011c.885 0 1.73 -.974 1.93 -2.267"/><path d="M5.69 12.918c.816 -.352 1.054 -1.719 .536 -3.052c-.436 -1.124 -1.271 -1.866 -2.009 -1.866c-.14 0 -.277 .027 -.407 .082c-.816 .352 -1.054 1.719 -.536 3.052c.436 1.124 1.271 1.866 2.009 1.866c.14 0 .277 -.027 .407 -.082"/></symbol>
+                  <symbol id="ti-books" viewBox="0 0 24 24"><path d="M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14"/><path d="M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14"/><path d="M5 8h4"/><path d="M9 16h4"/><path d="M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041"/><path d="M14 9l4 -1"/><path d="M16 16l3.923 -.98"/></symbol>
+                  <symbol id="ti-grave-2" viewBox="0 0 24 24"><path d="M7 16.17v-9.17a3 3 0 0 1 3 -3h4a3 3 0 0 1 3 3v9.171"/><path d="M12 7v5"/><path d="M10 9h4"/><path d="M5 21v-2a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v2h-14"/></symbol>
+                  <symbol id="ti-car" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></symbol>
+                  <symbol id="ti-login-2" viewBox="0 0 24 24"><path d="M9 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2"/><path d="M3 12h13l-3 -3"/><path d="M13 15l3 -3"/></symbol>
+                  <symbol id="ti-accessible" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 16.5l2 -3l2 3m-2 -3v-2l3 -1m-6 0l3 1"/><path d="M11.5 7.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/></symbol>
+                  <symbol id="ti-contrast-2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -14"/><path d="M3 19h2.25c3.728 0 6.75 -3.134 6.75 -7s3.022 -7 6.75 -7h2.25"/></symbol>
+                  <symbol id="ti-text-size" viewBox="0 0 24 24"><path d="M3 7v-2h13v2"/><path d="M10 5v14"/><path d="M12 19h-4"/><path d="M15 13v-1h6v1"/><path d="M18 12v7"/><path d="M17 19h2"/></symbol>
+                  <symbol id="ti-hand-finger" viewBox="0 0 24 24"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol>
+                  <symbol id="ti-device-mobile-vibration" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -14"/><path d="M8 4l2 0"/><path d="M9 17l0 .01"/><path d="M21 6l-2 3l2 3l-2 3l2 3"/></symbol>
+                  <symbol id="ti-heart-handshake" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"/><path d="M12.5 15.5l2 2"/><path d="M15 13l2 2"/></symbol>
+                  <symbol id="ti-building-community" viewBox="0 0 24 24"><path d="M8 9l5 5v7h-5v-4m0 4h-5v-7l5 -5m1 1v-6a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v17h-8"/><path d="M13 7l0 .01"/><path d="M17 7l0 .01"/><path d="M17 11l0 .01"/><path d="M17 15l0 .01"/></symbol>
+                  <symbol id="ti-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+                  <symbol id="ti-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+                  <symbol id="ti-route" viewBox="0 0 24 24"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></symbol>
+                  <symbol id="ti-photo" viewBox="0 0 24 24"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></symbol>
+                  <symbol id="ti-calendar-plus" viewBox="0 0 24 24"><path d="M12.5 21h-6.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v5"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol>
+                  <symbol id="ti-tools-kitchen-2" viewBox="0 0 24 24"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3"/></symbol>
+                  <symbol id="ti-shield-plus" viewBox="0 0 24 24"><path d="M12.462 20.87c-.153 .047 -.307 .09 -.462 .13a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 .11 6.37"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol>
+                  <symbol id="ti-calendar-x" viewBox="0 0 24 24"><path d="M13 21h-7a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6.5"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M22 22l-5 -5"/><path d="M17 22l5 -5"/></symbol>
+                  <symbol id="ti-mood-sick" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0 -18a9 9 0 0 1 0 18"/><path d="M9 10h-.01"/><path d="M15 10h-.01"/><path d="M8 16l1 -1l1.5 1l1.5 -1l1.5 1l1.5 -1l1 1"/></symbol>
+                  <symbol id="ti-beach" viewBox="0 0 24 24"><path d="M17.553 16.75a7.5 7.5 0 0 0 -10.606 0"/><path d="M18 3.804a6 6 0 0 0 -8.196 2.196l10.392 6a6 6 0 0 0 -2.196 -8.196"/><path d="M16.732 10c1.658 -2.87 2.225 -5.644 1.268 -6.196c-.957 -.552 -3.075 1.326 -4.732 4.196"/><path d="M15 9l-3 5.196"/><path d="M3 19.25a2.4 2.4 0 0 1 1 -.25a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 1 .25"/></symbol>
+                  <symbol id="ti-medal" viewBox="0 0 24 24"><path d="M12 4v3m-4 -3v6m8 -6v6"/><path d="M12 18.5l-3 1.5l.5 -3.5l-2 -2l3 -.5l1.5 -3l1.5 3l3 .5l-2 2l.5 3.5l-3 -1.5"/></symbol>
+                  <symbol id="ti-edit" viewBox="0 0 24 24"><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"/><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415"/><path d="M16 5l3 3"/></symbol>
+                  <symbol id="ti-coin" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/></symbol>
+                  <symbol id="ti-gift-card" viewBox="0 0 24 24"><path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8"/><path d="M7 16l3 -3l3 3"/><path d="M8 13c-.789 0 -2 -.672 -2 -1.5s.711 -1.5 1.5 -1.5c1.128 -.02 2.077 1.17 2.5 3c.423 -1.83 1.372 -3.02 2.5 -3c.789 0 1.5 .672 1.5 1.5s-1.211 1.5 -2 1.5h-4"/></symbol>
+                  <symbol id="ti-cast" viewBox="0 0 24 24"><path d="M3 19l.01 0"/><path d="M7 19a4 4 0 0 0 -4 -4"/><path d="M11 19a8 8 0 0 0 -8 -8"/><path d="M15 19h3a3 3 0 0 0 3 -3v-8a3 3 0 0 0 -3 -3h-12a3 3 0 0 0 -2.8 2"/></symbol>
+                  <symbol id="ti-user-cog" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h2.5"/><path d="M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19.001 15.5v1.5"/><path d="M19.001 21v1.5"/><path d="M22.032 17.25l-1.299 .75"/><path d="M17.27 20l-1.3 .75"/><path d="M15.97 17.25l1.3 .75"/><path d="M20.733 20l1.3 .75"/></symbol>
+                  <symbol id="ti-id-badge-2" viewBox="0 0 24 24"><path d="M7 12h3v4h-3l0 -4"/><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"/><path d="M10 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -3"/><path d="M14 16h2"/><path d="M14 12h4"/></symbol>
                   <symbol id="ti-alarm" viewBox="0 0 24 24"><path d="M12 13m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 10l0 3l2 0"/><path d="M7 4l-2.75 2"/><path d="M17 4l2.75 2"/></symbol>
                   <symbol id="ti-ambulance" viewBox="0 0 24 24"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5"/><path d="M6 10h4m-2 -2v4"/></symbol>
                   <symbol id="ti-archive" viewBox="0 0 24 24"><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10"/><path d="M10 12l4 0"/></symbol>
@@ -177,6 +214,18 @@
                           <span class="app-tile tone-green"><svg class="ti"><use href="#ti-building-bank"/></svg></span>
                           <strong>Portal de serviços</strong><span>Impostos, certidões e guias</span>
                         </button>
+                        <button type="button" class="app-card" data-module="assistencia">
+                          <span class="app-tile tone-grape"><svg class="ti"><use href="#ti-heart-handshake"/></svg></span>
+                          <strong>Assistência Social</strong><span>Unidades e benefícios</span>
+                        </button>
+                        <button type="button" class="app-card" data-module="biblioteca">
+                          <span class="app-tile tone-brown"><svg class="ti"><use href="#ti-books"/></svg></span>
+                          <strong>Biblioteca</strong><span>Pesquise e reserve livros</span>
+                        </button>
+                        <button type="button" class="app-card" data-module="cemiterio">
+                          <span class="app-tile tone-slate"><svg class="ti"><use href="#ti-grave-2"/></svg></span>
+                          <strong>Cemitério</strong><span>Localize um túmulo</span>
+                        </button>
                         <button type="button" class="app-card" data-module="contabilidade">
                           <span class="app-tile tone-cyan"><svg class="ti"><use href="#ti-file-invoice"/></svg></span>
                           <strong>Contabilidade</strong><span>Notas, empenhos e pagamentos</span>
@@ -207,6 +256,19 @@
                       <ul class="app-group app-rows">
                         <li><svg class="ti"><use href="#ti-bell"/></svg><div>Receber notificações</div><label class="app-switch"><input type="checkbox" checked aria-label="Receber notificações"><span></span></label></li>
                         <li><svg class="ti"><use href="#ti-fingerprint"/></svg><div>Entrar com biometria</div><label class="app-switch"><input type="checkbox" aria-label="Entrar com biometria"><span></span></label></li>
+                      </ul>
+                      <h4 class="app-profile-title">Entidades da cidade</h4>
+                      <ul class="app-group app-rows">
+                        <li><button type="button" class="app-entity is-selected" data-entidade aria-pressed="true"><svg class="ti"><use href="#ti-building-community"/></svg><span>Prefeitura</span><svg class="ti app-entity-check"><use href="#ti-check"/></svg></button></li>
+                        <li><button type="button" class="app-entity" data-entidade aria-pressed="false"><svg class="ti"><use href="#ti-building-community"/></svg><span>Câmara</span><svg class="ti app-entity-check"><use href="#ti-check"/></svg></button></li>
+                        <li><button type="button" class="app-entity" data-entidade aria-pressed="false"><svg class="ti"><use href="#ti-building-community"/></svg><span>SAAE</span><svg class="ti app-entity-check"><use href="#ti-check"/></svg></button></li>
+                      </ul>
+                      <h4 class="app-profile-title">Acessibilidade</h4>
+                      <ul class="app-group app-rows">
+                        <li><svg class="ti"><use href="#ti-contrast-2"/></svg><div>Alto contraste</div><label class="app-switch"><input type="checkbox" aria-label="Alto contraste"><span></span></label></li>
+                        <li><svg class="ti"><use href="#ti-text-size"/></svg><div>Fonte grande</div><label class="app-switch"><input type="checkbox" aria-label="Fonte grande"><span></span></label></li>
+                        <li><svg class="ti"><use href="#ti-hand-finger"/></svg><div>Botões ampliados</div><label class="app-switch"><input type="checkbox" aria-label="Botões ampliados"><span></span></label></li>
+                        <li><svg class="ti"><use href="#ti-device-mobile-vibration"/></svg><div>Vibrar ao confirmar</div><label class="app-switch"><input type="checkbox" aria-label="Vibrar ao confirmar"><span></span></label></li>
                       </ul>
                       <button type="button" class="app-logout" data-action="sair"><svg class="ti"><use href="#ti-logout"/></svg> Sair</button>
                     </section>
@@ -287,7 +349,21 @@
               <div class="icon-box">⛽</div>
               <div class="feature-text">
                 <h4>Abastecimentos</h4>
-                <p>Controle de abastecimentos da frota e do consumo de combustível.</p>
+                <p>Controle de abastecimentos da frota e registro de saída e chegada de veículos.</p>
+              </div>
+            </div>
+            <div class="feature-item" data-sr data-app-open="biblioteca" tabindex="0" role="button">
+              <div class="icon-box">📚</div>
+              <div class="feature-text">
+                <h4>Biblioteca</h4>
+                <p>Pesquisa e reserva de livros da biblioteca municipal.</p>
+              </div>
+            </div>
+            <div class="feature-item" data-sr data-app-open="cemiterio" tabindex="0" role="button">
+              <div class="icon-box">📍</div>
+              <div class="feature-text">
+                <h4>Cemitério</h4>
+                <p>Localização de túmulos com fotos e rota até o local.</p>
               </div>
             </div>
           </div>
@@ -310,7 +386,7 @@
   <script src="assets/js/cookies.js" defer></script>
   <script src="assets/js/scroll-reveal.js"></script>
   <script src="assets/js/phone-tilt.js?v=20260923"></script>
-  <script src="assets/js/emunicipio-app.js?v=20260923d"></script>
+  <script src="assets/js/emunicipio-app.js?v=20261223"></script>
     <script>
     (function () {
       var btn = document.getElementById('back-to-top');

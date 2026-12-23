@@ -68,8 +68,12 @@
         { h5: 'Agendamento de transportes' },
         { icone: 'ambulance', titulo: 'Agendar transporte', desc: 'Solicite transporte para tratamento' },
         { icone: 'calendar-event', titulo: 'Agendamentos', desc: 'Acompanhe seus transportes marcados' },
+        { h5: 'Zoonoses' },
+        { icone: 'paw', titulo: 'Cadastro de animais', desc: 'Cadastre os seus animais' },
+        { icone: 'calendar-plus', titulo: 'Agendar consulta', desc: 'Marque uma consulta para o seu animal' },
+        { icone: 'calendar-event', titulo: 'Agendamentos', desc: 'Acompanhe as consultas do seu animal' },
         { h5: 'Equipe de saúde' },
-        { icone: 'shield-cross', titulo: 'Agentes', desc: 'Visitas, domicílios e atendimentos' }
+        { icone: 'shield-plus', titulo: 'Agentes', desc: 'Visitas, domicílios e atendimentos' }
       ]
     },
     folha: {
@@ -133,6 +137,30 @@
         { icone: 'gift-card', titulo: 'Benefícios do município', desc: 'O que existe, quem tem direito e como pedir' }
       ]
     },
+    biblioteca: {
+      nome: 'Biblioteca',
+      desc: 'Os livros da biblioteca municipal no seu celular.',
+      cor: 'brown',
+      icone: 'books',
+      secoes: [
+        { h4: 'Serviços disponíveis' },
+        { icone: 'search', titulo: 'Pesquisar livros', desc: 'Busque por título, autor ou assunto' },
+        { icone: 'book', titulo: 'Detalhes do livro', desc: 'Sinopse, autores e exemplares disponíveis' },
+        { icone: 'calendar-check', titulo: 'Reservar', desc: 'Escolha a data e reserve um exemplar' }
+      ]
+    },
+    cemiterio: {
+      nome: 'Cemitério',
+      desc: 'Encontre um túmulo pelo celular.',
+      cor: 'slate',
+      icone: 'grave-2',
+      secoes: [
+        { h4: 'Serviços disponíveis' },
+        { icone: 'search', titulo: 'Localizar túmulo', desc: 'Busque pelo nome ou pela chapa' },
+        { icone: 'photo', titulo: 'Fotos', desc: 'Veja as fotos do túmulo' },
+        { icone: 'route', titulo: 'Como chegar', desc: 'Siga a rota até o local' }
+      ]
+    },
     contabilidade: {
       nome: 'Contabilidade',
       desc: 'EMPRESA DE DEMONSTRAÇÃO LTDA',
@@ -147,7 +175,17 @@
       ]
     },
     assinador:      { nome: 'Assinador',      desc: 'Assine documentos digitais', cor: 'teal', icone: 'writing-sign' },
-    abastecimentos: { nome: 'Abastecimentos', desc: 'Frota e combustível',        cor: 'red',  icone: 'gas-station' }
+    abastecimentos: {
+      nome: 'Abastecimentos',
+      desc: 'Frota e combustível',
+      cor: 'red',
+      icone: 'gas-station',
+      secoes: [
+        { h4: 'Portaria' },
+        { icone: 'car', titulo: 'Registrar saída', desc: 'Veículos no pátio que o motorista pode dirigir' },
+        { icone: 'login-2', titulo: 'Registrar chegada', desc: 'Informe o retorno do veículo' }
+      ]
+    }
   };
 
   // Dados fictícios usados só na demonstração da página.
@@ -337,6 +375,13 @@
       if (alvo.hasAttribute('data-back')) return pop();
       if (alvo.hasAttribute('data-tab')) return irParaAba(alvo.getAttribute('data-tab'));
       if (alvo.hasAttribute('data-soon')) return toast('Disponível no app e-Município');
+      if (alvo.hasAttribute('data-entidade')) {
+        $$('[data-entidade]').forEach(function (b) {
+          b.classList.toggle('is-selected', b === alvo);
+          b.setAttribute('aria-pressed', b === alvo ? 'true' : 'false');
+        });
+        return toast('Entidade selecionada');
+      }
 
       if (alvo.hasAttribute('data-aviso')) {
         var aviso = avisos[+alvo.getAttribute('data-aviso')];
