@@ -1867,3 +1867,48 @@ main {
     navigation: none;
   }
 }
+
+/* =====================================================================
+   em-destaque: seção do e-Município na home (index.html).
+   Sem "gap" nem grid, para funcionar também em navegadores antigos.
+   ===================================================================== */
+.em-destaque { position: relative; z-index: 2; max-width: 1200px; margin: -30px auto 50px; font-family: var(--content-font); }
+.em-cartao { position: relative; display: flex; align-items: center; min-height: 540px; overflow: hidden; padding: 34px 70px; background: linear-gradient(135deg, #ffffff 40%, #fff3e4); border: 1px solid rgba(255, 152, 0, 0.28); border-radius: 20px; box-shadow: 0 18px 45px rgba(232, 117, 0, 0.14); }
+html.dark-mode .em-cartao { background: linear-gradient(135deg, #1c1c1e 40%, #2a2016); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5); }
+.em-texto { flex: 1; min-width: 0; margin-right: 390px; }
+.em-selo { display: inline-block; background: var(--orange-soft); color: var(--orange-dark); font-weight: 700; font-size: 14px; border-radius: 30px; padding: 6px 14px; }
+.em-destaque h2 { margin: 16px 0 6px; font-size: 58px; line-height: 1.05; letter-spacing: -0.5px; color: var(--text); }
+.em-destaque h2 b { color: var(--orange); }
+.em-destaque h3 { margin: 0 0 12px; font-size: 25px; color: var(--text); }
+#main-content .em-destaque p { margin: 0 0 22px; font-size: 17px; color: var(--text-secondary); }
+.em-servicos { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 18px; padding: 0; }
+.em-servicos li { margin: 0 10px 10px 0; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--text); }
+.em-servicos i { color: var(--orange); margin-right: 6px; }
+.em-botao { display: inline-block; background: var(--orange); color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; padding: 14px 28px; }
+.em-botao:hover { background: var(--orange-dark); }
+.em-botao i { margin-left: 8px; }
+/* O celular fica preso à direita e é cortado na borda de baixo do cartão. */
+.em-fone { position: absolute; top: 0; bottom: 0; right: 70px; width: 390px; padding: 40px 40px 0; overflow: hidden; }
+.em-fone img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22)); }
+
+/* Até 1280px o cartão ganha uma margem das bordas da tela. */
+@media (max-width: 1280px) {
+  .em-destaque { margin-left: 24px; margin-right: 24px; }
+}
+/* Janelas menores: aparelho um pouco menor, para o texto ter espaço. */
+@media (max-width: 1100px) {
+  .em-cartao { padding: 34px 36px; }
+  .em-texto { margin-right: 290px; }
+  .em-fone { width: 320px; right: 0; padding-left: 30px; padding-right: 30px; }
+}
+/* Celular/tablet: texto em cima, aparelho embaixo. */
+@media (max-width: 860px) {
+  .em-destaque { margin: -20px 16px 36px; }
+  .em-cartao { flex-direction: column; height: auto; padding: 32px 22px 0; text-align: center; }
+  .em-texto { flex: none; width: 100%; margin: 0 0 26px; }
+  .em-destaque h2 { font-size: 42px; }
+  .em-destaque h3 { font-size: 21px; }
+  .em-servicos { justify-content: center; }
+  .em-servicos li { margin: 0 5px 10px; padding: 8px 11px; font-size: 14px; }
+  .em-fone { position: static; width: 290px; height: 350px; padding: 20px 20px 0; align-self: center; }
+}
