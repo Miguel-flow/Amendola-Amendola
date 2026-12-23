@@ -214,19 +214,15 @@
     transform: scaleX(-1);
 }
 
+/* Símbolo inteiro, no meio de cada lateral */
 .lado img {
     position: absolute;
-    top: 24%;
-    width: 520px;
-    opacity: 0.11;
-}
-
-.lado.esq img {
-    left: -150px;
-}
-
-.lado.dir img {
-    right: -150px;
+    top: 30%;
+    left: 15%;
+    width: 70%;
+    max-width: none;
+    height: auto;
+    opacity: 0.09;
 }
 
 #sistemas {
