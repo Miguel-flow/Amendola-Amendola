@@ -10,12 +10,24 @@
     padding: 0 20px;
 }
 
+/* Título da página */
+.titulo-sistemas {
+    text-align: center;
+    font-size: 40px;
+    margin: 0 0 30px;
+    color: var(--text);
+}
+
+.titulo-sistemas span {
+    color: #f79633;
+}
+
 /* Item do Accordion */
 .accordion-item {
     background: var(--bg-light);
     border: 1px solid var(--border);
     border-radius: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     position: relative;
@@ -30,7 +42,7 @@
 
 /* Header do Accordion */
 .accordion-header {
-    padding: 24px 30px;
+    padding: 14px 22px;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -42,10 +54,31 @@
     letter-spacing: 0;
 }
 
+/* Ícone de cada sistema (sem "gap": o Chrome 49 do XP não entende) */
+.accordion-header > i {
+    width: 40px;
+    height: 40px;
+    margin-right: 16px;
+    border-radius: 8px;
+    background: rgba(255, 152, 0, 0.13);
+    color: #ff9800;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.accordion-header .nome {
+    flex: 1;
+}
+
 /* Ícone Redondo */
 .accordion-header .icon {
     width: 32px;
     height: 32px;
+    margin: 0 0 0 12px;
+    flex: none;
     background: var(--icon-bg);
     color: var(--orange);
     border-radius: 8px;
@@ -78,7 +111,7 @@
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    padding: 0 30px;
+    padding: 0 22px 0 78px;
     transition: all 0.5s ease;
     color: var(--text);
 }
@@ -86,7 +119,7 @@
 .accordion-item.active .accordion-content {
     max-height: 1000px;
     opacity: 1;
-    padding-bottom: 30px;
+    padding-bottom: 22px;
 }
 
 .accordion-content p {
@@ -96,7 +129,7 @@
     letter-spacing: 0;
     opacity: 0.8;
     margin-bottom: 20px;
-    text-align: justify;
+    text-align: left;
 }
 
 .details-btn {
@@ -123,5 +156,28 @@
 @media (max-width: 850px) {
     .accordion {
         margin-top: 118px;
+    }
+}
+
+@media (max-width: 600px) {
+    .titulo-sistemas {
+        font-size: 32px;
+        margin-bottom: 22px;
+    }
+
+    .accordion-header {
+        padding: 12px 14px;
+        font-size: 16px;
+    }
+
+    .accordion-header > i {
+        width: 34px;
+        height: 34px;
+        margin-right: 12px;
+        font-size: 15px;
+    }
+
+    .accordion-content {
+        padding: 0 16px;
     }
 }
