@@ -986,5 +986,10 @@
   "<0/> <1>SIMPLES NACIONAL</1> - Processamento de todos os arquivos gerados;": "<0/> <1>SIMPLES NACIONAL</1> －生成される全ファイルの処理",
   "<0/> <1>RECEITA FEDERAL</1> - Arquivos com dados dos contribuintes optantes pelo Simples;": "<0/> <1>RECEITA FEDERAL</1> －簡易課税事業者データのファイル",
   "<0/> <1>SISOBRApref</1> - Sistema de Cadastramento de Obra, Módulo Prefeitura;": "<0/> <1>SISOBRApref</1> －建築工事登録システム（市役所版）",
-  "<0/> <1>SAJ</1> - Peticionamento eletrônico nos Tribunais de Justiça dos Estados.": "<0/> <1>SAJ</1> －州裁判所への電子申立て"
+  "<0/> <1>SAJ</1> - Peticionamento eletrônico nos Tribunais de Justiça dos Estados.": "<0/> <1>SAJ</1> －州裁判所への電子申立て",
+  "Aplicativo para o município": "自治体向けアプリ",
+  "A prefeitura na palma da mão": "手のひらに市役所を",
+  "Serviços digitais para cidadãos, servidores e fornecedores: consultas, solicitações e documentos pelo celular.": "市民・職員・取引先向けのデジタルサービス。照会、申請、書類をスマートフォンで。",
+  "Conhecer o e-Município": "e-Município を詳しく見る",
+  "Tela inicial do aplicativo e-Município no celular": "スマートフォンに表示した e-Município アプリのホーム画面"
 }

@@ -7,7 +7,8 @@
       ============================================================
       index.html = HOME do site (página inicial).
       ============================================================
-      O que tem aqui: o topo (ondas e notebook) e o bloco laranja "Chamados".
+      O que tem aqui: o topo (ondas e notebook), o destaque do e-Município e o
+      bloco laranja "Chamados".
       O menu, o rodapé e o aviso de cookies NÃO ficam neste arquivo:
       eles são carregados de assets/components/ pelo loader.js, para
       serem iguais em todas as páginas (mude lá, muda no site todo).
@@ -40,7 +41,7 @@
          O "?v=20261209" é a VERSÃO: o servidor manda o navegador guardar CSS/JS
          por 1 dia (web.config). Ao alterar o style.css, troque esse número
          (ex.: ?v=20261220) para os visitantes verem a mudança na hora. -->
-    <link href="assets/css/style.css?v=20261223b" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261223c" rel="stylesheet">
     <!-- Visual do aviso de cookies (a barra de baixo e a janela de preferências). -->
     <link href="assets/css/cookies.css" rel="stylesheet">
     <!-- clientes.css: aqui só entram o fundo de ondas e o notebook do topo (classes "cli-"),
@@ -158,6 +159,31 @@
                             Ver Sistemas <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destaque do e-Município (visual no style.css, procure por "em-destaque").
+             O celular é uma foto da demonstração da página emunicipio.html. -->
+        <section class="em-destaque" data-sr="fade">
+            <div class="em-cartao">
+                <div class="em-texto">
+                    <span class="em-selo">Aplicativo para o município</span>
+                    <h2 data-no-i18n><b>e-</b>Município</h2>
+                    <h3>A prefeitura na palma da mão</h3>
+                    <p>Serviços digitais para cidadãos, servidores e fornecedores: consultas, solicitações e documentos pelo celular.</p>
+                    <ul class="em-servicos">
+                        <li><i class="fa-solid fa-headset" aria-hidden="true"></i> <span>Fale conosco</span></li>
+                        <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span>Ensino</span></li>
+                        <li><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> <span>Saúde</span></li>
+                        <li><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> <span>Folha</span></li>
+                        <li><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span>Portal de serviços</span></li>
+                        <li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> <span>Assistência Social</span></li>
+                    </ul>
+                    <a href="emunicipio" class="em-botao">Conhecer o e-Município <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="em-fone">
+                    <img src="assets/img/emunicipio-fone.png" alt="Tela inicial do aplicativo e-Município no celular" width="310" height="637" loading="lazy">
                 </div>
             </div>
         </section>

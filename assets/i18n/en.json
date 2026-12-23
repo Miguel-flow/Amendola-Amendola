@@ -978,5 +978,10 @@
   "<0/> <1>SIMPLES NACIONAL</1> - Processamento de todos os arquivos gerados;": "<0/> <1>SIMPLES NACIONAL</1> - Processing of all generated files;",
   "<0/> <1>RECEITA FEDERAL</1> - Arquivos com dados dos contribuintes optantes pelo Simples;": "<0/> <1>RECEITA FEDERAL</1> - Files with data on taxpayers under the Simples regime;",
   "<0/> <1>SISOBRApref</1> - Sistema de Cadastramento de Obra, Módulo Prefeitura;": "<0/> <1>SISOBRApref</1> - Construction Works Registry, City Hall Module;",
-  "<0/> <1>SAJ</1> - Peticionamento eletrônico nos Tribunais de Justiça dos Estados.": "<0/> <1>SAJ</1> - Electronic filing with State Courts of Justice."
+  "<0/> <1>SAJ</1> - Peticionamento eletrônico nos Tribunais de Justiça dos Estados.": "<0/> <1>SAJ</1> - Electronic filing with State Courts of Justice.",
+  "Aplicativo para o município": "An app for the municipality",
+  "A prefeitura na palma da mão": "City hall in the palm of your hand",
+  "Serviços digitais para cidadãos, servidores e fornecedores: consultas, solicitações e documentos pelo celular.": "Digital services for citizens, public employees and suppliers: lookups, requests and documents on your phone.",
+  "Conhecer o e-Município": "Discover e-Município",
+  "Tela inicial do aplicativo e-Município no celular": "e-Município app home screen on a phone"
 }
