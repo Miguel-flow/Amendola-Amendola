@@ -1,7 +1,8 @@
 // =====================================================================
 // sistemas-carousel.js = esteira de "Funcionalidades" nas páginas de cada
 // sistema (sas, sia, sis, scpi...). Os cartões deslizam sozinhos para a
-// esquerda sem parar; as setas avançam/voltam um cartão.
+// esquerda; as setas avançam/voltam um cartão. A esteira para com o botão
+// "Pausar", com o mouse em cima ou ao clicar num cartão.
 // Como funciona: copia os cartões (clones) atrás dos originais e, quando
 // chega ao fim do primeiro conjunto, volta ao começo sem a pessoa perceber.
 // Velocidade: atributo data-carousel-speed na <section> (padrão 62 px por
@@ -17,7 +18,7 @@
     button.type = "button";
     button.className = `functionality-gallery-button gallery-${direction}`;
     button.setAttribute(isPrevious ? "data-carousel-prev" : "data-carousel-next", "");
-    button.setAttribute("aria-label", isPrevious ? "Funcionalidade anterior" : "Proxima funcionalidade");
+    button.setAttribute("aria-label", isPrevious ? "Funcionalidade anterior" : "Próxima funcionalidade");
     button.innerHTML = `<i class="fa-solid fa-chevron-${isPrevious ? "left" : "right"}" aria-hidden="true"></i>`;
 
     return button;
@@ -47,25 +48,26 @@
       viewport.appendChild(track);
     }
 
-    let previousButton = viewport.querySelector("[data-carousel-prev], [data-gallery-prev]");
-    let nextButton = viewport.querySelector("[data-carousel-next], [data-gallery-next]");
-
-    if (!previousButton) {
-      previousButton = createButton("prev");
-      viewport.insertBefore(previousButton, viewport.firstChild);
-    }
-
-    if (!nextButton) {
-      nextButton = createButton("next");
-      viewport.appendChild(nextButton);
-    }
+    // Setas e botão de pausar ficam juntos, embaixo da esteira.
+    const controls = document.createElement("div");
+    controls.className = "functionality-controls";
+    const previousButton = createButton("prev");
+    const playButton = document.createElement("button");
+    const nextButton = createButton("next");
+    playButton.type = "button";
+    playButton.className = "functionality-gallery-button gallery-play";
+    playButton.innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pausar</span>';
+    controls.append(previousButton, playButton, nextButton);
 
     const originalCards = Array.from(track.children).filter((el) => el.classList.contains("functionality"));
     if (originalCards.length < 2) return;
+    viewport.after(controls);
 
     let position = 0;
     let loopWidth = 0;
     let lastTime = null;
+    let paused = false; // parada pelo botão ou por clique num cartão
+    let hovering = false; // mouse em cima: para só enquanto estiver lá
     const speed = Number(section.dataset.carouselSpeed || 62);
 
     function appendCloneSet() {
@@ -127,6 +129,31 @@
       lastTime = null;
     }
 
+    function clearSelection() {
+      track.querySelectorAll(".functionality.is-selected").forEach((card) => card.classList.remove("is-selected"));
+    }
+
+    function setPaused(value) {
+      paused = value;
+      if (!paused) clearSelection();
+      playButton.querySelector("i").className = `fa-solid fa-${paused ? "play" : "pause"}`;
+      playButton.querySelector("span").textContent = paused ? "Continuar" : "Pausar";
+    }
+
+    // Clicar num cartão para a esteira e o destaca; clicar de novo solta.
+    // Quem só está selecionando o texto para copiar não conta como clique.
+    function selectCard(event) {
+      const card = event.target.closest(".functionality");
+      if (!card || String(window.getSelection())) return;
+      if (card.classList.contains("is-selected")) {
+        setPaused(false);
+        return;
+      }
+      clearSelection();
+      card.classList.add("is-selected");
+      setPaused(true);
+    }
+
     // Move a esteira a cada quadro da tela. O limite de 64 ms evita um "pulo"
         // grande quando a aba volta de segundo plano.
     function animate(time) {
@@ -135,7 +162,7 @@
 
       const delta = Math.min(time - lastTime, 64);
       lastTime = time;
-      position += (speed * delta) / 1000;
+      if (!paused && !hovering) position += (speed * delta) / 1000;
       normalizePosition();
       render();
 
@@ -144,6 +171,11 @@
 
     previousButton.addEventListener("click", () => moveManual(-1));
     nextButton.addEventListener("click", () => moveManual(1));
+    playButton.addEventListener("click", () => setPaused(!paused));
+    track.addEventListener("click", selectCard);
+    // Só para o mouse: no toque do celular o "hover" ficaria preso.
+    viewport.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
+    viewport.addEventListener("pointerleave", () => { hovering = false; });
     window.addEventListener("resize", () => {
       measureLoop();
       ensureLoopFill();
