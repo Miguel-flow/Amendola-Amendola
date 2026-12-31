@@ -121,6 +121,7 @@
 }
 
 .admin-campo input,
+.admin-campo textarea,
 .admin-campo select,
 .link-linha input,
 .link-linha select,
@@ -140,6 +141,7 @@
 }
 
 .admin-campo input:focus,
+.admin-campo textarea:focus,
 .admin-campo select:focus,
 .link-linha input:focus,
 .link-linha select:focus,
@@ -496,3 +498,10 @@ html.dark-mode .admin-dialogo { background: var(--bg-card); }
     .admin-item-info { flex-basis: calc(100% - 60px); }
     .admin-item-acoes { width: 100%; justify-content: flex-end; }
 }
+
+/* Comunidade */
+.admin-campo textarea { resize: vertical; }
+.admin-marcar { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.com-previa { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.com-previa img { max-width: 220px; max-height: 140px; border-radius: 8px; }
+.admin-toolbar a.btn-sec { text-decoration: none; }

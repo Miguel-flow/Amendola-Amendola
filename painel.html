@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=20261223b">
   <link rel="stylesheet" href="assets/css/clientes.css?v=20260717">
   <link rel="stylesheet" href="assets/css/links.css?v=20260717">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20260915">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261231">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
   <link rel="apple-touch-icon" href="assets/img/logo-amendola-2.png">
@@ -21,7 +21,7 @@
   <header class="admin-topo">
     <a class="admin-marca" href="index.html">
       <img src="assets/img/logo-amendola-2.png" alt="">
-      <span>Painel <small>clientes &amp; links</small></span>
+      <span>Painel <small>clientes, links &amp; comunidade</small></span>
     </a>
     <div class="admin-topo-acoes">
       <div class="admin-usuario" id="usuarioBox" hidden>
@@ -79,6 +79,9 @@
         <button type="button" class="admin-aba" role="tab" aria-selected="false" data-aba="abaLinks">
           <i class="fa-solid fa-link"></i> Links rápidos
         </button>
+        <button type="button" class="admin-aba" role="tab" aria-selected="false" data-aba="abaComunidade">
+          <i class="fa-solid fa-users"></i> Comunidade
+        </button>
       </div>
 
       <div id="abaClientes" role="tabpanel">
@@ -106,6 +109,23 @@
           <button type="button" class="btn-pri" id="btnNovoLink"><i class="fa-solid fa-plus"></i> Novo link</button>
         </div>
         <div class="admin-lista" id="listaLinks"></div>
+      </div>
+
+      <div id="abaComunidade" role="tabpanel" hidden>
+        <p class="admin-erro" id="erroComunidade" role="alert" hidden></p>
+        <div class="admin-toolbar">
+          <span class="admin-conta">Publicações</span>
+          <span class="admin-espaco"></span>
+          <a class="btn-sec" href="comunidade.html" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Ver página</a>
+          <button type="button" class="btn-pri" id="btnNovoPost"><i class="fa-solid fa-plus"></i> Nova publicação</button>
+        </div>
+        <div class="admin-lista" id="listaPosts"></div>
+        <div class="admin-toolbar" style="margin-top:28px">
+          <span class="admin-conta">Eventos</span>
+          <span class="admin-espaco"></span>
+          <button type="button" class="btn-pri" id="btnNovoEvento"><i class="fa-solid fa-plus"></i> Novo evento</button>
+        </div>
+        <div class="admin-lista" id="listaEventos"></div>
       </div>
     </section>
   </main>
@@ -192,11 +212,91 @@
     </form>
   </dialog>
 
+  <dialog class="admin-dialogo" id="dlgPost" aria-labelledby="dlgPostTitulo">
+    <form id="formPost" novalidate>
+      <div class="dlg-topo">
+        <h2 id="dlgPostTitulo">Nova publicação</h2>
+        <button type="button" class="btn-icone" data-fechar aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="dlg-corpo">
+        <div class="admin-grade">
+          <label class="admin-campo inteira">Título
+            <input type="text" id="postTitulo" maxlength="150">
+          </label>
+          <label class="admin-campo inteira">Texto *
+            <textarea id="postTexto" rows="7" maxlength="10000" required></textarea>
+          </label>
+          <label class="admin-campo">Canal
+            <select id="postCanal"></select>
+          </label>
+          <label class="admin-campo">Data *
+            <input type="datetime-local" id="postData" required>
+          </label>
+          <label class="admin-campo inteira">Quem publica
+            <input type="text" id="postAutor" maxlength="80">
+          </label>
+          <label class="admin-campo inteira">Foto
+            <input type="file" id="postFoto" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <div class="inteira com-previa" id="postPreviaBox" hidden>
+            <img id="postPrevia" alt="Foto da publicação">
+            <button type="button" class="btn-sec" id="postTirarFoto">Tirar foto</button>
+          </div>
+          <label class="admin-campo">Nome do anexo ou link
+            <input type="text" id="postAnexoNome" placeholder="Ex.: Manual em PDF">
+          </label>
+          <label class="admin-campo">Endereço
+            <input type="text" id="postAnexoUrl" placeholder="https://...">
+          </label>
+          <label class="admin-marcar inteira"><input type="checkbox" id="postFixado"> Fixar no topo</label>
+        </div>
+        <p class="admin-erro" id="erroPost" role="alert" hidden></p>
+      </div>
+      <div class="dlg-rodape">
+        <button type="button" class="btn-sec" data-fechar>Cancelar</button>
+        <button type="submit" class="btn-pri">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialogo" id="dlgEvento" aria-labelledby="dlgEventoTitulo">
+    <form id="formEvento" novalidate>
+      <div class="dlg-topo">
+        <h2 id="dlgEventoTitulo">Novo evento</h2>
+        <button type="button" class="btn-icone" data-fechar aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="dlg-corpo">
+        <div class="admin-grade">
+          <label class="admin-campo inteira">Nome do evento *
+            <input type="text" id="evTitulo" maxlength="150" required>
+          </label>
+          <label class="admin-campo">Dia e hora *
+            <input type="datetime-local" id="evData" required>
+          </label>
+          <label class="admin-campo">Local
+            <input type="text" id="evLocal" placeholder="Ex.: Online (Teams)">
+          </label>
+          <label class="admin-campo inteira">Link para participar
+            <input type="url" id="evLink" placeholder="https://...">
+          </label>
+          <label class="admin-campo inteira">Descrição
+            <textarea id="evDescricao" rows="4" maxlength="2000"></textarea>
+          </label>
+        </div>
+        <p class="admin-erro" id="erroEvento" role="alert" hidden></p>
+      </div>
+      <div class="dlg-rodape">
+        <button type="button" class="btn-sec" data-fechar>Cancelar</button>
+        <button type="submit" class="btn-pri">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="admin-toast" id="toast" role="status" hidden></div>
 
   <script src="assets/js/i18n.js?v=20261009"></script>
   <script src="assets/components/loader.js?v=20260901"></script>
-  <script type="module" src="assets/js/admin.js?v=20260915"></script>
+  <script type="module" src="assets/js/admin.js?v=20261231"></script>
 </body>
 
 </html>

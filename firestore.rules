@@ -37,6 +37,23 @@ service cloud.firestore {
         && textoObrigatorio('url');
     }
 
+    // Comunidade (comunidade.html): todos leem; so administradores publicam.
+    match /comunidade_posts/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && textoObrigatorio('texto')
+        && textoObrigatorio('data');
+    }
+
+    match /comunidade_eventos/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && textoObrigatorio('titulo')
+        && textoObrigatorio('data');
+    }
+
     // Cada usuario logado so consegue ver se ELE mesmo e admin.
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
