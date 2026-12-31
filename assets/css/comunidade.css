@@ -1,0 +1,99 @@
+/* =====================================================================
+   comunidade.css = página comunidade.html. As cores vêm do style.css
+   (modo claro e escuro) e o topo/vidro do conexao.css.
+   ===================================================================== */
+.comunidade-page { background: var(--bg); color: var(--text); font-family: var(--content-font); }
+.comunidade-page [hidden] { display: none !important; }
+
+.com-capa { display: flex; align-items: center; gap: 24px; padding: 24px 28px; }
+.com-avatar { width: 96px; height: 96px; flex: 0 0 96px; object-fit: contain; padding: 12px; border-radius: 20px; background: #fff; border: 1px solid var(--border); }
+.com-capa-texto h1 { margin: 10px 0 4px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+.com-capa-texto p { margin: 0; color: var(--text-secondary); }
+
+.com-abas { display: flex; gap: 4px; margin-top: 18px; overflow-x: auto; }
+.com-aba { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--text-secondary); font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.com-aba:hover { color: var(--text); }
+.com-aba.ativa { color: var(--orange-dark); border-bottom-color: var(--orange); }
+html.dark-mode .com-aba.ativa { color: var(--orange); }
+
+.com-grade { display: grid; grid-template-columns: 250px minmax(0, 1fr) 270px; gap: 20px; align-items: start; padding: 24px 0 64px; border-top: 1px solid var(--border); }
+.com-lado { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 92px; }
+
+.com-cartao { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.com-cartao h2 { margin: 0 0 12px; font-size: 15px; }
+.com-cartao h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+.com-suave { display: block; margin: 0; color: var(--text-secondary); font-size: 13px; }
+
+.com-canais { display: flex; flex-direction: column; gap: 2px; }
+.com-canal { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.com-canal i { width: 18px; text-align: center; color: var(--text-secondary); }
+.com-canal:hover { background: var(--orange-soft); }
+.com-canal.ativo { background: var(--orange-soft); font-weight: 700; }
+.com-canal.ativo i { color: var(--orange-dark); }
+
+.com-busca { display: flex; align-items: center; gap: 10px; padding: 0 14px; margin-bottom: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; color: var(--text-secondary); }
+.com-busca:focus-within { border-color: var(--orange); }
+.com-busca input { flex: 1; min-width: 0; min-height: 46px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; }
+
+.com-principal section { display: flex; flex-direction: column; gap: 16px; }
+.com-estado { text-align: center; color: var(--text-secondary); }
+
+.com-post { scroll-margin-top: 96px; }
+.com-post.fixado { border-color: var(--orange); }
+.com-fixado { display: inline-block; margin-bottom: 10px; color: var(--orange-dark); font-size: 12px; font-weight: 700; }
+.com-post header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.com-post header img { width: 42px; height: 42px; flex: 0 0 42px; object-fit: contain; padding: 5px; border-radius: 50%; background: #fff; border: 1px solid var(--border); }
+.com-post header div { flex: 1; min-width: 0; font-size: 15px; }
+.com-etiqueta { padding: 4px 10px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-dark); font-size: 12px; font-weight: 700; }
+html.dark-mode .com-etiqueta, html.dark-mode .com-fixado { color: #ffb04d; }
+.com-texto { margin-top: 8px; font-size: 15px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.com-texto a { color: var(--orange-dark); }
+html.dark-mode .com-texto a { color: #ffb04d; }
+.com-foto { display: block; max-width: 100%; max-height: 520px; margin: 14px auto 0; border-radius: 10px; }
+.com-anexo { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.com-anexo:hover { border-color: var(--orange); }
+.com-post footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+.com-copiar { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 13px; cursor: pointer; }
+.com-copiar:hover { color: var(--orange-dark); }
+
+.com-evento { display: flex; gap: 16px; }
+.com-evento.passado { opacity: 0.6; }
+.com-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: flex-start; width: 62px; flex: 0 0 62px; padding: 10px 0; border-radius: 10px; background: var(--orange-soft); }
+.com-dia b { font-size: 24px; line-height: 1; }
+.com-dia span { font-size: 12px; text-transform: uppercase; }
+.com-evento-info { flex: 1; min-width: 0; }
+
+.com-acao { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; }
+.com-acao:hover { border-color: var(--orange); color: var(--orange-dark); }
+.com-evento .com-acao { display: inline-flex; }
+
+.com-arquivo { display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; }
+.com-arquivo > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.com-arquivo > i:first-child { font-size: 22px; color: var(--orange-dark); }
+.com-arquivo:hover { border-color: var(--orange); }
+
+.com-proximo { display: block; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.com-proximo:last-child { border-bottom: 0; }
+
+.com-vazio { text-align: center; padding: 48px 20px; }
+.com-vazio > i { font-size: 34px; color: var(--orange); margin-bottom: 12px; }
+
+@media (max-width: 1080px) {
+  .com-grade { grid-template-columns: 220px minmax(0, 1fr); }
+  .com-lado-info { grid-column: 2; position: static; }
+}
+
+@media (max-width: 720px) {
+  .com-capa { gap: 14px; padding: 16px; }
+  .com-avatar { width: 64px; height: 64px; flex-basis: 64px; padding: 8px; }
+  .com-capa-texto p { font-size: 14px; }
+  .com-grade { grid-template-columns: minmax(0, 1fr); }
+  .com-lado { position: static; min-width: 0; }
+  .com-lado-info { grid-column: auto; }
+  .com-lado-canais .com-cartao { padding: 0; border: 0; background: transparent; }
+  .com-lado-canais h2 { display: none; }
+  .com-canais { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
+  .com-canal { width: auto; white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); }
+  .com-post header { flex-wrap: wrap; }
+  .com-post header div { flex-basis: calc(100% - 60px); }
+}

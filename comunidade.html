@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amêndola &amp; Amêndola - Comunidade</title>
+  <meta name="description" content="Comunidade Amendola: avisos, novidades dos sistemas, treinamentos e eventos para os nossos clientes.">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223b">
+  <link rel="stylesheet" href="assets/css/conexao.css?v=20261222">
+  <link rel="stylesheet" href="assets/css/comunidade.css?v=20261231">
+  <link rel="stylesheet" href="assets/css/cookies.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="assets/img/logo-amendola-2.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-amendola-2.png">
+  <link href="assets/css/tema.css?v=20261205b" rel="stylesheet">
+</head>
+
+<body class="comunidade-page">
+  <div id="navbar"></div>
+
+  <main>
+    <section class="conexao-topo com-topo" aria-labelledby="com-titulo">
+      <canvas class="conexao-pontos" aria-hidden="true"></canvas>
+      <div class="conexao-largura">
+        <div class="com-capa vidro">
+          <img src="assets/img/logo-simbolo.png" alt="" class="com-avatar">
+          <div class="com-capa-texto">
+            <span class="selo"><i class="fa-solid fa-users"></i> Espaço dos clientes</span>
+            <h1 id="com-titulo">Comunidade Amendola</h1>
+            <p>Avisos, novidades dos sistemas, treinamentos e eventos em um só lugar.</p>
+          </div>
+        </div>
+
+        <div class="com-abas" role="tablist">
+          <button type="button" class="com-aba ativa" role="tab" aria-selected="true" data-aba="publicacoes"><i class="fa-solid fa-comments"></i> Publicações</button>
+          <button type="button" class="com-aba" role="tab" aria-selected="false" data-aba="eventos"><i class="fa-solid fa-calendar-days"></i> Eventos</button>
+          <button type="button" class="com-aba" role="tab" aria-selected="false" data-aba="arquivos"><i class="fa-solid fa-paperclip"></i> Arquivos</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="conexao-largura com-grade">
+      <aside class="com-lado com-lado-canais">
+        <div class="com-cartao">
+          <h2>Canais</h2>
+          <div class="com-canais" id="listaCanais"></div>
+        </div>
+      </aside>
+
+      <div class="com-principal">
+        <label class="com-busca">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="buscaCom" placeholder="Buscar na comunidade..." autocomplete="off">
+        </label>
+
+        <p class="com-estado" id="estadoCom" role="status">Carregando...</p>
+
+        <section id="abaPublicacoes" role="tabpanel"></section>
+        <section id="abaEventos" role="tabpanel" hidden></section>
+        <section id="abaArquivos" role="tabpanel" hidden></section>
+      </div>
+
+      <aside class="com-lado com-lado-info">
+        <div class="com-cartao">
+          <h2>Próximos eventos</h2>
+          <div id="proximosEventos"><p class="com-suave">Nenhum evento marcado.</p></div>
+        </div>
+        <div class="com-cartao">
+          <h2>Precisa de ajuda?</h2>
+          <p class="com-suave">Fale com a nossa equipe para dúvidas e suporte.</p>
+          <a class="com-acao" href="https://wa.me/551735579090" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a class="com-acao" href="https://amendola.echocrm.com.br/customer/auth/login" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-headset"></i> Abrir chamado</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer-area"></div>
+  <div id="cookies-area"></div>
+
+  <a href="https://wa.me/551735579090" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <button id="back-to-top" aria-label="Voltar ao topo">&#8593;</button>
+
+  <script src="assets/js/i18n.js?v=20261009"></script>
+  <script src="assets/components/loader.js?v=20260901"></script>
+  <script src="assets/js/cookies.js"></script>
+  <script src="assets/js/rede-pontos.js?v=20261222"></script>
+  <script type="module" src="assets/js/comunidade.js?v=20261231"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('visible', window.scrollY > 400);
+      });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+
+</html>

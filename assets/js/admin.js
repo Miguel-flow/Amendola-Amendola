@@ -18,6 +18,7 @@ import {
   SISTEMAS, CATEGORIAS_LINK, CORES_LINK, slug, normalizar, digitos, escapeHtml,
   urlSegura, hostSite, iniciais, classeIcone, ordenarLinks, compararNome, formatarCnpj, formatarTelefone
 } from "./cadastros.js";
+import { carregarComunidade } from "./admin-comunidade.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -134,6 +135,7 @@ if (!configurado) {
       }
       await carregarTudo();
       mostrar("telaPainel");
+      carregarComunidade(avisar);
     } catch (err) {
       console.error(err);
       mostrar("telaSemPermissao");
